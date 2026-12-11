@@ -1,0 +1,68 @@
+name: Motor de ofertas
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # de hora em hora (minuto 17)
+  workflow_dispatch: {}       # botão "Run workflow" para rodar na hora
+  push:
+    branches: [main]
+    paths: ["site/**"]        # quando você envia um ofertas.json pelo painel
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: motor-ofertas
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Testes
+        run: python -m unittest discover -s motor/tests
+
+      - name: Buscar ofertas e atualizar o site
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python motor/main.py
+
+      - name: Salvar alterações no repositório
+        run: |
+          git config user.name "descontou-bot"
+          git config user.email "descontou-bot@users.noreply.github.com"
+          git add site/ofertas.json dados/
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Ofertas atualizadas $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase --autostash || true
+            git push
+          fi
+
+      - name: Preparar o site
+        uses: actions/configure-pages@v5
+
+      - name: Enviar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
