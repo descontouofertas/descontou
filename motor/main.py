@@ -13,6 +13,7 @@ Variáveis de ambiente:
 import argparse
 import json
 import os
+import shutil
 import sys
 from datetime import timedelta
 from pathlib import Path
@@ -31,6 +32,7 @@ ARQ_HIST = RAIZ / "dados" / "historico.json"
 ARQ_POST = RAIZ / "dados" / "postados.json"
 ARQ_VIDEOS = RAIZ / "dados" / "videos.json"
 PASTA_VIDEOS = RAIZ / "saida" / "videos"
+PASTA_PRONTOS = RAIZ / "prontos"            # vídeos + legendas para postar (ficam 3 dias no repositório)
 CAMPOS_SITE = ("id", "titulo", "nicho", "loja", "preco_antigo", "preco", "link", "imagem", "cupom", "adicionado", "verificado", "origem")
 
 
@@ -173,8 +175,17 @@ def gerar_videos(ofertas: list, t) -> int:
             continue
         feitos[o["id"]] = {"quando": iso(t), "arquivo": arq.name}
         n += 1
+        PASTA_PRONTOS.mkdir(parents=True, exist_ok=True)
+        shutil.copy(arq, PASTA_PRONTOS / arq.name)
+        (PASTA_PRONTOS / (arq.stem + ".txt")).write_text(legenda_post(o) + f"\n\nLink direto: {o['link']}\n", encoding="utf-8")
         if admin and token:
             Telegram(token, admin).enviar_video(arq, legenda_post(o))
+    # a pasta "prontos" guarda só os últimos 3 dias, para o repositório não crescer demais
+    recentes = {v["arquivo"] for v in feitos.values() if v.get("quando", "") >= iso(t - timedelta(days=3))}
+    if PASTA_PRONTOS.exists():
+        for f in PASTA_PRONTOS.iterdir():
+            if f.suffix in (".mp4", ".txt") and f.with_suffix(".mp4").name not in recentes:
+                f.unlink()
     limite = iso(t - timedelta(days=14))
     gravar(ARQ_VIDEOS, {k: v for k, v in feitos.items() if v.get("quando", "") >= limite})
     return n
