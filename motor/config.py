@@ -47,5 +47,5 @@ RESULTADOS_POR_BUSCA = 30        # itens pedidos à Shopee por palavra-chave
 
 SHOPEE_ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql"
 
-SITE_URL = "https://SEU-USUARIO.github.io/descontou"   # troque pelo endereço real do site
+SITE_URL = "https://descontouofertas.com.br"   # troque pelo endereço real do site
 INSTAGRAM = "@descontouofertas__"
