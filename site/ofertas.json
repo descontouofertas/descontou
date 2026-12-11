@@ -1,0 +1,83 @@
+{
+  "atualizado": "2026-12-11T14:30:00Z",
+  "ofertas": [
+    {
+      "id": "ex1",
+      "titulo": "Jogo de lençol casal 400 fios",
+      "nicho": "casa",
+      "loja": "Shopee",
+      "preco_antigo": 189.90,
+      "preco": 99.90,
+      "link": "https://shopee.com.br/search?keyword=jogo%20de%20len%C3%A7ol%20casal%20400%20fios",
+      "imagem": "",
+      "cupom": "",
+      "adicionado": "2026-12-11T14:00:00Z",
+      "exemplo": true
+    },
+    {
+      "id": "ex2",
+      "titulo": "Air fryer 4L antiaderente",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 399.00,
+      "preco": 249.00,
+      "link": "https://lista.mercadolivre.com.br/air-fryer-4l",
+      "imagem": "",
+      "cupom": "",
+      "adicionado": "2026-12-11T13:00:00Z",
+      "exemplo": true
+    },
+    {
+      "id": "ex3",
+      "titulo": "Kit cronograma capilar 3 máscaras",
+      "nicho": "beleza",
+      "loja": "Shopee",
+      "preco_antigo": 119.90,
+      "preco": 69.90,
+      "link": "https://shopee.com.br/search?keyword=kit%20cronograma%20capilar",
+      "imagem": "",
+      "cupom": "BELEZA10",
+      "adicionado": "2026-12-11T12:00:00Z",
+      "exemplo": true
+    },
+    {
+      "id": "ex4",
+      "titulo": "Tênis casual unissex",
+      "nicho": "moda",
+      "loja": "Mercado Livre",
+      "preco_antigo": 229.90,
+      "preco": 139.90,
+      "link": "https://lista.mercadolivre.com.br/tenis-casual-unissex",
+      "imagem": "",
+      "cupom": "",
+      "adicionado": "2026-12-11T11:00:00Z",
+      "exemplo": true
+    },
+    {
+      "id": "ex5",
+      "titulo": "Fone Bluetooth com cancelamento de ruído",
+      "nicho": "tech",
+      "loja": "Amazon",
+      "preco_antigo": 499.00,
+      "preco": 299.00,
+      "link": "https://www.amazon.com.br/s?k=fone+bluetooth+cancelamento+de+ruido",
+      "imagem": "",
+      "cupom": "",
+      "adicionado": "2026-12-11T10:00:00Z",
+      "exemplo": true
+    },
+    {
+      "id": "ex6",
+      "titulo": "Sérum facial vitamina C 30ml",
+      "nicho": "beleza",
+      "loja": "Mercado Livre",
+      "preco_antigo": 89.90,
+      "preco": 54.90,
+      "link": "https://lista.mercadolivre.com.br/serum-vitamina-c",
+      "imagem": "",
+      "cupom": "",
+      "adicionado": "2026-12-11T09:00:00Z",
+      "exemplo": true
+    }
+  ]
+}

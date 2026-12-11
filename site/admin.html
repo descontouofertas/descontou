@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel | Descontou Ofertas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--red:#FF3B1F;--yellow:#FFD60A;--ink:#141414;--ink-2:#4A4A4A;--bg:#FFF8F0;--line:#E6D9CA}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:'Archivo Black',sans-serif;margin:0 0 4px;font-size:28px}
+h2{font-size:18px;margin:0 0 12px}
+p.sub{margin:0 0 20px;color:var(--ink-2)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+input,select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:500 15px Inter,sans-serif;color:var(--ink);background:#fff}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;font:700 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button.dark{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-2)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;background:#FFF1C2;color:#5A4600}
+.small{font-size:12px;color:var(--ink-2)}
+td button{min-height:36px;padding:0 10px;font-size:13px}
+.steps{margin:0;padding-left:20px;line-height:1.7;color:var(--ink-2);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:640px){.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Painel Descontou</h1>
+  <p class="sub">Adicione ofertas, gere a legenda do post e baixe o arquivo <b>ofertas.json</b> para atualizar o site.</p>
+
+  <section class="panel">
+    <h2>Nova oferta</h2>
+    <form id="f" class="form">
+      <label class="full">Título do produto<input name="titulo" required maxlength="90" placeholder="Ex.: Air fryer 4L antiaderente"></label>
+      <label>Categoria
+        <select name="nicho" required><option value="casa">Casa</option><option value="beleza">Beleza</option><option value="moda">Moda</option><option value="tech">Tech</option></select>
+      </label>
+      <label>Loja
+        <select name="loja" required><option>Mercado Livre</option><option>Shopee</option><option>Amazon</option><option>Magalu</option><option>AliExpress</option><option>TikTok Shop</option></select>
+      </label>
+      <label>Preço antigo (R$)<input name="preco_antigo" type="number" step="0.01" min="0" inputmode="decimal" placeholder="399,00"></label>
+      <label>Preço atual (R$)<input name="preco" type="number" step="0.01" min="0" inputmode="decimal" required placeholder="249,00"></label>
+      <label class="full">Link de afiliado<input name="link" type="url" required placeholder="https://..."></label>
+      <label>Link da imagem (opcional)<input name="imagem" type="url" placeholder="https://..."></label>
+      <label>Cupom (opcional)<input name="cupom" maxlength="30" placeholder="EX: DESCONTOU10"></label>
+      <div class="btns full"><button class="primary" type="submit">Adicionar oferta</button><button type="reset">Limpar</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Ofertas no site (<span id="n">0</span>)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Produto</th><th>Loja</th><th>Preço</th><th>Ações</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <div class="btns" style="margin-top:14px">
+      <button class="dark" id="baixar" type="button">Baixar ofertas.json</button>
+      <button id="semExemplos" type="button">Remover exemplos</button>
+      <button id="recarregar" type="button">Recarregar do site</button>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer">Importar arquivo<input id="imp" type="file" accept=".json,application/json" style="display:none"></label>
+    </div>
+    <p class="small" style="margin-bottom:0">O rascunho fica salvo neste navegador. Depois de baixar o arquivo, substitua o ofertas.json no site (passo a passo abaixo).</p>
+  </section>
+
+  <section class="panel">
+    <h2>Como publicar a atualização</h2>
+    <ol class="steps">
+      <li>Clique em <b>Recarregar do site</b> para começar da versão mais nova (o motor atualiza as ofertas da Shopee de hora em hora).</li>
+      <li>Adicione suas ofertas (Mercado Livre, Amazon…) e clique em <b>Baixar ofertas.json</b>.</li>
+      <li>No GitHub, abra a pasta <b>site</b> do repositório, clique em <i>Add file › Upload files</i> e envie o arquivo. O site se atualiza sozinho em cerca de 1 minuto.</li>
+      <li>Suas ofertas manuais ficam no site por 7 dias e também são postadas no Telegram.</li>
+    </ol>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const KEY = "descontou_rascunho_v1";
+let dados = {atualizado:"", ofertas:[]};
+const $ = s => document.querySelector(s);
+const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = o => o.preco_antigo > o.preco ? Math.round((1 - o.preco/o.preco_antigo)*100) : 0;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800);}
+function salvar(){ try{ localStorage.setItem(KEY, JSON.stringify(dados)); }catch(e){} }
+
+function legenda(o){
+  const p = pct(o);
+  return `🔥 DESCONTOU! ${o.titulo}\n` +
+    (p ? `De ${brl(o.preco_antigo)} por ${brl(o.preco)} (-${p}%)\n` : `Por ${brl(o.preco)}\n`) +
+    (o.cupom ? `🎟️ Cupom: ${o.cupom}\n` : "") +
+    `🛒 Na ${o.loja}\n\n👉 Link na bio\n⚠️ Preço pode mudar a qualquer momento\n#publi #linkdeafiliado #promoção #oferta #achadinhos #${o.nicho}`;
+}
+
+function render(){
+  $("#n").textContent = dados.ofertas.length;
+  const lista = [...dados.ofertas].sort((a,b)=>new Date(b.adicionado)-new Date(a.adicionado));
+  $("#tb").innerHTML = lista.length ? lista.map(o => `<tr>
+    <td><b>${esc(o.titulo)}</b> ${o.exemplo?'<span class="tag">exemplo</span>':""}<br><span class="small">${esc(o.nicho)} • ${new Date(o.adicionado).toLocaleString("pt-BR")}</span></td>
+    <td>${esc(o.loja)}</td>
+    <td>${o.preco_antigo?`<s class="small">${brl(o.preco_antigo)}</s><br>`:""}<b>${brl(o.preco)}</b>${pct(o)?` <span class="small">-${pct(o)}%</span>`:""}</td>
+    <td><div class="btns"><button type="button" data-a="leg" data-id="${esc(o.id)}">Copiar legenda</button><button type="button" data-a="feed" data-id="${esc(o.id)}">Imagem post</button><button type="button" data-a="story" data-id="${esc(o.id)}">Imagem story</button><button type="button" data-a="del" data-id="${esc(o.id)}">Remover</button></div></td>
+  </tr>`).join("") : `<tr><td colspan="4" class="small">Nenhuma oferta ainda.</td></tr>`;
+  $("#tb").querySelectorAll("button").forEach(b => b.onclick = async () => {
+    const o = dados.ofertas.find(x => x.id === b.dataset.id); if (!o) return;
+    if (b.dataset.a === "del"){ dados.ofertas = dados.ofertas.filter(x => x !== o); salvar(); render(); toast("Oferta removida"); }
+    else if (b.dataset.a === "feed" || b.dataset.a === "story"){ gerarImagem(o, b.dataset.a); }
+    else { try{ await navigator.clipboard.writeText(legenda(o)); toast("Legenda copiada!"); }catch(e){ prompt("Copie a legenda:", legenda(o)); } }
+  });
+}
+
+// ===== Gerador de imagens (post 1080x1350 / story 1080x1920) =====
+function carregarImg(url){
+  return new Promise(res => {
+    if (!/^https:\/\//i.test(url||"")) return res(null);
+    const i = new Image(); i.crossOrigin = "anonymous";
+    i.onload = () => res(i); i.onerror = () => res(null); i.src = url;
+  });
+}
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function linhas(c, txt, maxW, maxL){
+  const pal = txt.split(/\s+/), out = []; let l = "";
+  for (const p of pal){ const t = l ? l+" "+p : p; if (c.measureText(t).width > maxW && l){ out.push(l); l = p; } else l = t; }
+  if (l) out.push(l);
+  if (out.length > maxL){ out.length = maxL; let u = out[maxL-1]; while (c.measureText(u+"…").width > maxW && u.length) u = u.slice(0,-1); out[maxL-1] = u+"…"; }
+  return out;
+}
+function desenhar(c, o, W, H, img){
+  const story = H > 1500, red="#FF3B1F", ink="#141414", yel="#FFD60A", p = pct(o);
+  c.fillStyle = "#FFF8F0"; c.fillRect(0,0,W,H);
+  const topo = story ? 340 : 250;
+  c.fillStyle = red; c.fillRect(0,0,W,topo);
+  // logo
+  const lx = 70, ly = story ? 130 : 70, lr = 62;
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(lx+lr, ly+lr, lr, 0, Math.PI*2); c.fill();
+  c.fillStyle = red; c.font = '80px "Archivo Black"'; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("D", lx+lr, ly+lr+2);
+  c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.fillStyle = "#fff"; c.font = '84px "Archivo Black"'; c.fillText("DESCONTOU!", lx+lr*2+28, ly+78);
+  c.font = '600 34px Inter'; c.fillText("@descontouofertas__", lx+lr*2+30, ly+124);
+  // área do produto
+  const ax = 60, ay = topo + 50, aw = W-120, ah = story ? 760 : 440;
+  c.fillStyle = "#fff"; rr(c,ax,ay,aw,ah,36); c.fill();
+  c.strokeStyle = "#EEE3D6"; c.lineWidth = 3; c.stroke();
+  if (img){
+    const s = Math.min((aw-60)/img.width, (ah-60)/img.height);
+    const iw = img.width*s, ih = img.height*s;
+    c.drawImage(img, ax+(aw-iw)/2, ay+(ah-ih)/2, iw, ih);
+  } else {
+    c.fillStyle = "#F7EEE4"; rr(c,ax+30,ay+30,aw-60,ah-60,24); c.fill();
+    c.fillStyle = "#B8A694"; c.font = '600 40px Inter'; c.textAlign = "center";
+    c.fillText("Foto do produto", W/2, ay+ah/2+14); c.textAlign = "left";
+  }
+  // selo de desconto
+  if (p){
+    const bx = W-170, by = topo+20, br = 120;
+    c.fillStyle = yel; c.beginPath(); c.arc(bx, by+br-40, br, 0, Math.PI*2); c.fill();
+    c.strokeStyle = "#FFF8F0"; c.lineWidth = 10; c.stroke();
+    c.fillStyle = ink; c.textAlign = "center"; c.font = '76px "Archivo Black"'; c.fillText("-"+p+"%", bx, by+br-30);
+    c.font = '800 34px Inter'; c.fillText("OFF", bx, by+br+18); c.textAlign = "left";
+  }
+  // loja
+  c.font = '700 34px Inter'; const lw = c.measureText(o.loja).width + 48;
+  c.fillStyle = ink; rr(c, ax+30, ay+ah-30-62, lw, 62, 31); c.fill();
+  c.fillStyle = "#fff"; c.fillText(o.loja, ax+54, ay+ah-30-19);
+  // título
+  let y = ay + ah + (story ? 110 : 90);
+  c.fillStyle = ink; c.font = '700 52px Inter';
+  for (const l of linhas(c, o.titulo, W-140, 2)){ c.fillText(l, 70, y); y += 64; }
+  // preços
+  y += story ? 40 : 18;
+  if (p){
+    c.fillStyle = "#6B6B6B"; c.font = '600 46px Inter';
+    const t = "De " + brl(o.preco_antigo); c.fillText(t, 70, y);
+    const tw = c.measureText(t).width, sw = c.measureText("De ").width;
+    c.strokeStyle = "#6B6B6B"; c.lineWidth = 4; c.beginPath(); c.moveTo(70+sw, y-15); c.lineTo(70+tw, y-15); c.stroke();
+    y += story ? 150 : 128;
+  } else y += 110;
+  c.fillStyle = red; c.font = (story ? '136px' : '120px') + ' "Archivo Black"'; c.fillText(brl(o.preco), 66, y);
+  // cupom
+  if (o.cupom){
+    y += story ? 90 : 70; c.font = '700 40px Inter'; c.fillStyle = "#0A7A3E"; c.fillText("Cupom: " + o.cupom, 70, y);
+  }
+  // rodapé
+  const fh = story ? 140 : 96, fy = H - fh - (story ? 120 : 50);
+  c.fillStyle = ink; rr(c, 60, fy, W-120, fh, fh/2); c.fill();
+  c.fillStyle = yel; c.font = (story ? '58px' : '50px') + ' "Archivo Black"'; c.textAlign = "center";
+  c.fillText(story ? "TOQUE NO LINK" : "LINK NA BIO", W/2, fy + fh/2 + (story ? 20 : 18)); c.textAlign = "left";
+  c.fillStyle = "#6B6B6B"; c.font = '500 26px Inter';
+  c.fillText("#publi  Link de afiliado. Preço pode mudar a qualquer momento.", 70, H - (story ? 60 : 18));
+}
+async function gerarImagem(o, tipo){
+  const W = 1080, H = tipo === "story" ? 1920 : 1350;
+  try { await Promise.all([document.fonts.load('84px "Archivo Black"'), document.fonts.load('700 52px Inter'), document.fonts.load('600 46px Inter')]); } catch(e){}
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  let img = await carregarImg(o.imagem);
+  desenhar(c, o, W, H, img);
+  const baixar = () => new Promise((res, rej) => {
+    try { cv.toBlob(b => b ? res(b) : rej(new Error("vazio")), "image/png"); } catch(e){ rej(e); }
+  });
+  let blob;
+  try { blob = await baixar(); }
+  catch(e){ desenhar(c, o, W, H, null); blob = await baixar(); toast("A loja bloqueou a foto: imagem gerada sem ela"); }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `descontou-${tipo}-${(o.titulo||"oferta").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").slice(0,40)}.png`;
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  if (img) toast("Imagem baixada!");
+}
+
+$("#f").addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const o = {
+    id: Date.now().toString(36),
+    titulo: fd.get("titulo").trim(),
+    nicho: fd.get("nicho"),
+    loja: fd.get("loja"),
+    preco_antigo: parseFloat(fd.get("preco_antigo")) || 0,
+    preco: parseFloat(fd.get("preco")),
+    link: fd.get("link").trim(),
+    imagem: (fd.get("imagem")||"").trim(),
+    cupom: (fd.get("cupom")||"").trim().toUpperCase(),
+    adicionado: new Date().toISOString(),
+    origem: "manual",
+    exemplo: false
+  };
+  if (o.preco_antigo && o.preco_antigo <= o.preco){ toast("O preço antigo precisa ser maior que o atual"); return; }
+  dados.ofertas.push(o); salvar(); render(); e.target.reset(); toast("Oferta adicionada!");
+});
+
+$("#baixar").onclick = () => {
+  dados.atualizado = new Date().toISOString();
+  const blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ofertas.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000); salvar(); toast("Arquivo baixado!");
+};
+$("#semExemplos").onclick = () => { dados.ofertas = dados.ofertas.filter(o => !o.exemplo); salvar(); render(); toast("Exemplos removidos"); };
+$("#recarregar").onclick = () => carregarDoSite(true);
+$("#imp").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.ofertas)) throw 0; dados = d; salvar(); render(); toast("Arquivo importado"); }
+  catch(_){ toast("Arquivo inválido"); }
+  e.target.value = "";
+};
+
+async function carregarDoSite(forcar){
+  try {
+    const r = await fetch("ofertas.json?v=" + Date.now(), {cache:"no-store"});
+    const d = await r.json(); if (!Array.isArray(d.ofertas)) throw 0;
+    dados = d; salvar(); render(); if (forcar) toast("Carregado do site");
+  } catch(e){ if (forcar) toast("Não consegui ler o ofertas.json do site"); render(); }
+}
+
+(function init(){
+  let rasc = null; try { rasc = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
+  if (rasc && Array.isArray(rasc.ofertas)) { dados = rasc; render(); } else carregarDoSite(false);
+})();
+</script>
+</body>
+</html>

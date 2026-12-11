@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descontou Ofertas | As melhores promoções do dia</title>
+<meta name="description" content="As melhores ofertas do dia, comparadas entre Mercado Livre, Shopee e Amazon. Casa, beleza, moda e tecnologia.">
+<meta name="theme-color" content="#FF3B1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --red:#FF3B1F; --red-dark:#D42A10; --yellow:#FFD60A; --ink:#141414; --ink-2:#4A4A4A;
+  --bg:#FFF8F0; --card:#FFFFFF; --line:#EEE3D6; --green:#0A7A3E;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{background:var(--red);color:#fff;padding:28px 0 64px;position:relative}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;position:relative}
+.logo span{font-family:'Archivo Black',sans-serif;font-size:40px;color:var(--red);line-height:1;margin-top:-3px}
+.logo i{position:absolute;right:-4px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 0 0 3px var(--red)}
+h1{font-family:'Archivo Black',sans-serif;font-size:clamp(26px,6vw,38px);margin:0;line-height:1.05;letter-spacing:-.5px}
+.tag{margin:4px 0 0;font-size:15px;font-weight:500;opacity:.95}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.75;cursor:default}
+
+/* Toolbar */
+.toolbar{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(20,20,20,.08);padding:14px;margin-top:-40px;position:relative;display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 14px 0 40px;font:500 15px Inter,sans-serif;color:var(--ink);background:#fff}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:600 14px Inter,sans-serif;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,.chip:focus-visible,.btn:focus-visible,.card a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* Notices */
+.notice{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#FFF1C2;color:#5A4600;font-size:14px;font-weight:600}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px;font-size:14px;color:var(--ink-2);font-weight:500;gap:8px;flex-wrap:wrap}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding-bottom:28px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;background:#F7EEE4;position:relative;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.off{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:800 14px Inter,sans-serif;padding:6px 10px;border-radius:999px}
+.store{position:absolute;top:10px;right:10px;background:#fff;color:var(--ink);font:700 12px Inter,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line)}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.niche{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--red-dark)}
+.title{font-size:16px;font-weight:700;line-height:1.3;margin:0}
+.prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto}
+.old{color:#6B6B6B;text-decoration:line-through;font-size:14px}
+.new{font-family:'Archivo Black',sans-serif;font-size:24px;color:var(--ink)}
+.coupon{font-size:13px;font-weight:600;color:var(--green);background:#E6F5EC;border:1px dashed #8BC9A4;padding:6px 10px;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.go:hover{background:var(--red-dark)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--ink-2);font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--ink-2);line-height:1.6}
+footer strong{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (max-width:599px){
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{flex-direction:row}
+  .thumb{aspect-ratio:auto;width:120px;flex:none;align-self:stretch;min-height:150px}
+  .thumb svg{width:44px;height:44px}
+  .off{top:8px;left:8px;font-size:13px;padding:4px 8px}
+  .store{top:auto;bottom:8px;right:auto;left:8px;font-size:11px;padding:3px 7px}
+  .body{padding:12px;gap:6px}
+  .title{font-size:15px}
+  .new{font-size:21px}
+  .go{min-height:44px;font-size:14px}
+}
+@media (min-width:720px){
+  .toolbar{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .chips{flex:1 1 auto}
+  .row{flex:0 1 460px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span>D</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M5 12l7 7 7-7"/></svg></i></div>
+      <div>
+        <h1>Descontou Ofertas</h1>
+        <p class="tag">As melhores promoções do dia, comparadas entre as lojas.</p>
+      </div>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-light" href="https://www.instagram.com/descontouofertas__/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Instagram
+      </a>
+      <a class="btn btn-yellow" id="telegramBtn" href="#" aria-disabled="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>
+        <span id="telegramLabel">Grupo no Telegram (em breve)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+    <div class="row">
+      <label class="search">
+        <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar oferta</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar: air fryer, perfume, fone…" autocomplete="off">
+      </label>
+      <label>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ordenar</span>
+        <select id="sort">
+          <option value="recentes">Mais recentes</option>
+          <option value="desconto">Maior desconto</option>
+          <option value="menor">Menor preço</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <p class="notice" id="demoNotice" hidden>Modo demonstração: as ofertas abaixo são exemplos para mostrar o visual do site.</p>
+  <div class="meta"><span id="count"></span><span id="updated"></span></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Como funciona:</strong> a gente garimpa e compara as promoções nas maiores lojas do Brasil. Os links são de afiliado: você paga o mesmo preço e a loja nos repassa uma pequena comissão, o que mantém o Descontou funcionando.<br>
+    Preços e estoque podem mudar a qualquer momento. Confira sempre o valor final na loja antes de comprar.<br>
+    © <span id="year"></span> Descontou Ofertas
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===== Configuração =====
+const CONFIG = {
+  telegram: "",               // ex.: "https://t.me/descontou_ofertas" — deixe vazio até o canal existir
+  dataUrl: "ofertas.json",
+  maxDiasOferta: 7            // ofertas mais antigas que isso somem automaticamente (exceto exemplos)
+};
+
+const NICHOS = [
+  {id:"todas", nome:"Todas"},
+  {id:"casa", nome:"Casa"},
+  {id:"beleza", nome:"Beleza"},
+  {id:"moda", nome:"Moda"},
+  {id:"tech", nome:"Tech"}
+];
+const ICONES = {
+  casa:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  beleza:'<path d="M9 3h6v4H9z"/><path d="M8 7h8l1 14H7z"/><path d="M10 12h4"/>',
+  moda:'<path d="M8 3l-5 4 3 4 2-1v11h8V10l2 1 3-4-5-4c-.5 2-2 3-4 3s-3.5-1-4-3z"/>',
+  tech:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'
+};
+
+let todas = [], filtro = "todas";
+const $ = s => document.querySelector(s);
+const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct = o => o.preco_antigo > o.preco ? Math.round((1 - o.preco/o.preco_antigo)*100) : 0;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "#";
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1800); }
+
+function renderChips(){
+  $("#chips").innerHTML = NICHOS.map(n => {
+    const qtd = n.id==="todas" ? todas.length : todas.filter(o=>o.nicho===n.id).length;
+    return `<button class="chip" type="button" data-n="${n.id}" aria-pressed="${n.id===filtro}">${n.nome} <small style="opacity:.7">${qtd}</small></button>`;
+  }).join("");
+  $("#chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { filtro=b.dataset.n; renderChips(); render(); });
+}
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  let lista = todas.filter(o => (filtro==="todas" || o.nicho===filtro) && (!q || (o.titulo+" "+o.loja).toLowerCase().includes(q)));
+  const s = $("#sort").value;
+  if (s==="desconto") lista.sort((a,b)=>pct(b)-pct(a));
+  else if (s==="menor") lista.sort((a,b)=>a.preco-b.preco);
+  else lista.sort((a,b)=>new Date(b.adicionado)-new Date(a.adicionado));
+
+  $("#count").textContent = lista.length === 1 ? "1 oferta" : `${lista.length} ofertas`;
+  if (!lista.length){ $("#grid").innerHTML = `<div class="empty">Nenhuma oferta encontrada. Tente outra busca ou categoria.</div>`; return; }
+
+  $("#grid").innerHTML = lista.map(o => {
+    const p = pct(o);
+    const thumb = o.imagem
+      ? `<img src="${esc(safeUrl(o.imagem))}" alt="" loading="lazy">`
+      : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#C9B8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[o.nicho]||ICONES.casa}</svg>`;
+    const nicho = (NICHOS.find(n=>n.id===o.nicho)||{nome:o.nicho}).nome;
+    return `<article class="card">
+      <div class="thumb">${thumb}${p?`<span class="off">-${p}%</span>`:""}<span class="store">${esc(o.loja)}</span></div>
+      <div class="body">
+        <span class="niche">${esc(nicho)}</span>
+        <h2 class="title">${esc(o.titulo)}</h2>
+        ${o.cupom?`<button class="coupon" type="button" data-cupom="${esc(o.cupom)}">Cupom: <b>${esc(o.cupom)}</b> (toque para copiar)</button>`:""}
+        <div class="prices">${p?`<span class="old">${brl(o.preco_antigo)}</span>`:""}<span class="new">${brl(o.preco)}</span></div>
+        <a class="go" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored" aria-label="Pegar oferta: ${esc(o.titulo)} (${esc(o.loja)})">Pegar oferta
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </article>`;
+  }).join("");
+  $("#grid").querySelectorAll(".coupon").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.cupom); toast("Cupom copiado!"); } catch(e){ toast("Cupom: "+b.dataset.cupom); }
+  });
+}
+
+async function init(){
+  $("#year").textContent = new Date().getFullYear();
+  if (CONFIG.telegram){
+    const t=$("#telegramBtn"); t.href=CONFIG.telegram; t.target="_blank"; t.rel="noopener"; t.removeAttribute("aria-disabled");
+    $("#telegramLabel").textContent="Entrar no grupo do Telegram";
+  } else {
+    $("#telegramBtn").onclick = e => { e.preventDefault(); toast("O grupo do Telegram abre em breve!"); };
+  }
+  try {
+    const r = await fetch(CONFIG.dataUrl + "?v=" + Date.now(), {cache:"no-store"});
+    const d = await r.json();
+    const limite = Date.now() - CONFIG.maxDiasOferta*864e5;
+    todas = (d.ofertas||[]).filter(o => o.exemplo || new Date(o.verificado || o.adicionado).getTime() >= limite);
+    $("#demoNotice").hidden = !todas.some(o=>o.exemplo);
+    if (d.atualizado) $("#updated").textContent = "Atualizado " + new Date(d.atualizado).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  } catch(e){
+    $("#grid").innerHTML = `<div class="empty">Não foi possível carregar as ofertas agora. Tente de novo em instantes.</div>`;
+    return;
+  }
+  renderChips(); render();
+  $("#q").addEventListener("input", render);
+  $("#sort").addEventListener("change", render);
+}
+init();
+</script>
+</body>
+</html>
