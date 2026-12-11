@@ -154,6 +154,50 @@ class TestRodadaCompleta(unittest.TestCase):
             self.assertEqual(len(list(main.PASTA_VIDEOS.glob("*.mp4"))), 2)
 
 
+def _tem_pyworld():
+    try:
+        import pyworld  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and _tem_pyworld(), "ffmpeg/pyworld ausentes")
+class TestCoro(unittest.TestCase):
+    def _fala_sintetica(self):
+        """Três 'vogais' com tom, separadas por ruído (consoantes surdas)."""
+        import numpy as np
+        sr, rng = 44100, np.random.default_rng(0)
+        partes = []
+        for f, dur in ((140, 0.18), (150, 0.2), (130, 0.3)):
+            t = np.arange(int(sr * dur)) / sr
+            v = sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, 12)) * np.hanning(len(t))
+            partes += [rng.normal(0, 0.02, int(sr * 0.06)), v * 0.3]
+        return np.concatenate(partes), sr
+
+    def test_silabas_e_coro(self):
+        import numpy as np
+        import pyworld as pw
+        import coro
+        x, sr = self._fala_sintetica()
+        f0, t = pw.harvest(x, sr, frame_period=coro.FP, f0_floor=60, f0_ceil=600)
+        sp = pw.cheaptrick(x, f0, t, sr)
+        sil = coro.silabas(f0, np.log(sp.sum(1) + 1e-12))
+        self.assertEqual(len(sil), 3)
+        self.assertTrue(all(a < b for a, b in sil))
+        pasta = Path(tempfile.mkdtemp())
+        fala = pasta / "fala.wav"
+        coro.gravar_wav(fala, np.stack([x, x], axis=1), sr)
+        saida = coro.gerar(pasta / "abertura.wav", fala)
+        d = video_duracao(saida)
+        self.assertTrue(2.5 < d < 4.5, d)
+
+
+def video_duracao(arq):
+    import video
+    return video.duracao(arq)
+
+
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg ausente")
 class TestVideo(unittest.TestCase):
     def test_video_com_foto_sem_voz(self):
