@@ -29,9 +29,9 @@ Tudo o que é código já está pronto. Faltam só as etapas que precisam do seu
    Se a pasta `.github` não for enviada (no Mac ela fica oculta: aperte Cmd+Shift+. para mostrar), crie o arquivo pelo botão **Add file › Create new file** com o nome `.github/workflows/motor.yml` e cole o conteúdo do arquivo.
 4. Vá em **Settings › Pages** → em **Source** escolha **GitHub Actions**.
 5. Vá na aba **Actions** → clique em **Motor de ofertas** → **Run workflow**.
-   Em 1 a 2 minutos o site estará em `https://descontouofertas.github.io/descontou`.
+   Em 1 a 2 minutos o site estará em `https://descontouofertas.com.br` (o endereço antigo descontouofertas.github.io/descontou redireciona para ele).
 6. Coloque esse link na bio do Instagram.
-   (Mais tarde, se quiser, dá para usar um domínio próprio como descontou.com.br em Settings › Pages.)
+   (Domínio descontouofertas.com.br registrado na Hostinger em 11/12/2026 — renovação em 11/12/2027.)
 
 ## Etapa 3 — Ligar a Shopee no motor (quando a Shopee aprovar)
 
