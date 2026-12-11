@@ -39,7 +39,7 @@ jobs:
       - name: Instalar ferramentas de vídeo
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q pillow edge-tts numpy pyworld
+          pip install -q pillow edge-tts numpy pyworld "setuptools<81"
 
       - name: Testes
         run: python -m unittest discover -s motor/tests
@@ -59,7 +59,7 @@ jobs:
           python motor/video.py --todas --max 1
           mkdir -p exemplos
           cp "$(ls saida/videos/*.mp4 | head -1)" exemplos/video-exemplo.mp4
-          ffmpeg -v error -y -i saida/cache/abertura.wav -b:a 192k exemplos/abertura-coro.mp3
+          if [ -f saida/cache/abertura.wav ]; then ffmpeg -v error -y -i saida/cache/abertura.wav -b:a 192k exemplos/abertura-coro.mp3; fi
 
       - name: Guardar os vídeos gerados (aba Actions › rodada › Artifacts)
         if: hashFiles('saida/videos/*.mp4') != ''
