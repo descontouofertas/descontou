@@ -8,6 +8,7 @@ Uso:
 Variáveis de ambiente:
     SHOPEE_APP_ID, SHOPEE_SECRET               (obrigatórias para a Shopee)
     TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID       (opcionais: sem elas, só atualiza o site)
+    TELEGRAM_ADMIN_CHAT_ID                     (opcional: seu chat privado, recebe os vídeos prontos)
 """
 import argparse
 import json
@@ -28,6 +29,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 ARQ_SITE = RAIZ / "site" / "ofertas.json"
 ARQ_HIST = RAIZ / "dados" / "historico.json"
 ARQ_POST = RAIZ / "dados" / "postados.json"
+ARQ_VIDEOS = RAIZ / "dados" / "videos.json"
+PASTA_VIDEOS = RAIZ / "saida" / "videos"
 CAMPOS_SITE = ("id", "titulo", "nicho", "loja", "preco_antigo", "preco", "link", "imagem", "cupom", "adicionado", "verificado", "origem")
 
 
@@ -137,9 +140,55 @@ def rodar(args) -> int:
     postados = {k: v for k, v in postados.items() if v.get("quando", "") >= limite_post}
     gravar(ARQ_POST, postados)
 
+    videos = 0 if args.sem_videos else gerar_videos(manuais + automaticas, t)
+
     print(f"[ok] buscas {ok}/{total} | itens {len(itens)} | aprovadas {len(candidatas)} | "
-          f"no site {len(finais)} (auto {len(automaticas)}, manuais {len(manuais)}) | telegram {enviados}")
+          f"no site {len(finais)} (auto {len(automaticas)}, manuais {len(manuais)}) | telegram {enviados} | videos {videos}")
     return 0
+
+
+def gerar_videos(ofertas: list, t) -> int:
+    """Gera Reels/Shorts das melhores ofertas que ainda não têm vídeo (no máximo N por rodada)."""
+    feitos = ler(ARQ_VIDEOS, {})
+    fila = [o for o in ofertas if o["id"] not in feitos and not o.get("exemplo")]
+    fila.sort(key=lambda o: o.get("pontos", 0), reverse=True)
+    if not fila:
+        return 0
+    try:
+        import video  # importa só quando precisa (Pillow + ffmpeg)
+    except Exception as e:
+        print(f"[video] gerador indisponível: {e}")
+        return 0
+    admin = os.environ.get("TELEGRAM_ADMIN_CHAT_ID")
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    n = 0
+    for o in fila[: config.MAX_VIDEOS_POR_RODADA]:
+        try:
+            arq = video.montar(o, PASTA_VIDEOS / video.nome_arquivo(o))
+        except Exception as e:
+            print(f"[video] falhou para {o['id']}: {e}")
+            continue
+        feitos[o["id"]] = {"quando": iso(t), "arquivo": arq.name}
+        n += 1
+        if admin and token:
+            Telegram(token, admin).enviar_video(arq, legenda_post(o))
+    limite = iso(t - timedelta(days=14))
+    gravar(ARQ_VIDEOS, {k: v for k, v in feitos.items() if v.get("quando", "") >= limite})
+    return n
+
+
+def legenda_post(o: dict) -> str:
+    """Legenda pronta para colar no Instagram / YouTube Shorts."""
+    from telegram import brl
+    p = round((1 - o["preco"] / o["preco_antigo"]) * 100) if o.get("preco_antigo") else 0
+    linhas = [f"🔥 DESCONTOU! {o['titulo']}"]
+    linhas.append(f"De {brl(o['preco_antigo'])} por {brl(o['preco'])} (-{p}%)" if p else f"Por {brl(o['preco'])}")
+    if o.get("cupom"):
+        linhas.append(f"🎟️ Cupom: {o['cupom']}")
+    linhas += [f"🛒 Na {o['loja']}", "", "👉 Link na bio: descontouofertas.com.br",
+               "⚠️ Preço pode mudar a qualquer momento",
+               f"#publi #linkdeafiliado #promoção #oferta #achadinhos #{o['nicho']}"]
+    return "\n".join(linhas)
 
 
 def ler_iso_seguro(s):
@@ -171,4 +220,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--simulado")
     ap.add_argument("--sem-telegram", action="store_true")
+    ap.add_argument("--sem-videos", action="store_true")
     sys.exit(rodar(ap.parse_args()))

@@ -40,6 +40,7 @@ FILTROS = {
 }
 
 MAX_OFERTAS_SITE = 40            # ofertas automáticas mantidas no site
+MAX_VIDEOS_POR_RODADA = 2        # Reels/Shorts gerados por rodada (as melhores ofertas novas)
 MAX_POSTS_POR_RODADA = 4         # ofertas novas enviadas ao Telegram por rodada
 DIAS_VALIDADE = 3                # oferta automática sai do site depois disso, se não for revalidada
 DIAS_HISTORICO = 30              # janela de histórico de preços

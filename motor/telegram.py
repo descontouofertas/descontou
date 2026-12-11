@@ -1,7 +1,9 @@
 """Envio de ofertas para o canal do Telegram via Bot API."""
 import html
 import json
+import uuid
 import urllib.request
+from pathlib import Path
 
 
 def brl(v: float) -> str:
@@ -48,4 +50,23 @@ class Telegram:
             return bool(r.get("ok"))
         except Exception as e:  # um erro no Telegram nunca derruba a rodada
             print(f"[telegram] falhou para {o['id']}: {e}")
+            return False
+
+    def enviar_video(self, arquivo: Path, legenda_texto: str) -> bool:
+        """Envia o vídeo pronto (com a legenda para copiar) para o seu chat privado."""
+        try:
+            limite = 1024
+            fronteira = uuid.uuid4().hex
+            partes = []
+            for nome, valor in (("chat_id", str(self.chat_id)), ("caption", legenda_texto[:limite])):
+                partes.append(f"--{fronteira}\r\nContent-Disposition: form-data; name=\"{nome}\"\r\n\r\n{valor}\r\n".encode())
+            partes.append(f"--{fronteira}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"{arquivo.name}\"\r\n"
+                          f"Content-Type: video/mp4\r\n\r\n".encode() + arquivo.read_bytes() + b"\r\n")
+            partes.append(f"--{fronteira}--\r\n".encode())
+            req = urllib.request.Request(f"https://api.telegram.org/bot{self.token}/sendVideo", data=b"".join(partes),
+                                         headers={"Content-Type": f"multipart/form-data; boundary={fronteira}"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return bool(json.loads(r.read().decode()).get("ok"))
+        except Exception as e:
+            print(f"[telegram] vídeo não enviado: {e}")
             return False
