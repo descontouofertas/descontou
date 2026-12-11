@@ -55,7 +55,11 @@ jobs:
 
       - name: Vídeo de exemplo
         if: ${{ inputs.video_exemplo }}
-        run: python motor/video.py --todas --max 1
+        run: |
+          python motor/video.py --todas --max 1
+          mkdir -p exemplos
+          cp "$(ls saida/videos/*.mp4 | head -1)" exemplos/video-exemplo.mp4
+          ffmpeg -v error -y -i saida/cache/abertura.wav -b:a 192k exemplos/abertura-coro.mp3
 
       - name: Guardar os vídeos gerados (aba Actions › rodada › Artifacts)
         if: hashFiles('saida/videos/*.mp4') != ''
@@ -72,6 +76,7 @@ jobs:
           git config user.name "descontou-bot"
           git config user.email "descontou-bot@users.noreply.github.com"
           git add site/ofertas.json dados/
+          if [ -d exemplos ]; then git add exemplos/; fi
           if git diff --cached --quiet; then
             echo "Nada mudou."
           else
