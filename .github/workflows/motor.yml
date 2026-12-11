@@ -3,7 +3,12 @@ name: Motor de ofertas
 on:
   schedule:
     - cron: "7,37 * * * *"    # a cada 30 minutos (minutos 7 e 37)
-  workflow_dispatch: {}       # botão "Run workflow" para rodar na hora
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+    inputs:
+      video_exemplo:
+        description: "Gerar também um vídeo de exemplo (para ouvir a abertura e a narração)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["site/**"]        # quando você envia um ofertas.json pelo painel
@@ -34,7 +39,7 @@ jobs:
       - name: Instalar ferramentas de vídeo
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q pillow edge-tts
+          pip install -q pillow edge-tts numpy pyworld
 
       - name: Testes
         run: python -m unittest discover -s motor/tests
@@ -48,12 +53,18 @@ jobs:
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
         run: python motor/main.py
 
+      - name: Vídeo de exemplo
+        if: ${{ inputs.video_exemplo }}
+        run: python motor/video.py --todas --max 1
+
       - name: Guardar os vídeos gerados (aba Actions › rodada › Artifacts)
         if: hashFiles('saida/videos/*.mp4') != ''
         uses: actions/upload-artifact@v4
         with:
           name: videos-reels-shorts
-          path: saida/videos/*.mp4
+          path: |
+            saida/videos/*.mp4
+            saida/cache/abertura.wav
           retention-days: 7
 
       - name: Salvar alterações no repositório
