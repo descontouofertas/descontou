@@ -1,11 +1,11 @@
-"""Abertura cantada: um coro estilo ópera cantando "Descontouuu".
+"""Abertura cantada: um cantor de ópera (solo) cantando "Descontouuu", com o final acentuado.
 
 Como funciona (tudo gerado aqui, sem usar áudio de terceiros):
   1. Uma voz fala "Descontou" (edge-tts no GitHub; espeak-ng serve para teste).
   2. O vocoder WORLD separa a fala em tom, timbre e sopro.
   3. Cada sílaba vira uma nota de uma melodia dramática em ré menor. O "touuu" final fica sustentado, com vibrato.
-  4. Várias cópias, em vozes de baixo a soprano, cada uma levemente desafinada e atrasada, formam o coro.
-  5. Entram por baixo um acorde de órgão/cordas, um bumbo grave e a reverberação de uma igreja.
+  4. Uma voz só, de tenor/barítono, com crescendo e vibrato largo no "touuu" (o acento do final).
+  5. Reverberação de teatro de ópera. (O modo coro antigo continua disponível: gerar(..., solo=False).)
 
 Uso: python motor/coro.py saida.wav [fala_grave.wav] [fala_aguda.wav]
 """
@@ -19,7 +19,7 @@ import numpy as np
 SR = 44100
 FP = 5.0                      # passo de análise do WORLD, em ms
 # melodia (semitons em relação a Ré4) e duração de cada sílaba "Des - con - touuu"
-MELODIA = [(-5, 0.30), (0, 0.34), (3, 1.75)]       # Lá3 → Ré4 → Fá4 sustentado
+MELODIA = [(-5, 0.30), (0, 0.34), (3, 1.85)]       # Lá3 → Ré4 → Fá4 sustentado, com acento
 VOZES = [  # (semitons de transposição, ganho, fonte, deslocamento de formantes)
     (0, 1.00, "aguda", 1.00), (0.08, 0.80, "aguda", 1.02),        # sopranos
     (-3, 0.85, "aguda", 0.97), (-2.92, 0.70, "aguda", 0.99),      # contraltos
@@ -119,7 +119,7 @@ def deslocar_formantes(sp: np.ndarray, fator: float) -> np.ndarray:
     return np.stack([np.interp(x / fator, x, linha, right=linha[-1]) for linha in sp])
 
 
-def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng) -> np.ndarray:
+def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng, acento: bool = False) -> np.ndarray:
     import pyworld as pw
     x = fala.astype(np.float64)
     f0, t = pw.harvest(x, sr, frame_period=FP, f0_floor=60, f0_ceil=600)
@@ -137,8 +137,12 @@ def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng) -> np
     inicio_final = np.argmax(nota == len(MELODIA) - 1)
     t_final = np.clip(tempo - tempo[inicio_final] - 0.35, 0, None)
     taxa, fase = 5.2 + rng.uniform(-0.4, 0.4), rng.uniform(0, 2 * np.pi)
-    vib = 0.45 * np.minimum(t_final / 0.6, 1) * np.sin(2 * np.pi * taxa * t_final + fase)
+    prof = 0.65 if acento else 0.45
+    vib = prof * np.minimum(t_final / 0.6, 1) * np.sin(2 * np.pi * taxa * t_final + fase)
     semis += np.where(nota == len(MELODIA) - 1, vib, 0)
+    if acento:   # ataque operístico: a nota final começa um pouco abaixo e "sobe" até o tom
+        t_ini = tempo - tempo[inicio_final]
+        semis += np.where((nota == len(MELODIA) - 1) & (t_ini < 0.18), -1.2 * (1 - np.clip(t_ini / 0.18, 0, 1)), 0)
     # deslize suave entre as notas (portamento)
     semis = np.convolve(np.pad(semis, 6, mode="edge"), np.ones(13) / 13, mode="valid")
     novo_f0 = REF_RE4 * 2 ** (semis / 12)
@@ -146,6 +150,11 @@ def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng) -> np
     novo_f0 = np.where((nota >= 0) & (sonoro | (nota == len(MELODIA) - 1)), novo_f0, 0)
     ap2 = np.where(novo_f0[:, None] > 0, np.minimum(ap2, 0.35) * 0.6 + 0.12, ap2)   # um pouco de sopro
     sp2 = deslocar_formantes(sp2, formante)
+    if acento:   # crescendo no "touuu": cresce até 70% da nota e segura forte
+        t_ini = np.clip(tempo - tempo[inicio_final], 0, None)
+        dur_final = tempo[-1] - tempo[inicio_final]
+        ganho = np.where(nota == len(MELODIA) - 1, 0.55 + 0.6 * np.clip(t_ini / (0.7 * dur_final), 0, 1), 0.7)
+        sp2 = sp2 * (ganho ** 2)[:, None]
     y = pw.synthesize(np.ascontiguousarray(novo_f0), np.ascontiguousarray(sp2), np.ascontiguousarray(ap2), sr,
                       frame_period=FP)
     return y
@@ -183,13 +192,16 @@ def bumbo(sr: int) -> np.ndarray:
     return np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 3.2)
 
 
-def gerar(destino: Path, fala_grave: Path, fala_aguda: Path | None = None, semente: int = 7) -> Path:
+def gerar(destino: Path, fala_grave: Path, fala_aguda: Path | None = None, semente: int = 7,
+          solo: bool = True) -> Path:
     rng = np.random.default_rng(semente)
     falas = {"grave": ler_wav(fala_grave), "aguda": ler_wav(fala_aguda or fala_grave)}
     if fala_aguda is None:                  # uma só voz: sobe o timbre para fazer as vozes agudas
         VOZ_FORM = {"aguda": 1.12, "grave": 1.0}
     else:
         VOZ_FORM = {"aguda": 1.0, "grave": 1.0}
+    if solo:
+        return _gerar_solo(destino, falas["grave"], rng)
     canais = []
     for transp, ganho, fonte, form in VOZES:
         y = cantar(falas[fonte], SR, transp, form * VOZ_FORM[fonte], rng) * ganho
@@ -222,6 +234,25 @@ def gerar(destino: Path, fala_grave: Path, fala_aguda: Path | None = None, semen
         saida[c, :n] += seco[c] * 0.72
         saida[c] += mol * 0.42
     fade = np.linspace(1, 0, int(0.5 * SR)) ** 2
+    saida[:, -len(fade):] *= fade
+    saida /= np.max(np.abs(saida)) / 0.89
+    gravar_wav(destino, saida.T)
+    return destino
+
+
+def _gerar_solo(destino: Path, fala: np.ndarray, rng) -> Path:
+    """Um tenor só, com o final acentuado, num teatro."""
+    y = cantar(fala, SR, -12 + 12, 1.0, rng, acento=True)
+    fim = int(0.22 * SR)
+    y[-fim:] *= np.linspace(1, 0, fim) ** 1.3
+    y /= np.max(np.abs(y)) + 1e-9
+    cauda = int(1.0 * SR)
+    saida = np.zeros((2, len(y) + cauda))
+    for c in range(2):
+        mol = reverb(y, SR, 1.9, rng)[: len(y) + cauda]
+        saida[c, : len(y)] += y * 0.85
+        saida[c] += mol * 0.32
+    fade = np.linspace(1, 0, int(0.45 * SR)) ** 2
     saida[:, -len(fade):] *= fade
     saida /= np.max(np.abs(saida)) / 0.89
     gravar_wav(destino, saida.T)
