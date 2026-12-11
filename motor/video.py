@@ -6,6 +6,7 @@
   3. Preço   — de R$ X por R$ Y
   4. Chamada — "Link na bio" + site
 
+Abertura: coro estilo ópera cantando "Descontouuu" (motor/coro.py).
 Narração: voz neural brasileira (edge-tts, pt-BR-FranciscaNeural), ritmo um pouco mais lento que o normal.
 Se a voz não estiver disponível, o vídeo é gerado sem narração (as cenas usam durações padrão).
 
@@ -231,6 +232,37 @@ async def _falar(texto: str, destino: Path):
     await edge_tts.Communicate(texto, VOZ, rate=RITMO).save(str(destino))
 
 
+_ABERTURA = None
+
+
+def abertura() -> Path | None:
+    """Coro de ópera cantando "Descontouuu" (gerado uma vez por rodada e reaproveitado)."""
+    global _ABERTURA
+    if _ABERTURA is not None:
+        return _ABERTURA or None
+    destino = RAIZ / "saida" / "cache" / "abertura.wav"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        import coro
+        tmp = Path(tempfile.mkdtemp(prefix="coro-"))
+        try:
+            grave, aguda = tmp / "grave.mp3", tmp / "aguda.mp3"
+            import edge_tts
+            asyncio.run(edge_tts.Communicate("Descontou!", "pt-BR-AntonioNeural", rate="-10%").save(str(grave)))
+            asyncio.run(edge_tts.Communicate("Descontou!", VOZ, rate="-10%").save(str(aguda)))
+        except Exception:
+            if not shutil.which("espeak-ng"):
+                raise
+            grave = coro.falar_espeak("Descontou", tmp / "grave.wav", True)
+            aguda = coro.falar_espeak("Descontou", tmp / "aguda.wav", False)
+        coro.gerar(destino, grave, aguda)
+        _ABERTURA = destino
+    except Exception as e:
+        print(f"[video] coro de abertura indisponível ({type(e).__name__}: {e}); usando a narração.")
+        _ABERTURA = False
+    return _ABERTURA or None
+
+
 def narrar(textos: list[str], pasta: Path) -> list[Path | None]:
     saida = []
     for i, t in enumerate(textos):
@@ -265,11 +297,15 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
         foto = baixar_foto(o.get("imagem", ""))
         cenas = [cena_gancho(o), cena_produto(o, foto), cena_preco(o, foto), cena_chamada(o)]
         vozes = narrar(roteiro(o), tmp) if com_voz else [None] * 4
+        coro_wav = abertura() if com_voz else None
+        if coro_wav:
+            vozes[0] = coro_wav
         clipes = []
         for i, (img, voz) in enumerate(zip(cenas, vozes)):
             png = tmp / f"cena{i}.png"
             img.save(png)
-            d = max(DURACAO_PADRAO[i], duracao(voz) + 0.35) if voz else DURACAO_PADRAO[i]
+            folga = 0.05 if (i == 0 and voz is not None and voz.suffix == ".wav") else 0.35
+            d = max(DURACAO_PADRAO[i], duracao(voz) + folga) if voz else DURACAO_PADRAO[i]
             n = int(round(d * FPS))
             # leve zoom nas cenas com produto, entrada suave nas outras
             if i in (1, 2):
