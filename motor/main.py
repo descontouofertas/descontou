@@ -81,6 +81,9 @@ def rodar(args) -> int:
 
     if not args.simulado and not (os.environ.get("SHOPEE_APP_ID") and os.environ.get("SHOPEE_SECRET")):
         print("[aviso] Shopee ainda não configurada (SHOPEE_APP_ID / SHOPEE_SECRET): site mantido como está.")
+        manuais = [o for o in site_atual.get("ofertas", []) if o.get("origem") == "manual" and not o.get("exemplo")]
+        if manuais and not getattr(args, "sem_videos", False):
+            print(f"[ok] vídeos gerados para ofertas manuais: {gerar_videos(manuais, t)}")
         return 0
 
     try:
