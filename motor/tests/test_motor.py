@@ -1,6 +1,7 @@
 """Testes do motor (sem internet): python -m unittest discover -s motor/tests"""
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -131,7 +132,9 @@ class TestRodadaCompleta(unittest.TestCase):
         }), encoding="utf-8")
 
     def test_rodada(self):
-        codigo = main.rodar(Namespace(simulado=str(self.fix), sem_telegram=True))
+        main.ARQ_VIDEOS = self.tmp / "dados" / "videos.json"
+        main.PASTA_VIDEOS = self.tmp / "videos"
+        codigo = main.rodar(Namespace(simulado=str(self.fix), sem_telegram=True, sem_videos=False))
         self.assertEqual(codigo, 0)
         site = json.loads(main.ARQ_SITE.read_text(encoding="utf-8"))
         ids = [o["id"] for o in site["ofertas"]]
@@ -145,6 +148,32 @@ class TestRodadaCompleta(unittest.TestCase):
         self.assertTrue(set(auto[0]) <= set(main.CAMPOS_SITE))
         hist = json.loads(main.ARQ_HIST.read_text(encoding="utf-8"))
         self.assertIn("shopee-1", hist)
+        if shutil.which("ffmpeg"):
+            vids = json.loads(main.ARQ_VIDEOS.read_text(encoding="utf-8"))
+            self.assertEqual(len(vids), 2)                  # MAX_VIDEOS_POR_RODADA
+            self.assertEqual(len(list(main.PASTA_VIDEOS.glob("*.mp4"))), 2)
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg ausente")
+class TestVideo(unittest.TestCase):
+    def test_video_com_foto_sem_voz(self):
+        import video
+        from PIL import Image
+        video.baixar_foto = lambda url: Image.new("RGBA", (800, 600), (40, 120, 200, 255))
+        o = {"id": "shopee-9", "titulo": "Air fryer 4L antiaderente com cesto removível e timer digital",
+             "nicho": "casa", "loja": "Shopee", "preco": 249.0, "preco_antigo": 399.0, "imagem": "https://x", "cupom": "OFF10"}
+        destino = Path(tempfile.mkdtemp()) / video.nome_arquivo(o)
+        video.montar(o, destino, com_voz=False)
+        self.assertTrue(destino.exists() and destino.stat().st_size > 50_000)
+        self.assertGreater(video.duracao(destino), 9)
+        self.assertEqual(video.roteiro(o)[0], "Descontou!")
+        self.assertIn("38 por cento", video.roteiro(o)[2])
+
+    def test_legenda_post(self):
+        o = {"titulo": "Fone X", "preco": 50, "preco_antigo": 100, "loja": "Shopee", "nicho": "tech"}
+        t = main.legenda_post(o)
+        self.assertIn("(-50%)", t)
+        self.assertIn("#publi", t)
 
 
 if __name__ == "__main__":
