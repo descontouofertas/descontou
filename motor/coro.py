@@ -154,7 +154,12 @@ def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng) -> np
 def reverb(sinal: np.ndarray, sr: int, segundos: float, rng) -> np.ndarray:
     n = int(sr * segundos)
     t = np.arange(n) / sr
-    ir = rng.normal(0, 1, n) * np.exp(-t / (segundos / 6.5))
+    ruido = rng.normal(0, 1, n)
+    # sala "escura": o brilho morre mais rápido que os graves (filtro passa-baixa que fecha com o tempo)
+    grave = np.convolve(ruido, np.ones(24) / 24, mode="same")
+    medio = np.convolve(ruido, np.ones(6) / 6, mode="same")
+    mistura = np.exp(-t / 0.18)
+    ir = (medio * mistura + grave * 2.2 * (1 - mistura)) * np.exp(-t / (segundos / 6.5))
     ir[: int(0.012 * sr)] = 0                        # pré-atraso
     ir /= np.sqrt(np.sum(ir ** 2))
     m = len(sinal) + n
@@ -188,6 +193,8 @@ def gerar(destino: Path, fala_grave: Path, fala_aguda: Path | None = None, semen
     canais = []
     for transp, ganho, fonte, form in VOZES:
         y = cantar(falas[fonte], SR, transp, form * VOZ_FORM[fonte], rng) * ganho
+        cauda_voz = int(0.25 * SR)               # cada cantor termina suave, sem corte seco
+        y[-cauda_voz:] *= np.linspace(1, 0, cauda_voz) ** 1.5
         y = np.concatenate([np.zeros(int(rng.uniform(0, 0.03) * SR)), y])     # cantores não entram juntos
         pan = rng.uniform(-0.6, 0.6)
         canais.append((y, pan))
@@ -206,12 +213,14 @@ def gerar(destino: Path, fala_grave: Path, fala_aguda: Path | None = None, semen
     for c in range(2):
         seco[c, ini_longa: ini_longa + len(pad)] += pad[: n - ini_longa]
         seco[c, ini_longa: ini_longa + len(hit)] += hit[: n - ini_longa]
+    rampa = int(0.3 * SR)
+    seco[:, -rampa:] *= np.linspace(1, 0, rampa)
     cauda = int(0.9 * SR)
     saida = np.zeros((2, n + cauda))
     for c in range(2):
         mol = reverb(seco[c], SR, 2.4, rng)[: n + cauda]
         saida[c, :n] += seco[c] * 0.72
-        saida[c] += mol * 0.55
+        saida[c] += mol * 0.42
     fade = np.linspace(1, 0, int(0.5 * SR)) ** 2
     saida[:, -len(fade):] *= fade
     saida /= np.max(np.abs(saida)) / 0.89

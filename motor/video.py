@@ -67,9 +67,9 @@ def roteiro(o: dict) -> list[str]:
     """Uma frase de narração por cena."""
     p = pct(o)
     nome = titulo_curto(o["titulo"], 70).rstrip("…")
-    preco = f"De {brl(o['preco_antigo'])} por apenas {brl(o['preco'])}." if p else f"Por apenas {brl(o['preco'])}."
-    extra = f" São {p} por cento de desconto na {o['loja']}." if p else f" Na {o['loja']}."
-    return ["Descontou!", f"{nome}.", preco + extra, "Corre que acaba! O link está na bio."]
+    preco = (f"De {brl(o['preco_antigo'])} por só {brl(o['preco'])}! {p} por cento de desconto." if p
+             else f"Por só {brl(o['preco'])}, na {o['loja']}.")
+    return ["Descontou!", f"{nome}.", preco, "Corre que acaba! Link na bio."]
 
 
 # ---------- desenho ----------
@@ -266,10 +266,14 @@ def abertura() -> Path | None:
 def narrar(textos: list[str], pasta: Path) -> list[Path | None]:
     saida = []
     for i, t in enumerate(textos):
-        arq = pasta / f"voz{i}.mp3"
+        bruto, arq = pasta / f"voz{i}.mp3", pasta / f"voz{i}.wav"
         try:
-            asyncio.run(_falar(t, arq))
-            saida.append(arq if arq.exists() and arq.stat().st_size > 0 else None)
+            asyncio.run(_falar(t, bruto))
+            # tira o silêncio que a voz sintética deixa no começo e no fim
+            corta = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
+            rodar(["ffmpeg", "-y", "-i", str(bruto), "-af", f"{corta},areverse,{corta},areverse",
+                   "-ar", "44100", "-ac", "2", str(arq)])
+            saida.append(arq if arq.exists() and arq.stat().st_size > 1000 else None)
         except Exception as e:
             print(f"[video] narração indisponível ({type(e).__name__}); seguindo sem voz.")
             return [None] * len(textos)
@@ -304,7 +308,7 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
         for i, (img, voz) in enumerate(zip(cenas, vozes)):
             png = tmp / f"cena{i}.png"
             img.save(png)
-            folga = 0.05 if (i == 0 and voz is not None and voz.suffix == ".wav") else 0.35
+            folga = 0.05 if i == 0 else 0.4
             d = max(DURACAO_PADRAO[i], duracao(voz) + folga) if voz else DURACAO_PADRAO[i]
             n = int(round(d * FPS))
             # leve zoom nas cenas com produto, entrada suave nas outras
