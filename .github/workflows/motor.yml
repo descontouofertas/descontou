@@ -2,7 +2,7 @@ name: Motor de ofertas
 
 on:
   schedule:
-    - cron: "17 * * * *"      # de hora em hora (minuto 17)
+    - cron: "7,37 * * * *"    # a cada 30 minutos (minutos 7 e 37)
   workflow_dispatch: {}       # botão "Run workflow" para rodar na hora
   push:
     branches: [main]
