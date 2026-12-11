@@ -11,7 +11,7 @@ Tudo o que é código já está pronto. Faltam só as etapas que precisam do seu
 | `site/ofertas.json` | As ofertas que aparecem no site (o motor atualiza sozinho) |
 | `motor/` | O robô que busca as promoções na Shopee, confere se a queda de preço é real e posta no Telegram |
 | `dados/` | Histórico de preços (o motor usa para pegar desconto falso) |
-| `.github/workflows/motor.yml` | Faz o motor rodar sozinho de hora em hora, de graça, e publica o site |
+| `.github/workflows/motor.yml` | Faz o motor rodar sozinho a cada 30 minutos, de graça, e publica o site |
 
 ## Etapa 1 — Inscrição nos programas de afiliados (comece hoje)
 
@@ -39,7 +39,7 @@ Tudo o que é código já está pronto. Faltam só as etapas que precisam do seu
 2. Crie dois segredos:
    - `SHOPEE_APP_ID` = seu App ID
    - `SHOPEE_SECRET` = seu App Secret
-3. Rode o workflow de novo (Actions › Motor de ofertas › Run workflow). A partir daí, de hora em hora o site recebe as melhores ofertas da Shopee, já com o seu link de afiliado.
+3. Rode o workflow de novo (Actions › Motor de ofertas › Run workflow). A partir daí, a cada 30 minutos o site recebe as melhores ofertas da Shopee, já com o seu link de afiliado.
 
 ## Etapa 4 — Telegram (por último)
 
@@ -52,6 +52,15 @@ Tudo o que é código já está pronto. Faltam só as etapas que precisam do seu
 5. No arquivo `site/index.html`, procure `telegram: ""` e coloque `telegram: "https://t.me/descontou_ofertas"` (ou me peça que eu faço).
 
 O motor posta no máximo 4 ofertas novas por hora, alternando os nichos, para o canal não virar spam.
+
+## Vídeos automáticos (Reels, Shorts, TikTok)
+
+A cada rodada, o motor cria um vídeo vertical de cerca de 10 segundos para as **2 melhores ofertas novas** (até 2 por rodada). Ofertas de exemplo não ganham vídeo.
+- 4 cenas: gancho "DESCONTOU!" com o % OFF → foto e nome do produto → preço "de / por" → "Link na bio".
+- Narração com voz brasileira natural (Francisca), em ritmo calmo. Não tem música de fundo, para evitar problemas de direitos autorais (dá para pôr um som em alta direto no app ao postar).
+- **Onde pegar os vídeos:** no GitHub, abra **Actions**, clique na rodada e, em **Artifacts**, baixe **videos-reels-shorts**. Os vídeos ficam guardados por 7 dias.
+- **Mais prático:** crie o secret `TELEGRAM_ADMIN_CHAT_ID` com o número do seu chat privado com o bot. Cada vídeo chega no seu Telegram com a legenda pronta para copiar (com #publi).
+- Para gerar à mão: `python motor/video.py --id <id-da-oferta>`.
 
 ## Como as ofertas são escolhidas
 
