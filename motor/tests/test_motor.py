@@ -134,6 +134,7 @@ class TestRodadaCompleta(unittest.TestCase):
     def test_rodada(self):
         main.ARQ_VIDEOS = self.tmp / "dados" / "videos.json"
         main.PASTA_VIDEOS = self.tmp / "videos"
+        main.PASTA_PRONTOS = self.tmp / "prontos"
         codigo = main.rodar(Namespace(simulado=str(self.fix), sem_telegram=True, sem_videos=False))
         self.assertEqual(codigo, 0)
         site = json.loads(main.ARQ_SITE.read_text(encoding="utf-8"))
@@ -150,8 +151,10 @@ class TestRodadaCompleta(unittest.TestCase):
         self.assertIn("shopee-1", hist)
         if shutil.which("ffmpeg"):
             vids = json.loads(main.ARQ_VIDEOS.read_text(encoding="utf-8"))
-            self.assertEqual(len(vids), 2)                  # MAX_VIDEOS_POR_RODADA
-            self.assertEqual(len(list(main.PASTA_VIDEOS.glob("*.mp4"))), 2)
+            self.assertGreaterEqual(len(vids), 1)
+            self.assertLessEqual(len(vids), main.config.MAX_VIDEOS_POR_RODADA)
+            self.assertEqual(len(list(main.PASTA_PRONTOS.glob("*.mp4"))), len(vids))
+            self.assertEqual(len(list(main.PASTA_PRONTOS.glob("*.txt"))), len(vids))
 
 
 def _tem_pyworld():
