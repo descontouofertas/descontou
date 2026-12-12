@@ -17,6 +17,12 @@
    "video": "rLfdaqnmHvY",
    "arquivo": "short-hook-15s.mp4",
    "tipo": "avulso"
+  },
+  "avulso:short-banho.mp4": {
+   "quando": "2026-12-12T19:18:26Z",
+   "video": "vqlhx2CJbOk",
+   "arquivo": "short-banho.mp4",
+   "tipo": "avulso"
   }
  },
  "contador": 2,
