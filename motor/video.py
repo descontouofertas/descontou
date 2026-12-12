@@ -51,6 +51,11 @@ def brl(v: float) -> str:
     return "R$ " + s.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def na_loja(loja: str) -> str:
+    """'no Mercado Livre', 'na Shopee'."""
+    return ("no " if loja.lower().startswith(("mercado", "aliexpress")) else "na ") + loja
+
+
 def pct(o: dict) -> int:
     a, p = float(o.get("preco_antigo") or 0), float(o["preco"])
     return round((1 - p / a) * 100) if a > p > 0 else 0
@@ -68,7 +73,7 @@ def roteiro(o: dict) -> list[str]:
     p = pct(o)
     nome = titulo_curto(o["titulo"], 70).rstrip("…")
     preco = (f"De {brl(o['preco_antigo'])} por só {brl(o['preco'])}! {p} por cento de desconto." if p
-             else f"Por só {brl(o['preco'])}, na {o['loja']}.")
+             else f"Por só {brl(o['preco'])}, {na_loja(o['loja'])}.")
     return ["Descontou!", f"{nome}.", preco, "Corre que acaba! Link na bio."]
 
 
@@ -193,7 +198,7 @@ def cena_preco(o, foto):
     centro(d, 1280, preco, fp, VERMELHO)
     if o.get("cupom"):
         centro(d, 1530, f"Cupom: {o['cupom']}", fonte("negrito", 56), "#0A7A3E")
-    centro(d, 1680, f"na {o['loja']}", fonte("semi", 50), PRETO)
+    centro(d, 1680, na_loja(o['loja']), fonte("semi", 50), PRETO)
     return img
 
 

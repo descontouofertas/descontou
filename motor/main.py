@@ -199,7 +199,7 @@ def legenda_post(o: dict) -> str:
     linhas.append(f"De {brl(o['preco_antigo'])} por {brl(o['preco'])} (-{p}%)" if p else f"Por {brl(o['preco'])}")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
-    linhas += [f"🛒 Na {o['loja']}", "", "👉 Link na bio: descontouofertas.com.br",
+    linhas += ["🛒 " + ("No " if o["loja"].lower().startswith(("mercado", "aliexpress")) else "Na ") + o["loja"], "", "👉 Link na bio: descontouofertas.com.br",
                "⚠️ Preço pode mudar a qualquer momento",
                f"#publi #linkdeafiliado #promoção #oferta #achadinhos #{o['nicho']}"]
     return "\n".join(linhas)
