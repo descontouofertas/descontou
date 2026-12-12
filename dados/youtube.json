@@ -23,9 +23,15 @@
    "video": "vqlhx2CJbOk",
    "arquivo": "short-banho.mp4",
    "tipo": "avulso"
+  },
+  "shopee-18799900509": {
+   "quando": "2026-12-12T20:28:18Z",
+   "video": "6QtnMb9BSm8",
+   "arquivo": "smartwatch-t900-ultra-com-nfc-e-monitor-de-saude-99900509.mp4",
+   "tipo": "produto"
   }
  },
- "contador": 2,
+ "contador": 3,
  "promo_idx": 0,
- "ultimo_nicho": "beleza"
+ "ultimo_nicho": "tech"
 }
