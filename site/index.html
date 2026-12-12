@@ -2,6 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics (visitas e cliques nas ofertas) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N0DVCWMYTW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-N0DVCWMYTW', { anonymize_ip: true });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descontou Ofertas | Os maiores descontos do dia</title>
 <meta name="description" content="Ofertas conferidas na Shopee, Mercado Livre e Amazon. Casa, beleza, moda e tecnologia com desconto real.">
@@ -275,6 +283,7 @@ function hero(){
   $("#hero").hidden = false;
   $("#heroImg").src = safeUrl(cand.imagem); $("#heroImg").alt = cand.titulo;
   $("#heroLink").href = safeUrl(cand.link); $("#heroBtn").href = safeUrl(cand.link);
+  ["#heroLink","#heroBtn"].forEach(sel => Object.assign($(sel).dataset, {id: cand.id||"", loja: cand.loja||"", nicho: cand.nicho||"", pct: String(p||0), lugar: "destaque"}));
   const d = new Date(); $("#heroRot").textContent = "ACHADO DO DIA · " + String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0");
   $("#heroLoja").textContent = (cand.loja + " · " + nomeNicho(cand.nicho)).toUpperCase();
   $("#achadoTitulo").textContent = cand.titulo;
@@ -294,7 +303,7 @@ function cartao(o, grande){
     ? `<span class="ver">Ver preço ${esc(naLoja(o.loja))} →</span>`
     : `<div class="preco">${p ? `<s>${num(o.preco_antigo)}</s>` : ""}<span>${brl(o.preco)}</span></div><span class="mono conf">PREÇO DE ${quando(o)}</span>`;
   const cupom = o.cupom ? `<button class="cupom" type="button" data-cupom="${esc(o.cupom)}">CUPOM: <b>${esc(o.cupom)}</b> (copiar)</button>` : "";
-  return `<a class="item${grande ? " grande" : ""}" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored">
+  return `<a class="item${grande ? " grande" : ""}" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored" data-id="${esc(o.id||"")}" data-loja="${esc(o.loja||"")}" data-nicho="${esc(o.nicho||"")}" data-pct="${p||0}">
     <div class="foto">${img}${p ? `<span class="off painel">−${p}%</span>` : ""}</div>
     <div class="info">
       <span class="loja mono">${esc((o.loja + (o.nicho ? " · " + nomeNicho(o.nicho) : "")).toUpperCase())}</span>
@@ -357,6 +366,19 @@ async function init(){
   document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar().catch(()=>{}); });
 }
 init();
+</script>
+<script>
+// Diagnóstico: conta cada clique numa oferta (evento "clique_oferta" no Google Analytics)
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+  if (!a || typeof gtag !== "function") return;
+  const d = a.dataset || {};
+  gtag("event", "clique_oferta", {
+    loja: d.loja || "", oferta_id: d.id || "", nicho: d.nicho || "",
+    desconto: Number(d.pct || 0), lugar: d.lugar || "grade",
+    transport_type: "beacon"
+  });
+}, true);
 </script>
 </body>
 </html>
