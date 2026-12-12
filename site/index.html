@@ -174,7 +174,8 @@ const ICONES = {
 let todas = [], filtro = "todas";
 const $ = s => document.querySelector(s);
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const pct = o => o.preco_antigo > o.preco ? Math.round((1 - o.preco/o.preco_antigo)*100) : 0;
+const semPreco = o => !!o.sem_preco || !(o.preco > 0);
+const pct = o => !semPreco(o) && o.preco_antigo > o.preco ? Math.round((1 - o.preco/o.preco_antigo)*100) : 0;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "#";
 
@@ -193,7 +194,7 @@ function render(){
   let lista = todas.filter(o => (filtro==="todas" || o.nicho===filtro) && (!q || (o.titulo+" "+o.loja).toLowerCase().includes(q)));
   const s = $("#sort").value;
   if (s==="desconto") lista.sort((a,b)=>pct(b)-pct(a));
-  else if (s==="menor") lista.sort((a,b)=>a.preco-b.preco);
+  else if (s==="menor") lista.sort((a,b)=>(semPreco(a)?1e12:a.preco)-(semPreco(b)?1e12:b.preco));
   else lista.sort((a,b)=>new Date(b.adicionado)-new Date(a.adicionado));
 
   $("#count").textContent = lista.length === 1 ? "1 oferta" : `${lista.length} ofertas`;
@@ -211,8 +212,10 @@ function render(){
         <span class="niche">${esc(nicho)}</span>
         <h2 class="title">${esc(o.titulo)}</h2>
         ${o.cupom?`<button class="coupon" type="button" data-cupom="${esc(o.cupom)}">Cupom: <b>${esc(o.cupom)}</b> (toque para copiar)</button>`:""}
-        <div class="prices">${p?`<span class="old">${brl(o.preco_antigo)}</span>`:""}<span class="new">${brl(o.preco)}</span></div>
-        <a class="go" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored" aria-label="Pegar oferta: ${esc(o.titulo)} (${esc(o.loja)})">Pegar oferta
+        <div class="prices">${semPreco(o)
+          ? `<span class="new" style="font-size:15px">Preço baixo hoje 🔥</span>`
+          : `${p?`<span class="old">${brl(o.preco_antigo)}</span>`:""}<span class="new">${brl(o.preco)}</span>`}</div>
+        <a class="go" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored" aria-label="${semPreco(o)?"Ver preço":"Pegar oferta"}: ${esc(o.titulo)} (${esc(o.loja)})">${semPreco(o) ? "Ver preço " + (/^(mercado|aliexpress)/i.test(o.loja)?"no ":"na ") + esc(o.loja) : "Pegar oferta"}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
       </div>
     </article>`;
