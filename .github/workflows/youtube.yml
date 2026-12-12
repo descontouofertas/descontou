@@ -1,0 +1,45 @@
+name: YouTube Shorts
+
+on:
+  schedule:
+    # 6 envios por dia (horário de Brasília = UTC-3): 07:15, 10:15, 13:15, 16:15, 19:15, 21:45
+    - cron: "15 10,13,16,19,22 * * *"
+    - cron: "45 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-ofertas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Publicar o próximo Short
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python motor/youtube.py
+
+      - name: Salvar o que foi publicado
+        run: |
+          git config user.name "descontou-bot"
+          git config user.email "descontou-bot@users.noreply.github.com"
+          git add dados/youtube.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "YouTube: Short publicado $(date -u +'%Y-%m-%d %H:%M') UTC"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
