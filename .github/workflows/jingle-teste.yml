@@ -1,6 +1,6 @@
 name: Jingle de teste
 
-# Gera um vídeo de teste (não mexe no site nem nos vídeos publicados).
+# Tarefa de teste: gera o Reel institucional (não mexe no site nem nos vídeos publicados).
 on:
   workflow_dispatch:
 
@@ -12,9 +12,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  jingle:
+  institucional:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -23,32 +23,15 @@ jobs:
       - name: Ferramentas
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q pillow edge-tts numpy pyworld "setuptools<81"
-      - name: Gerar vídeo de teste (abertura com som + "Descontou!" falado)
-        env:
-          ABERTURA: som
-          ESTILO: vitrine
+          pip install -q pillow edge-tts numpy
+      - name: Gerar Reel institucional
         run: |
           mkdir -p exemplos
-          python motor/video.py --id shopee-23998928641 --saida tmp
-          cp tmp/*.mp4 exemplos/video-teste-vitrine.mp4
-      - name: Teste de pronúncia
-        run: |
-          cd motor && python - <<'PY'
-          import asyncio, edge_tts
-          from pronuncia import falado
-          frases = ["Air Fryer 6,5L Forno Elétrico 3 em 1.", "Echo Dot 5ª geração com Alexa.",
-                    "Copo Stanley Quencher 887ml.", "Fone JBL Tune 520BT Bluetooth.", "Kindle 16GB.",
-                    "Fire TV Stick HD.", "Smartwatch Band 119 Plus.", "Kit 4 shorts 2 em 1 dry fit.",
-                    "Loção hidratante CeraVe 473ml.", "Está com preço baixo na Amazon.", "Pegue na Shopee."]
-          texto = " ... ".join(falado(f) for f in frases)
-          print(texto)
-          asyncio.run(edge_tts.Communicate(texto, "pt-BR-FranciscaNeural", rate="-8%").save("../exemplos/pronuncia-teste.mp3"))
-          PY
+          python motor/institucional.py exemplos/reels-institucional.mp4
       - name: Salvar
         run: |
           git config user.name "descontou-bot"
           git config user.email "bot@descontouofertas.com.br"
-          git add exemplos/video-teste-vitrine.mp4 exemplos/pronuncia-teste.mp3
-          git commit -m "Vídeo de teste" || exit 0
+          git add exemplos/reels-institucional.mp4
+          git commit -m "Reel institucional" || exit 0
           git pull --rebase -q && git push
