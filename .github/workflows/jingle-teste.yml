@@ -1,6 +1,6 @@
 name: Jingle de teste
 
-# Tarefa de teste: baixa fotos de produtos para a maquete do site (não mexe no site nem nos vídeos).
+# Gera um vídeo de teste (não mexe no site nem nos vídeos publicados).
 on:
   workflow_dispatch:
 
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  fotos:
+  jingle:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,32 +20,22 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Baixar fotos
+      - name: Ferramentas
         run: |
-          pip install -q pillow
-          mkdir -p exemplos/fotos
-          python - <<'PY'
-          import io, json, urllib.request
-          from PIL import Image
-          ids = ["shopee-23998928641", "shopee-16201374406", "shopee-58204349628", "shopee-21328568944",
-                 "shopee-22599204309", "shopee-42009375078", "ml-1cWtyqr", "ml-33MN4DH", "amz-B09B8VGCR8",
-                 "amz-B0BTHRMZV4", "ml-1sN3xbZ", "shopee-22994974526", "amz-B07RK4HST7"]
-          ofertas = {o["id"]: o for o in json.load(open("site/ofertas.json"))["ofertas"]}
-          for i in ids:
-              url = ofertas[i]["imagem"]
-              try:
-                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                  img = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB")
-                  img.thumbnail((900, 900))
-                  img.save(f"exemplos/fotos/{i}.jpg", quality=86)
-                  print("ok", i, img.size)
-              except Exception as e:
-                  print("ERRO", i, e)
-          PY
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow edge-tts numpy pyworld "setuptools<81"
+      - name: Gerar vídeo de teste (abertura com som + "Descontou!" falado)
+        env:
+          ABERTURA: som
+          ESTILO: vitrine
+        run: |
+          mkdir -p exemplos
+          python motor/video.py --id shopee-23998928641 --saida tmp
+          cp tmp/*.mp4 exemplos/video-teste-vitrine.mp4
       - name: Salvar
         run: |
           git config user.name "descontou-bot"
           git config user.email "bot@descontouofertas.com.br"
-          git add exemplos/fotos
-          git commit -m "Fotos para a maquete" || exit 0
+          git add exemplos/video-teste-vitrine.mp4
+          git commit -m "Vídeo de teste" || exit 0
           git pull --rebase -q && git push
