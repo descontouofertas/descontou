@@ -1,13 +1,5 @@
 {
- "enviados": {
-  "shopee-16201374406": {
-   "quando": "2026-12-12T15:17:40Z",
-   "video": "QVU1mrLgrIs",
-   "arquivo": "smartwatch-band-119-plus-com-monitor-fitness-01374406.mp4",
-   "tipo": "produto"
-  }
- },
- "contador": 1,
- "promo_idx": 0,
- "ultimo_nicho": "tech"
+ "enviados": {},
+ "contador": 0,
+ "promo_idx": 0
 }
