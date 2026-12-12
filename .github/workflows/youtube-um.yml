@@ -1,0 +1,38 @@
+name: YouTube - publicar um video
+
+on:
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: "Vídeo a publicar (com .txt do mesmo nome)"
+        default: "exemplos/short-hook-15s.mp4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-ofertas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Publicar
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python motor/youtube_um.py "${{ github.event.inputs.arquivo }}"
+      - name: Salvar
+        run: |
+          git config user.name "descontou-bot"
+          git config user.email "descontou-bot@users.noreply.github.com"
+          git add dados/youtube.json
+          git commit -m "YouTube: vídeo avulso publicado" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
