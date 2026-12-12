@@ -1,6 +1,6 @@
 name: Jingle de teste
 
-# Tarefa de teste: gera o Reel institucional (não mexe no site nem nos vídeos publicados).
+# Tarefa de teste: Reel mudo do site (não mexe no site nem nos vídeos publicados).
 on:
   workflow_dispatch:
 
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  institucional:
+  reel-site:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -23,15 +23,17 @@ jobs:
       - name: Ferramentas
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q pillow edge-tts numpy
-      - name: Gerar Reel institucional
+          pip install -q pillow numpy playwright
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Capturar o site e montar o Reel
         run: |
-          mkdir -p exemplos
-          python motor/institucional.py exemplos/reels-institucional.mp4
+          mkdir -p exemplos tmp
+          python motor/reel_site.py capturar tmp/site
+          python motor/reel_site.py montar tmp/site exemplos/reel-site.mp4
       - name: Salvar
         run: |
           git config user.name "descontou-bot"
           git config user.email "bot@descontouofertas.com.br"
-          git add exemplos/reels-institucional.mp4
-          git commit -m "Reel institucional" || exit 0
+          git add exemplos/reel-site.mp4
+          git commit -m "Reel do site" || exit 0
           git pull --rebase -q && git push
