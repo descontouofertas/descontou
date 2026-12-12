@@ -42,12 +42,12 @@ VOZ = "pt-BR-FranciscaNeural"
 RITMO = "-8%"                     # um pouco mais devagar: claro e natural
 DURACAO_PADRAO = [1.6, 2.8, 3.6, 2.6]
 # Abertura: "coro" = tenor cantando (antigo) | "som" = som de achadinho + a narradora dizendo "Descontou!"
-ABERTURA = os.environ.get("ABERTURA", "coro")
+ABERTURA = os.environ.get("ABERTURA", "som")
 LOGO_MIN = 1.1          # tempo mínimo do logo na tela (s)
 FALA_INICIO = 0.10      # a narradora diz "Descontou!" junto com o som, logo no começo
 ATRASO_PRODUTO = 0.15   # a voz só começa 0,15 s depois que o produto aparece
 # Visual: "classico" (vermelho, antigo) | "vitrine" (mesmo estilo do novo site)
-ESTILO = os.environ.get("ESTILO", "classico")
+ESTILO = os.environ.get("ESTILO", "vitrine")
 INSTAGRAM = "@descontouofertas__"
 SITE = "descontouofertas.com.br"
 
