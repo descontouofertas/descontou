@@ -359,6 +359,8 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
                       f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},format=yuv420p")
             else:
                 vf = f"fps={FPS},format=yuv420p,fade=t=in:st=0:d=0.15"
+                if ESTILO == "vitrine" and i > 0:   # corte seco: o produto aparece inteiro no 1º quadro
+                    vf = f"fps={FPS},format=yuv420p"
             entrada_audio = ["-i", str(voz)] if voz else ["-f", "lavfi", "-t", f"{d:.3f}", "-i", "anullsrc=r=44100:cl=stereo"]
             clipe = tmp / f"clipe{i}.mp4"
             rodar(["ffmpeg", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", str(png), *entrada_audio,
