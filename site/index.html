@@ -86,7 +86,8 @@ select{height:44px;border:var(--linha);background:#fff;font:600 14px 'Inter Tigh
 .preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;font-family:'IBM Plex Mono',monospace}
 .preco s{font-size:13px;color:var(--cinza)}
 .preco span{font-size:20px;font-weight:600;padding:0 6px}
-.ver{font-weight:700;font-size:14px}
+.ver{font-weight:700;font-size:14px;margin-top:auto}
+.conf{font-size:10px;letter-spacing:.04em;color:var(--cinza)}
 .cupom{font-family:'IBM Plex Mono',monospace;font-size:12px;border:2px dashed var(--tinta);background:#fff;padding:6px 8px;text-align:left;cursor:pointer}
 .item.grande{grid-column:span 2;grid-row:span 2}
 .item.grande .foto{aspect-ratio:auto;flex:1 1 auto;min-height:420px}
@@ -238,7 +239,9 @@ footer nav{display:flex;gap:20px;font-weight:600;color:var(--tinta)}
 const CONFIG = {
   telegram: "",            // ex.: "https://t.me/descontou_ofertas" — vazio até o canal existir
   dataUrl: "ofertas.json",
-  maxDiasOferta: 7         // ofertas mais antigas que isso somem sozinhas
+  maxDiasOferta: 7,        // ofertas mais antigas que isso somem sozinhas
+  horasPrecoValido: 24,    // preço sem nova conferência há mais que isso: o site para de mostrar o valor
+  atualizarMinutos: 5      // a página busca as ofertas de novo sozinha, sem recarregar
 };
 const NICHOS = [{id:"todas",nome:"Tudo"},{id:"casa",nome:"Casa"},{id:"beleza",nome:"Beleza"},{id:"moda",nome:"Moda"},{id:"tech",nome:"Tech"}];
 
@@ -246,7 +249,10 @@ let todas = [], filtro = "todas";
 const $ = s => document.querySelector(s);
 const brl = v => Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const num = v => Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const semPreco = o => !!o.sem_preco || !(o.preco > 0);
+const conferido = o => new Date(o.verificado || o.adicionado).getTime();
+const precoVelho = o => !o.sem_preco && Date.now() - conferido(o) > CONFIG.horasPrecoValido*36e5;
+const semPreco = o => !!o.sem_preco || !(o.preco > 0) || precoVelho(o);
+const quando = o => { const d = new Date(conferido(o)); return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+" "+hora(d); };
 const pct = o => !semPreco(o) && o.preco_antigo > o.preco ? Math.round((1 - o.preco/o.preco_antigo)*100) : 0;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "#";
@@ -262,7 +268,7 @@ function filtradas(){
 }
 
 function hero(){
-  const cand = todas.filter(o => o.destaque && o.imagem)[0]
+  const cand = todas.filter(o => o.destaque && o.imagem && !semPreco(o))[0]
     || todas.filter(o => o.imagem && pct(o) >= 20).sort((a,b) => (b.preco_antigo-b.preco)-(a.preco_antigo-a.preco))[0];
   if (!cand){ $("#hero").hidden = true; return null; }
   const p = pct(cand);
@@ -277,7 +283,7 @@ function hero(){
   $("#heroDe").textContent = "de " + brl(cand.preco_antigo);
   $("#heroPor").textContent = brl(cand.preco);
   $("#heroBtn").innerHTML = "Pegar " + esc(naLoja(cand.loja)) + ' <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-  $("#heroObs").textContent = (cand.verificado ? "Preço conferido às " + hora(cand.verificado) + ". " : "Preço conferido na loja. ") + "Pode mudar a qualquer momento.";
+  $("#heroObs").textContent = "Preço conferido em " + quando(cand) + ". Pode mudar a qualquer momento.";
   return cand.id;
 }
 
@@ -286,7 +292,7 @@ function cartao(o, grande){
   const img = o.imagem ? `<img src="${esc(safeUrl(o.imagem))}" alt="${esc(o.titulo)}" loading="lazy">` : "";
   const preco = semPreco(o)
     ? `<span class="ver">Ver preço ${esc(naLoja(o.loja))} →</span>`
-    : `<div class="preco">${p ? `<s>${num(o.preco_antigo)}</s>` : ""}<span>${brl(o.preco)}</span></div>`;
+    : `<div class="preco">${p ? `<s>${num(o.preco_antigo)}</s>` : ""}<span>${brl(o.preco)}</span></div><span class="mono conf">PREÇO DE ${quando(o)}</span>`;
   const cupom = o.cupom ? `<button class="cupom" type="button" data-cupom="${esc(o.cupom)}">CUPOM: <b>${esc(o.cupom)}</b> (copiar)</button>` : "";
   return `<a class="item${grande ? " grande" : ""}" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener sponsored">
     <div class="foto">${img}${p ? `<span class="off painel">−${p}%</span>` : ""}</div>
@@ -299,13 +305,14 @@ function cartao(o, grande){
 
 function render(){
   const lista = filtradas();
-  const comPreco = lista.filter(o => !semPreco(o));
-  const amz = lista.filter(o => semPreco(o));
+  const comPreco = lista.filter(o => !o.sem_preco);          // preço vencido continua aqui, como "Ver preço"
+  const amz = lista.filter(o => !!o.sem_preco);
   const s = $("#sort").value;
-  if (s==="desconto") comPreco.sort((a,b)=>pct(b)-pct(a));
-  else if (s==="menor") comPreco.sort((a,b)=>a.preco-b.preco);
+  const fim = o => semPreco(o) ? 1 : 0;                       // sem preço conferido vai para o fim
+  if (s==="desconto") comPreco.sort((a,b)=>fim(a)-fim(b) || pct(b)-pct(a));
+  else if (s==="menor") comPreco.sort((a,b)=>fim(a)-fim(b) || a.preco-b.preco);
   else comPreco.sort((a,b)=>new Date(b.adicionado)-new Date(a.adicionado));
-  const destaqueGrande = filtro==="todas" && !$("#q").value.trim() && s==="desconto";
+  const destaqueGrande = filtro==="todas" && !$("#q").value.trim() && s==="desconto" && comPreco[0] && !semPreco(comPreco[0]);
   $("#grade").innerHTML = comPreco.length
     ? comPreco.map((o,i) => cartao(o, destaqueGrande && i===0)).join("")
     : `<div class="vazio">Nenhuma oferta encontrada. Tente outra busca ou categoria.</div>`;
@@ -325,23 +332,29 @@ function renderFiltros(){
   $("#filtros").querySelectorAll(".filtro").forEach(b => b.onclick = () => { filtro=b.dataset.n; renderFiltros(); render(); });
 }
 
+async function carregar(){
+  const r = await fetch(CONFIG.dataUrl + "?v=" + Date.now(), {cache:"no-store"});
+  const d = await r.json();
+  const limite = Date.now() - CONFIG.maxDiasOferta*864e5;
+  todas = (d.ofertas||[]).filter(o => !o.exemplo && conferido(o) >= limite);
+  $("#aoVivo").textContent = `AO VIVO · ${todas.length} OFERTAS VERIFICADAS` + (d.atualizado ? ` · ATUALIZADO ${hora(d.atualizado)}` : "");
+  hero(); renderFiltros(); render();
+}
+
 async function init(){
   $("#ano").textContent = new Date().getFullYear();
   if (CONFIG.telegram){ const t=$("#telegramBtn"); t.href=CONFIG.telegram; t.target="_blank"; t.rel="noopener"; }
   else $("#telegramBtn").onclick = e => { e.preventDefault(); toast("Os alertas no Telegram abrem em breve!"); };
-  try {
-    const r = await fetch(CONFIG.dataUrl + "?v=" + Date.now(), {cache:"no-store"});
-    const d = await r.json();
-    const limite = Date.now() - CONFIG.maxDiasOferta*864e5;
-    todas = (d.ofertas||[]).filter(o => !o.exemplo && new Date(o.verificado || o.adicionado).getTime() >= limite);
-    $("#aoVivo").textContent = `AO VIVO · ${todas.length} OFERTAS VERIFICADAS` + (d.atualizado ? ` · ATUALIZADO ${hora(d.atualizado)}` : "");
-  } catch(e){
+  try { await carregar(); }
+  catch(e){
     $("#grade").innerHTML = `<div class="vazio">Não foi possível carregar as ofertas agora. Tente de novo em instantes.</div>`;
     return;
   }
-  hero(); renderFiltros(); render();
   $("#q").addEventListener("input", render);
   $("#sort").addEventListener("change", render);
+  // atualiza sozinho: a cada X minutos e quando a pessoa volta para a aba
+  setInterval(() => carregar().catch(()=>{}), CONFIG.atualizarMinutos*6e4);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar().catch(()=>{}); });
 }
 init();
 </script>
