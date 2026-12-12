@@ -1,6 +1,6 @@
 name: Jingle de teste
 
-# Tarefa de teste: gera o Reel institucional (não mexe no site nem nos vídeos publicados).
+# Tarefa de teste: amostras de pronúncia para escolher (não mexe no site nem nos vídeos).
 on:
   workflow_dispatch:
 
@@ -12,9 +12,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  institucional:
+  pronuncia:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -23,15 +23,38 @@ jobs:
       - name: Ferramentas
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q pillow edge-tts numpy
-      - name: Gerar Reel institucional
+          pip install -q edge-tts
+      - name: Gerar amostras
         run: |
-          mkdir -p exemplos
-          python motor/institucional.py exemplos/reels-institucional.mp4
+          mkdir -p exemplos/pronuncia tmp
+          python - <<'PY'
+          import asyncio, subprocess, edge_tts
+          V = "pt-BR-FranciscaNeural"
+          amostras = {
+              "shopee-1": "Opção um. Pegue na xopí. A xopí tem frete grátis.",
+              "shopee-2": "Opção dois. Pegue na xôpí. A xôpí tem frete grátis.",
+              "shopee-3": "Opção três. Pegue na Shopee. A Shopee tem frete grátis.",
+              "shopee-4": "Opção quatro. Pegue na xópi. A xópi tem frete grátis.",
+              "amazon-1": "Opção um. Preço baixo na Amazon.",
+              "amazon-2": "Opção dois. Preço baixo na amazôn.",
+              "amazon-3": "Opção três. Preço baixo na ámazon.",
+          }
+          async def main():
+              for nome, txt in amostras.items():
+                  await edge_tts.Communicate(txt, V, rate="-6%").save(f"tmp/{nome}.mp3")
+          asyncio.run(main())
+          lista = open("tmp/lista.txt", "w")
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "0.8", "-i", "anullsrc=r=24000:cl=mono", "tmp/pausa.mp3"], check=True)
+          for nome in amostras:
+              lista.write(f"file '{nome}.mp3'\nfile 'pausa.mp3'\n")
+              subprocess.run(["cp", f"tmp/{nome}.mp3", f"exemplos/pronuncia/{nome}.mp3"], check=True)
+          lista.close()
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "tmp/lista.txt", "-ar", "24000", "-ac", "1", "-b:a", "96k", "exemplos/pronuncia/todas.mp3"], check=True)
+          PY
       - name: Salvar
         run: |
           git config user.name "descontou-bot"
           git config user.email "bot@descontouofertas.com.br"
-          git add exemplos/reels-institucional.mp4
-          git commit -m "Reel institucional" || exit 0
+          git add exemplos/pronuncia
+          git commit -m "Amostras de pronúncia" || exit 0
           git pull --rebase -q && git push
