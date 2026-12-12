@@ -26,6 +26,7 @@ PRONTOS = RAIZ / "prontos"
 PROMOS = RAIZ / "promos"
 CICLO = 6            # a cada 6 envios, 1 é o comercial do site (5 produtos + 1 comercial)
 CATEGORIA = "26"     # Howto & Style
+CANAL = "UCv0sx_7zvjvE3txKcfu_jMQ"   # @descontouofertas — só publica neste canal
 
 
 def ler(p: Path, padrao):
@@ -124,6 +125,14 @@ def token() -> str:
         return json.load(r)["access_token"]
 
 
+def canal_autorizado(acesso: str) -> str:
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=id&mine=true",
+                                 headers={"Authorization": f"Bearer {acesso}"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        itens = json.load(r).get("items", [])
+    return itens[0]["id"] if itens else ""
+
+
 def enviar(acesso: str, arq: Path, titulo: str, desc: str) -> str:
     meta = {
         "snippet": {"title": titulo, "description": desc[:4900], "categoryId": CATEGORIA,
@@ -158,7 +167,12 @@ def main() -> int:
         print("[youtube] segredos YT_* ainda não configurados — nada enviado")
         return 0
     try:
-        vid = enviar(token(), arq, titulo, desc)
+        acesso = token()
+        canal = canal_autorizado(acesso)
+        if canal != CANAL:
+            print(f"[youtube] BLOQUEADO: a autorização é do canal {canal or '(nenhum)'}, não do @descontouofertas ({CANAL})")
+            return 1
+        vid = enviar(acesso, arq, titulo, desc)
     except urllib.error.HTTPError as e:
         corpo = e.read().decode("utf-8", "ignore")[:500]
         print(f"[youtube] erro {e.code}: {corpo}")
