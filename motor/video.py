@@ -43,6 +43,8 @@ ABERTURA = os.environ.get("ABERTURA", "coro")
 LOGO_MIN = 1.1          # tempo mínimo do logo na tela (s)
 FALA_INICIO = 0.10      # a narradora diz "Descontou!" junto com o som, logo no começo
 ATRASO_PRODUTO = 0.15   # a voz só começa 0,15 s depois que o produto aparece
+# Visual: "classico" (vermelho, antigo) | "vitrine" (mesmo estilo do novo site)
+ESTILO = os.environ.get("ESTILO", "classico")
 INSTAGRAM = "@descontouofertas__"
 SITE = "descontouofertas.com.br"
 
@@ -325,7 +327,12 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
     tmp = Path(tempfile.mkdtemp(prefix="descontou-"))
     try:
         foto = baixar_foto(o.get("imagem", ""))
-        cenas = [cena_gancho(o), cena_produto(o, foto), cena_preco(o, foto), cena_chamada(o)]
+        if ESTILO == "vitrine":
+            import vitrine
+            cenas = [vitrine.cena_gancho(o), vitrine.cena_produto(o, foto), vitrine.cena_preco(o, foto),
+                     vitrine.cena_chamada(o)]
+        else:
+            cenas = [cena_gancho(o), cena_produto(o, foto), cena_preco(o, foto), cena_chamada(o)]
         vozes = narrar(roteiro(o), tmp) if com_voz else [None] * 4
         exatas = {}
         if ABERTURA == "som":
@@ -347,7 +354,7 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
             n = int(round(d * FPS))
             d = n / FPS                          # imagem e som cortados no mesmo quadro
             # leve zoom nas cenas com produto, entrada suave nas outras
-            if i in (1, 2):
+            if i in (1, 2) and ESTILO != "vitrine":
                 vf = (f"scale={W*2}:{H*2},zoompan=z='min(zoom+0.0007,1.06)':d={n}:"
                       f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},format=yuv420p")
             else:
