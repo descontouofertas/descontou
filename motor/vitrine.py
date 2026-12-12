@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 FONTES = Path(__file__).resolve().parent / "fontes"
 W, H = 1080, 1920
 PAPEL, TINTA, VERM, AMAR, CINZA, BRANCO = "#F4F4F0", "#0E0E0E", "#FF3B1F", "#FFD60A", "#5E5E58", "#FFFFFF"
+DET = VERM      # cor dos detalhes (faixa, filetes, molduras, etiquetas, fundo final)
 M = 64          # margem lateral
 LINHA = 5       # espessura dos filetes
 INSTAGRAM = "@descontouofertas__"
@@ -78,17 +79,17 @@ def _hoje():
 
 def _faixa(d, esquerda, direita):
     """Faixa preta de cima, como o letreiro "ao vivo" do site."""
-    d.rectangle([0, 0, W, 112], fill=TINTA)
-    d.ellipse([M, 46, M + 20, 66], fill=VERM)
-    d.text((M + 38, 36), esquerda, font=_f("mono6", 34), fill=PAPEL)
+    d.rectangle([0, 0, W, 112], fill=DET)
+    d.ellipse([M, 46, M + 20, 66], fill=BRANCO)
+    d.text((M + 38, 36), esquerda, font=_f("mono6", 34), fill=BRANCO)
     f = _f("painel", 52)
-    d.text((W - M - d.textlength(direita, font=f), 26), direita, font=f, fill=PAPEL)
+    d.text((W - M - d.textlength(direita, font=f), 26), direita, font=f, fill=BRANCO)
 
 
 def _foto(img, foto, caixa, margem=50):
     x0, y0, x1, y1 = caixa
     d = ImageDraw.Draw(img)
-    d.rectangle(caixa, fill=BRANCO, outline=TINTA, width=LINHA)
+    d.rectangle(caixa, fill=BRANCO, outline=DET, width=LINHA)
     if foto is None:
         f = _f("mono", 40)
         t = "FOTO DO PRODUTO"
@@ -105,7 +106,7 @@ def _bloco_desconto(d, x, y, p, tam=150):
     t = f"−{p}%"
     bb = d.textbbox((0, 0), t, font=f)
     pad = int(tam * 0.16)
-    d.rectangle([x, y, x + bb[2] - bb[0] + 2 * pad, y + bb[3] - bb[1] + 2 * pad], fill=VERM)
+    d.rectangle([x, y, x + bb[2] - bb[0] + 2 * pad, y + bb[3] - bb[1] + 2 * pad], fill=AMAR)
     d.text((x + pad - bb[0], y + pad - bb[1]), t, font=f, fill=TINTA)
 
 
@@ -130,7 +131,7 @@ def cena_gancho(o):
     d.rectangle([(W - s) / 2, 560, (W + s) / 2, 560 + s], fill=VERM)
     f = _f("painel", 190)
     bb = d.textbbox((0, 0), "D", font=f)
-    d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 560 + (s - (bb[3] - bb[1])) / 2 - bb[1]), "D", font=f, fill=TINTA)
+    d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 560 + (s - (bb[3] - bb[1])) / 2 - bb[1]), "D", font=f, fill=BRANCO)
     fm = _f("painel", 200)
     marca = "DESCONTOU"
     wm = d.textlength(marca, font=fm) + d.textlength(".", font=fm)
@@ -140,8 +141,8 @@ def cena_gancho(o):
     fr = _f("mono6", 40)
     t = f"ACHADO DO DIA · {_hoje()}"
     tw = d.textlength(t, font=fr)
-    _etiqueta(d, (W - tw) / 2 - 26, 1110, t, fr, fundo=TINTA, cor=PAPEL, pad=(26, 16))
-    d.line([M, 1700, W - M, 1700], fill=TINTA, width=LINHA)
+    _etiqueta(d, (W - tw) / 2 - 26, 1110, t, fr, fundo=DET, cor=BRANCO, pad=(26, 16))
+    d.line([M, 1700, W - M, 1700], fill=DET, width=LINHA)
     fb = _f("mono", 32)
     d.text((M, 1730), "AO VIVO · OFERTA VERIFICADA", font=fb, fill=TINTA)
     d.text((W - M - d.textlength(INSTAGRAM, font=fb), 1730), INSTAGRAM, font=fb, fill=TINTA)
@@ -161,7 +162,7 @@ def cena_produto(o, foto):
     for linha in linhas:
         d.text((M, y), linha, font=f, fill=TINTA)
         y += int(f.size * 0.98)
-    d.line([M, 1760, W - M, 1760], fill=TINTA, width=LINHA)
+    d.line([M, 1760, W - M, 1760], fill=DET, width=LINHA)
     fb = _f("mono6", 36)
     d.text((M, 1790), "PREÇO CONFERIDO NA LOJA", font=fb, fill=TINTA)
     return img
@@ -198,27 +199,27 @@ def cena_preco(o, foto):
     y = y2 + 50
     if p:
         eco = float(o["preco_antigo"]) - float(o["preco"])
-        _etiqueta(d, M, y, f"ECONOMIZE {_brl(eco)}", _f("mono6", 44), fundo=TINTA, cor=PAPEL, pad=(24, 16))
+        _etiqueta(d, M, y, f"ECONOMIZE {_brl(eco)}", _f("mono6", 44), fundo=DET, cor=BRANCO, pad=(24, 16))
         _bloco_desconto(d, W - M - 330, y - 20, p, 130)
     if o.get("cupom"):
         d.text((M, 1640), f"CUPOM: {o['cupom']}", font=_f("mono6", 52), fill=TINTA)
-    d.line([M, 1760, W - M, 1760], fill=TINTA, width=LINHA)
+    d.line([M, 1760, W - M, 1760], fill=DET, width=LINHA)
     d.text((M, 1790), ("NA " if not o["loja"].lower().startswith("mercado") else "NO ") + o["loja"].upper(),
            font=_f("mono6", 36), fill=TINTA)
     return img
 
 
 def cena_chamada(o):
-    img = Image.new("RGB", (W, H), TINTA)
+    img = Image.new("RGB", (W, H), DET)
     d = ImageDraw.Draw(img)
     f = _f("painel", 250)
     y = 420
     for linha in ("CORRE QUE", "ACABA."):
-        d.text((M, y), linha, font=f, fill=PAPEL)
+        d.text((M, y), linha, font=f, fill=BRANCO)
         y += 240
-    _etiqueta(d, M, 1000, "LINK NA BIO", _f("painel", 150), fundo=VERM, cor=TINTA, pad=(34, 20))
-    d.text((M, 1290), SITE, font=_f("mono6", 52), fill=AMAR)
-    d.text((M, 1370), INSTAGRAM, font=_f("mono", 46), fill=PAPEL)
-    d.line([M, 1720, W - M, 1720], fill=PAPEL, width=3)
-    d.text((M, 1750), "#publi · Link de afiliado · Preço pode mudar", font=_f("mono", 32), fill="#C9C9C2")
+    _etiqueta(d, M, 1000, "LINK NA BIO", _f("painel", 150), fundo=AMAR, cor=TINTA, pad=(34, 20))
+    d.text((M, 1290), SITE, font=_f("mono6", 52), fill=BRANCO)
+    d.text((M, 1370), INSTAGRAM, font=_f("mono", 46), fill=BRANCO)
+    d.line([M, 1720, W - M, 1720], fill=BRANCO, width=3)
+    d.text((M, 1750), "#publi · Link de afiliado · Preço pode mudar", font=_f("mono", 32), fill=BRANCO)
     return img

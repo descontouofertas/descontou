@@ -29,6 +29,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pronuncia import falado  # noqa: E402
+
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 FONTES = AQUI / "fontes"
@@ -296,7 +299,7 @@ def narrar(textos: list[str], pasta: Path) -> list[Path | None]:
     for i, t in enumerate(textos):
         bruto, arq = pasta / f"voz{i}.mp3", pasta / f"voz{i}.wav"
         try:
-            asyncio.run(_falar(t, bruto))
+            asyncio.run(_falar(falado(t), bruto))   # pronúncia brasileira de nomes em inglês
             # tira o silêncio que a voz sintética deixa no começo e no fim
             corta = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
             rodar(["ffmpeg", "-y", "-i", str(bruto), "-af", f"{corta},areverse,{corta},areverse",
