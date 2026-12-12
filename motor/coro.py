@@ -27,6 +27,11 @@ VOZES = [  # (semitons de transposição, ganho, fonte, deslocamento de formante
     (-15, 0.90, "grave", 0.95), (-14.93, 0.70, "grave", 0.97),    # baixos
 ]
 REF_RE4 = 293.66
+# Interpretação do solo, copiada da gravação de referência do Miguel (tenor em sala de ensaio):
+# registro agudo (Sol4 → Lá4 → Si4 sustentado), vibrato rápido (~5,8 Hz, ±55 cents) que já entra
+# no começo da nota longa, ataque com "scoop" de baixo e uma pequena caída no fim da frase.
+TENOR = dict(melodia=[(5, 0.26), (7, 0.30), (9, 2.0)], vib_taxa=5.8, vib_prof=0.55, vib_atraso=0.12,
+             vib_rampa=0.25, scoop=-1.0, queda_final=-0.6, brilho=6.0, formante=1.05)
 
 
 def ler_wav(caminho: Path, sr: int = SR) -> np.ndarray:
@@ -90,12 +95,12 @@ def silabas(f0: np.ndarray, energia: np.ndarray | None = None) -> list[tuple[int
     return [(ini, ini + n * 30 // 100), (ini + n * 36 // 100, ini + n * 62 // 100), (ini + n * 68 // 100, fim)]
 
 
-def mapa_quadros(sil: list[tuple[int, int]], total: int) -> tuple[np.ndarray, np.ndarray]:
+def mapa_quadros(sil: list[tuple[int, int]], total: int, melodia=None) -> tuple[np.ndarray, np.ndarray]:
     """Para cada quadro de saída: qual quadro da fala usar e qual nota (índice da sílaba, -1 = consoante)."""
     origem, nota = [], []
     ataque = int(40 / FP)                   # os primeiros 40 ms de cada sílaba saem no ritmo natural
     pos = max(0, sil[0][0] - int(30 / FP))  # um respiro antes do "D"
-    for k, ((a, b), (_, dur)) in enumerate(zip(sil, MELODIA)):
+    for k, ((a, b), (_, dur)) in enumerate(zip(sil, melodia or MELODIA)):
         origem += list(range(pos, a)); nota += [-1] * (a - pos)          # consoantes surdas (s, t)
         alvo = int(dur * 1000 / FP)
         at = min(ataque, (b - a) // 2)
@@ -119,41 +124,60 @@ def deslocar_formantes(sp: np.ndarray, fator: float) -> np.ndarray:
     return np.stack([np.interp(x / fator, x, linha, right=linha[-1]) for linha in sp])
 
 
-def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng, acento: bool = False) -> np.ndarray:
+def brilho_tenor(sp: np.ndarray, sr: int, db: float) -> np.ndarray:
+    """Realça o "formante do cantor" (~2,5–3,3 kHz), o brilho metálico do tenor lírico."""
+    f = np.linspace(0, sr / 2, sp.shape[1])
+    ganho_db = db * np.exp(-0.5 * ((f - 2900) / 450) ** 2)
+    return sp * (10 ** (ganho_db / 10))[None, :]
+
+
+def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng, acento: bool = False,
+           estilo: dict | None = None) -> np.ndarray:
     import pyworld as pw
+    est = estilo or {}
+    melodia = est.get("melodia", MELODIA)
+    ultima = len(melodia) - 1
     x = fala.astype(np.float64)
     f0, t = pw.harvest(x, sr, frame_period=FP, f0_floor=60, f0_ceil=600)
     sp = pw.cheaptrick(x, f0, t, sr)
     ap = pw.d4c(x, f0, t, sr)
     energia = np.log(np.sum(sp, axis=1) + 1e-12)
     sil = silabas(f0, energia)
-    origem, nota = mapa_quadros(sil, len(f0))
+    origem, nota = mapa_quadros(sil, len(f0), melodia)
     sp2, ap2 = sp[origem], ap[origem]
     sonoro = f0[origem] > 0
     tempo = np.arange(len(origem)) * FP / 1000
-    # melodia + vibrato que cresce na nota longa + pequena desafinação humana
-    semis = np.array([MELODIA[k][0] if k >= 0 else 0 for k in nota], dtype=float) + transp
+    # melodia + vibrato na nota longa + pequena desafinação humana
+    semis = np.array([melodia[k][0] if k >= 0 else 0 for k in nota], dtype=float) + transp
     semis += rng.normal(0, 0.06)
-    inicio_final = np.argmax(nota == len(MELODIA) - 1)
-    t_final = np.clip(tempo - tempo[inicio_final] - 0.35, 0, None)
-    taxa, fase = 5.2 + rng.uniform(-0.4, 0.4), rng.uniform(0, 2 * np.pi)
-    prof = 0.65 if acento else 0.45
-    vib = prof * np.minimum(t_final / 0.6, 1) * np.sin(2 * np.pi * taxa * t_final + fase)
-    semis += np.where(nota == len(MELODIA) - 1, vib, 0)
+    inicio_final = np.argmax(nota == ultima)
+    t_ini = tempo - tempo[inicio_final]
+    atraso, rampa = est.get("vib_atraso", 0.35), est.get("vib_rampa", 0.6)
+    t_final = np.clip(t_ini - atraso, 0, None)
+    taxa = est.get("vib_taxa", 5.2) + rng.uniform(-0.25, 0.25)
+    fase = rng.uniform(0, 2 * np.pi)
+    prof = est.get("vib_prof", 0.65 if acento else 0.45)
+    vib = prof * np.minimum(t_final / rampa, 1) * np.sin(2 * np.pi * taxa * t_final + fase)
+    semis += np.where(nota == ultima, vib, 0)
     if acento:   # ataque operístico: a nota final começa um pouco abaixo e "sobe" até o tom
-        t_ini = tempo - tempo[inicio_final]
-        semis += np.where((nota == len(MELODIA) - 1) & (t_ini < 0.18), -1.2 * (1 - np.clip(t_ini / 0.18, 0, 1)), 0)
+        scoop = est.get("scoop", -1.2)
+        semis += np.where((nota == ultima) & (t_ini < 0.18), scoop * (1 - np.clip(t_ini / 0.18, 0, 1)), 0)
+    dur_final = tempo[-1] - tempo[inicio_final]
+    if est.get("queda_final"):   # fim da frase: a voz cai levemente, como o tenor da referência
+        t_q = np.clip((t_ini - (dur_final - 0.35)) / 0.35, 0, 1)
+        semis += np.where(nota == ultima, est["queda_final"] * t_q ** 2, 0)
     # deslize suave entre as notas (portamento)
     semis = np.convolve(np.pad(semis, 6, mode="edge"), np.ones(13) / 13, mode="valid")
     novo_f0 = REF_RE4 * 2 ** (semis / 12)
     # sílabas cantadas ficam sonoras do começo ao fim; consoantes surdas continuam surdas
-    novo_f0 = np.where((nota >= 0) & (sonoro | (nota == len(MELODIA) - 1)), novo_f0, 0)
+    novo_f0 = np.where((nota >= 0) & (sonoro | (nota == ultima)), novo_f0, 0)
     ap2 = np.where(novo_f0[:, None] > 0, np.minimum(ap2, 0.35) * 0.6 + 0.12, ap2)   # um pouco de sopro
-    sp2 = deslocar_formantes(sp2, formante)
+    sp2 = deslocar_formantes(sp2, formante * est.get("formante", 1.0))
+    if est.get("brilho"):
+        sp2 = brilho_tenor(sp2, sr, est["brilho"])
     if acento:   # crescendo no "touuu": cresce até 70% da nota e segura forte
-        t_ini = np.clip(tempo - tempo[inicio_final], 0, None)
-        dur_final = tempo[-1] - tempo[inicio_final]
-        ganho = np.where(nota == len(MELODIA) - 1, 0.55 + 0.6 * np.clip(t_ini / (0.7 * dur_final), 0, 1), 0.7)
+        t_pos = np.clip(t_ini, 0, None)
+        ganho = np.where(nota == ultima, 0.55 + 0.6 * np.clip(t_pos / (0.7 * dur_final), 0, 1), 0.7)
         sp2 = sp2 * (ganho ** 2)[:, None]
     y = pw.synthesize(np.ascontiguousarray(novo_f0), np.ascontiguousarray(sp2), np.ascontiguousarray(ap2), sr,
                       frame_period=FP)
@@ -242,7 +266,7 @@ def gerar(destino: Path, fala_grave: Path, fala_aguda: Path | None = None, semen
 
 def _gerar_solo(destino: Path, fala: np.ndarray, rng) -> Path:
     """Um tenor só, com o final acentuado, num teatro."""
-    y = cantar(fala, SR, -12 + 12, 1.0, rng, acento=True)
+    y = cantar(fala, SR, 0, 1.0, rng, acento=True, estilo=TENOR)
     fim = int(0.22 * SR)
     y[-fim:] *= np.linspace(1, 0, fim) ** 1.3
     y /= np.max(np.abs(y)) + 1e-9
