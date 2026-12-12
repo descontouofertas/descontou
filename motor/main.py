@@ -194,9 +194,13 @@ def gerar_videos(ofertas: list, t) -> int:
 def legenda_post(o: dict) -> str:
     """Legenda pronta para colar no Instagram / YouTube Shorts."""
     from telegram import brl
-    p = round((1 - o["preco"] / o["preco_antigo"]) * 100) if o.get("preco_antigo") else 0
+    tem_preco = not o.get("sem_preco") and (o.get("preco") or 0) > 0
+    p = round((1 - o["preco"] / o["preco_antigo"]) * 100) if tem_preco and o.get("preco_antigo") else 0
     linhas = [f"🔥 DESCONTOU! {o['titulo']}"]
-    linhas.append(f"De {brl(o['preco_antigo'])} por {brl(o['preco'])} (-{p}%)" if p else f"Por {brl(o['preco'])}")
+    if tem_preco:
+        linhas.append(f"De {brl(o['preco_antigo'])} por {brl(o['preco'])} (-{p}%)" if p else f"Por {brl(o['preco'])}")
+    else:
+        linhas.append("💸 Preço baixo hoje — confira o valor no link")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
     linhas += ["🛒 " + ("No " if o["loja"].lower().startswith(("mercado", "aliexpress")) else "Na ") + o["loja"], "", "👉 Link na bio: descontouofertas.com.br",

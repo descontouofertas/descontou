@@ -68,8 +68,16 @@ def titulo_curto(t: str, n: int = 60) -> str:
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
+def sem_preco(o: dict) -> bool:
+    return bool(o.get("sem_preco")) or not (o.get("preco") or 0) > 0
+
+
 def roteiro(o: dict) -> list[str]:
     """Uma frase de narração por cena."""
+    if sem_preco(o):
+        nome = titulo_curto(o["titulo"], 70).rstrip("…")
+        return ["Descontou!", f"{nome}.", f"Está com preço baixo {na_loja(o['loja'])}. Confira o valor no link da bio.",
+                "Corre que acaba! Link na bio."]
     p = pct(o)
     nome = titulo_curto(o["titulo"], 70).rstrip("…")
     preco = (f"De {brl(o['preco_antigo'])} por só {brl(o['preco'])}! {p} por cento de desconto." if p
@@ -180,6 +188,13 @@ def cena_preco(o, foto):
     img = Image.new("RGB", (W, H), CREME)
     d = ImageDraw.Draw(img)
     cabecalho(d)
+    if sem_preco(o):
+        colar_produto(img, foto, (180, 330, W - 180, 960))
+        centro(d, 1080, "PREÇO BAIXO", fonte("titulo", 120), VERMELHO)
+        centro(d, 1240, "HOJE", fonte("titulo", 120), VERMELHO)
+        centro(d, 1450, "Confira o valor no link da bio", fonte("negrito", 54), PRETO)
+        centro(d, 1560, na_loja(o["loja"]), fonte("semi", 50), PRETO)
+        return img
     colar_produto(img, foto, (180, 330, W - 180, 960))
     p = pct(o)
     if p:
