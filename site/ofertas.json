@@ -1,6 +1,20 @@
 {
-  "atualizado": "2026-12-11T23:00:00Z",
+  "atualizado": "2026-12-12T10:30:00Z",
   "ofertas": [
+    {
+      "id": "ml-33MN4DH",
+      "titulo": "Caixa térmica 18 litros",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 150,
+      "preco": 56.9,
+      "link": "https://meli.la/33MN4DH",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_656661-MLA99871079185_112025-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
     {
       "id": "shopee-23998928641",
       "titulo": "Air Fryer 6,5L Forno Elétrico 3 em 1",
@@ -26,6 +40,20 @@
       "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-m4rvilmk0rep07.webp",
       "cupom": "",
       "adicionado": "2026-12-11T23:00:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
+      "id": "ml-2CSNr16",
+      "titulo": "Kit colcha Queen 3 peças dupla face",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 179.9,
+      "preco": 93.99,
+      "link": "https://meli.la/2CSNr16",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_825935-MLB119662467656_112026-AB-kit-colcha-queen-3-pecas-cobre-leito-estampado-dupla-face.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
       "origem": "manual",
       "exemplo": false
     },
@@ -58,6 +86,20 @@
       "exemplo": false
     },
     {
+      "id": "ml-1jwQiNw",
+      "titulo": "Kit 4 shorts 2 em 1 dry fit masculino",
+      "nicho": "moda",
+      "loja": "Mercado Livre",
+      "preco_antigo": 142,
+      "preco": 89.9,
+      "link": "https://meli.la/1jwQiNw",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_878492-MLB108664426620_032026-AB-kit-4-shorts-2-em-1-duplo-dryfit-masculino-compresso-termic.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
       "id": "shopee-58216416776",
       "titulo": "Escorredor de louça inox com organizador de cozinha 105cm",
       "nicho": "casa",
@@ -82,6 +124,20 @@
       "imagem": "https://down-bs-br.img.susercontent.com/cn-11134207-7ras8-m1usjl4p7xv1ac.webp",
       "cupom": "",
       "adicionado": "2026-12-11T23:00:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
+      "id": "ml-1hLFNJm",
+      "titulo": "Grill e sanduicheira Philco 2 em 1 antiaderente",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 159.65,
+      "preco": 99.9,
+      "link": "https://meli.la/1hLFNJm",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_872681-MLA99955880707_112025-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
       "origem": "manual",
       "exemplo": false
     },
@@ -114,6 +170,20 @@
       "exemplo": false
     },
     {
+      "id": "ml-1sN3xbZ",
+      "titulo": "Camisa polo masculina slim fit Polo Wear",
+      "nicho": "moda",
+      "loja": "Mercado Livre",
+      "preco_antigo": 199.99,
+      "preco": 79.99,
+      "link": "https://meli.la/1sN3xbZ",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_712853-MLB105300037332_012026-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
       "id": "shopee-7654083870",
       "titulo": "Jogo de lençol 100% algodão percal 200 fios",
       "nicho": "casa",
@@ -138,6 +208,20 @@
       "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820lu-muydj5bs7fup8b.webp",
       "cupom": "",
       "adicionado": "2026-12-11T23:00:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
+      "id": "ml-1cWtyqr",
+      "titulo": "Creatina monohidratada Max Titanium 100g",
+      "nicho": "beleza",
+      "loja": "Mercado Livre",
+      "preco_antigo": 71.82,
+      "preco": 21.5,
+      "link": "https://meli.la/1cWtyqr",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_697835-MLA117269994412_102026-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
       "origem": "manual",
       "exemplo": false
     },
@@ -170,6 +254,20 @@
       "exemplo": false
     },
     {
+      "id": "ml-2LYbkaw",
+      "titulo": "Kit 3 potes de vidro 810ml com tampa de rolha",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 57.9,
+      "preco": 35.9,
+      "link": "https://meli.la/2LYbkaw",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_718445-MLA111451903404_052026-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
       "id": "shopee-58252382779",
       "titulo": "Jogo de cama Queen 4 peças percal 100% algodão",
       "nicho": "casa",
@@ -194,6 +292,20 @@
       "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820ld-ms5v7lku36yt1a.webp",
       "cupom": "",
       "adicionado": "2026-12-11T23:00:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
+      "id": "ml-2KaSVkz",
+      "titulo": "Kit 5 prateleiras de banheiro porta shampoo",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 62.9,
+      "preco": 44.9,
+      "link": "https://meli.la/2KaSVkz",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_790838-MLB110222905623_042026-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
       "origem": "manual",
       "exemplo": false
     },
@@ -226,6 +338,20 @@
       "exemplo": false
     },
     {
+      "id": "ml-1gLa9h2",
+      "titulo": "Cafeteira italiana inox 6 xícaras",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 99.99,
+      "preco": 51.99,
+      "link": "https://meli.la/1gLa9h2",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_881945-MLA113523297381_062026-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
       "id": "shopee-22994974526",
       "titulo": "Garrafa térmica de café Aladdin 1L",
       "nicho": "casa",
@@ -250,6 +376,20 @@
       "imagem": "https://down-bs-br.img.susercontent.com/cn-11134207-7ras8-m3jcwpf0xh6y18.webp",
       "cupom": "",
       "adicionado": "2026-12-11T23:00:00Z",
+      "origem": "manual",
+      "exemplo": false
+    },
+    {
+      "id": "ml-15XCDyc",
+      "titulo": "Kit 2 travesseiros antialérgicos 70x50",
+      "nicho": "casa",
+      "loja": "Mercado Livre",
+      "preco_antigo": 63.2,
+      "preco": 35.99,
+      "link": "https://meli.la/15XCDyc",
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_774639-MLA100083759943_122025-AB.webp",
+      "cupom": "",
+      "adicionado": "2026-12-12T10:30:00Z",
       "origem": "manual",
       "exemplo": false
     },

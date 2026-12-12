@@ -102,7 +102,7 @@ function legenda(o){
   return `🔥 DESCONTOU! ${o.titulo}\n` +
     (p ? `De ${brl(o.preco_antigo)} por ${brl(o.preco)} (-${p}%)\n` : `Por ${brl(o.preco)}\n`) +
     (o.cupom ? `🎟️ Cupom: ${o.cupom}\n` : "") +
-    `🛒 Na ${o.loja}\n\n👉 Link na bio\n⚠️ Preço pode mudar a qualquer momento\n#publi #linkdeafiliado #promoção #oferta #achadinhos #${o.nicho}`;
+    `🛒 ${/^(mercado|aliexpress)/i.test(o.loja)?'No':'Na'} ${o.loja}\n\n👉 Link na bio\n⚠️ Preço pode mudar a qualquer momento\n#publi #linkdeafiliado #promoção #oferta #achadinhos #${o.nicho}`;
 }
 
 function render(){
