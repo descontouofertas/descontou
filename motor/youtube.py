@@ -24,6 +24,7 @@ ARQ_VIDEOS = RAIZ / "dados" / "videos.json"
 ARQ_SITE = RAIZ / "site" / "ofertas.json"
 PRONTOS = RAIZ / "prontos"
 PROMOS = RAIZ / "promos"
+SITE_YT = "https://descontouofertas.com.br/?utm_source=youtube&utm_medium=shorts"
 CICLO = 6            # a cada 6 envios, 1 é o comercial do site (5 produtos + 1 comercial)
 CATEGORIA = "26"     # Howto & Style
 CANAL = "UCv0sx_7zvjvE3txKcfu_jMQ"   # @descontouofertas — só publica neste canal
@@ -94,6 +95,7 @@ def proximo(estado: dict):
         arq = promos[i]
         txt = arq.with_suffix(".txt").read_text(encoding="utf-8")
         titulo, _, desc = txt.partition("\n---\n")
+        desc = desc.replace("https://descontouofertas.com.br", SITE_YT)
         return "promo", f"promo:{arq.stem}:{agora()[:10]}", arq, titulo.strip(), desc.strip()
     if not fila:
         return None
@@ -110,7 +112,8 @@ def proximo(estado: dict):
         desc += f"\n📅 Preço conferido em {dia}. Pode mudar a qualquer momento."
     except ValueError:
         pass
-    desc += "\n\n📸 Instagram: @descontouofertas__"
+    desc += f"\n\n🛒 Todas as ofertas do dia: {SITE_YT}"
+    desc += "\n📸 Instagram: @descontouofertas__"
     return "produto", o["id"], arq, titulo, desc
 
 
