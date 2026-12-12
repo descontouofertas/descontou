@@ -106,17 +106,9 @@ def mapa_quadros(sil: list[tuple[int, int]], total: int, melodia=None) -> tuple[
         at = min(ataque, (b - a) // 2)
         origem += list(range(a, a + at)); nota += [k] * at
         resto = alvo - at
-        if k == len(sil) - 1:
-            # sílaba final "tou": como um tenor brasileiro, segura o "ô" aberto (início da vogal)
-            # e só fecha no "u" no fim da nota: "tôôôôu", em vez de um "u" apertado o tempo todo.
-            o_a = a + at
-            o_b = max(o_a + 2, a + int((b - a) * 0.45))
-            u_b = max(o_b + 1, b - (b - a) // 8)
-            n_o = int(resto * 0.82)
-            base = np.linspace(o_a, o_b - 1, max(n_o // 3, 2))
-            idx_o = np.interp(np.arange(n_o), np.linspace(0, n_o - 1, len(base) * 2 - 1),
-                              np.concatenate([base, base[-2::-1]]))       # vai e volta: sem "congelar"
-            idx = np.concatenate([idx_o, np.linspace(o_b, u_b - 1, resto - n_o)])
+        if k == len(sil) - 1:               # sílaba final: segura a vogal no meio dela
+            meio_a, meio_b = a + at, max(a + at + 1, b - (b - a) // 5)
+            idx = np.linspace(meio_a, meio_b - 1, resto)
         else:
             idx = np.linspace(a + at, b - 1, max(resto, 1))
         origem += list(np.round(idx).astype(int)); nota += [k] * len(idx)
@@ -186,9 +178,6 @@ def cantar(fala: np.ndarray, sr: int, transp: float, formante: float, rng, acent
     if acento:   # crescendo no "touuu": cresce até 70% da nota e segura forte
         t_pos = np.clip(t_ini, 0, None)
         ganho = np.where(nota == ultima, 0.55 + 0.6 * np.clip(t_pos / (0.7 * dur_final), 0, 1), 0.7)
-        if estilo:   # o volume pulsa junto com o vibrato (como numa voz real), ±1,5 dB
-            ganho = ganho * np.where(nota == ultima, 10 ** (1.5 * np.minimum(t_final / rampa, 1)
-                                                            * np.sin(2 * np.pi * taxa * t_final + fase) / 20), 1)
         sp2 = sp2 * (ganho ** 2)[:, None]
     y = pw.synthesize(np.ascontiguousarray(novo_f0), np.ascontiguousarray(sp2), np.ascontiguousarray(ap2), sr,
                       frame_period=FP)
