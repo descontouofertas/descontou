@@ -18,6 +18,7 @@ import argparse
 import asyncio
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -37,6 +38,11 @@ VERMELHO, AMARELO, PRETO, CREME, BRANCO, CINZA = "#FF3B1F", "#FFD60A", "#141414"
 VOZ = "pt-BR-FranciscaNeural"
 RITMO = "-8%"                     # um pouco mais devagar: claro e natural
 DURACAO_PADRAO = [1.6, 2.8, 3.6, 2.6]
+# Abertura: "coro" = tenor cantando (antigo) | "som" = som de achadinho + a narradora dizendo "Descontou!"
+ABERTURA = os.environ.get("ABERTURA", "coro")
+LOGO_MIN = 1.1          # tempo mínimo do logo na tela (s)
+FALA_INICIO = 0.10      # a narradora diz "Descontou!" junto com o som, logo no começo
+ATRASO_PRODUTO = 0.15   # a voz só começa 0,15 s depois que o produto aparece
 INSTAGRAM = "@descontouofertas__"
 SITE = "descontouofertas.com.br"
 
@@ -321,16 +327,25 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
         foto = baixar_foto(o.get("imagem", ""))
         cenas = [cena_gancho(o), cena_produto(o, foto), cena_preco(o, foto), cena_chamada(o)]
         vozes = narrar(roteiro(o), tmp) if com_voz else [None] * 4
-        coro_wav = abertura() if com_voz else None
-        if coro_wav:
-            vozes[0] = coro_wav
+        exatas = {}
+        if ABERTURA == "som":
+            vozes[0], exatas[0] = abertura_som(vozes[0], tmp)
+            if vozes[1]:
+                vozes[1] = atrasar(vozes[1], ATRASO_PRODUTO, tmp / "voz1-atraso.wav")
+        else:
+            coro_wav = abertura() if com_voz else None
+            if coro_wav:
+                vozes[0] = coro_wav
         clipes = []
         for i, (img, voz) in enumerate(zip(cenas, vozes)):
             png = tmp / f"cena{i}.png"
             img.save(png)
             folga = 0.05 if i == 0 else 0.4
             d = max(DURACAO_PADRAO[i], duracao(voz) + folga) if voz else DURACAO_PADRAO[i]
+            if i in exatas:                      # duração já calculada no quadro exato
+                d = exatas[i]
             n = int(round(d * FPS))
+            d = n / FPS                          # imagem e som cortados no mesmo quadro
             # leve zoom nas cenas com produto, entrada suave nas outras
             if i in (1, 2):
                 vf = (f"scale={W*2}:{H*2},zoompan=z='min(zoom+0.0007,1.06)':d={n}:"
@@ -352,6 +367,38 @@ def montar(o: dict, destino: Path, com_voz: bool = True) -> Path:
         return destino
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def atrasar(arq: Path, seg: float, destino: Path) -> Path:
+    ms = int(round(seg * 1000))
+    rodar(["ffmpeg", "-y", "-i", str(arq), "-af", f"adelay={ms}|{ms}", "-ar", "44100", "-ac", "2", str(destino)])
+    return destino
+
+
+def abertura_som(fala: Path | None, pasta: Path) -> tuple[Path, float]:
+    """Som de achadinho + a narradora dizendo "Descontou!" ao mesmo tempo. Devolve (wav, duração exata)."""
+    import numpy as np
+    import coro   # ler_wav
+    import som
+    x = som.sinal()
+    voz = coro.ler_wav(fala) if fala else np.zeros(0)
+    ini = int(FALA_INICIO * som.SR)
+    fim_fala = (ini + len(voz)) / som.SR if len(voz) else 0
+    total = max(LOGO_MIN, fim_fala + 0.12)
+    total = round(total * FPS) / FPS                     # termina num quadro exato
+    n = int(round(total * som.SR))
+    mix = np.zeros(n)
+    k = min(len(x), n)
+    mix[:k] += x[:k] * 0.55                              # o som fica por baixo da voz
+    if len(voz):
+        k = min(len(voz), n - ini)
+        mix[ini:ini + k] += voz[:k] * 1.0
+    cauda = int(0.12 * som.SR)
+    mix[-cauda:] *= np.linspace(1, 0, cauda)             # sem corte seco na troca de cena
+    mix /= max(np.max(np.abs(mix)), 1e-9) / 0.89
+    destino = pasta / "abertura-som.wav"
+    som.gravar(destino, mix)
+    return destino, total
 
 
 def nome_arquivo(o: dict) -> str:
