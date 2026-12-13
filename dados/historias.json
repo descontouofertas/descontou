@@ -40,5 +40,23 @@
   "preco": 21.5,
   "roteiro": "fitness",
   "gerado": "2026-12-13T11:56:34Z"
+ },
+ "ml-2Q9ikPU": {
+  "arquivo": "kit-9-pares-de-meias-puma-sapatilha--2Q9ikPU",
+  "preco": 59.99,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-13T14:13:27Z"
+ },
+ "shopee-58216601427": {
+  "arquivo": "porta-temperos-giratorio-360-com-potes-de-vidro-16601427",
+  "preco": 27.99,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-13T14:13:27Z"
+ },
+ "shopee-23798199151": {
+  "arquivo": "luminaria-led-magnetica-recarregavel-sem-fio-98199151",
+  "preco": 18.88,
+  "roteiro": "tech",
+  "gerado": "2026-12-13T14:13:27Z"
  }
 }
