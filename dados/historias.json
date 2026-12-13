@@ -5,17 +5,11 @@
   "roteiro": "fone",
   "gerado": "2026-12-13T10:22:51Z"
  },
- "shopee-22094301885": {
-  "arquivo": "macaquinho-fitness-feminino-costas-abertas-94301885",
-  "preco": 44.99,
-  "roteiro": "moda_f",
-  "gerado": "2026-12-13T10:22:51Z"
- },
  "shopee-58204349628": {
   "arquivo": "prancha-de-cabelo-profissional-maimeite-210o-04349628",
-  "preco": 92.1,
+  "preco": 99,
   "roteiro": "cabelo",
-  "gerado": "2026-12-13T10:22:51Z"
+  "gerado": "2026-12-13T20:41:35Z"
  },
  "shopee-22892833180": {
   "arquivo": "jogo-de-chave-catraca-46-pecas-com-maleta-92833180",
@@ -83,12 +77,6 @@
   "roteiro": "tenis",
   "gerado": "2026-12-13T17:49:15Z"
  },
- "ml-2opJP4L": {
-  "arquivo": "perfume-calvin-klein-ck-one-200ml--2opJP4L",
-  "preco": 287,
-  "roteiro": "beleza",
-  "gerado": "2026-12-13T17:49:15Z"
- },
  "shopee-18931705150": {
   "arquivo": "mini-processador-triturador-eletrico-sem-fio-31705150",
   "preco": 22.99,
@@ -101,16 +89,22 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-13T18:53:42Z"
  },
- "ml-2KKqGNt": {
-  "arquivo": "locao-hidratante-cetaphil-corpo-e-rosto-1l--2KKqGNt",
-  "preco": 101.9,
-  "roteiro": "beleza",
-  "gerado": "2026-12-13T18:53:42Z"
- },
  "shopee-22494557125": {
   "arquivo": "kit-teclado-e-mouse-sem-fio-bluetooth-recarregavel-94557125",
   "preco": 44.98,
   "roteiro": "tech",
   "gerado": "2026-12-13T18:53:42Z"
+ },
+ "shopee-16201374406": {
+  "arquivo": "smartwatch-band-119-plus-com-monitor-fitness-01374406",
+  "preco": 34.69,
+  "roteiro": "relogio",
+  "gerado": "2026-12-13T20:41:35Z"
+ },
+ "shopee-8219097526": {
+  "arquivo": "relogio-curren-cronografo-com-pulseira-de-couro-19097526",
+  "preco": 103.99,
+  "roteiro": "relogio",
+  "gerado": "2026-12-13T20:41:35Z"
  }
 }
