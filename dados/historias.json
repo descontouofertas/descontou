@@ -58,5 +58,23 @@
   "preco": 18.88,
   "roteiro": "tech",
   "gerado": "2026-12-13T14:13:27Z"
+ },
+ "ml-1tPGfy2": {
+  "arquivo": "kit-3-camisetas-oversized-de-algodao--1tPGfy2",
+  "preco": 119.99,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-13T15:51:02Z"
+ },
+ "shopee-58203357350": {
+  "arquivo": "maquina-de-cortar-cabelo-e-aparador-dragao-03357350",
+  "preco": 17.98,
+  "roteiro": "barba",
+  "gerado": "2026-12-13T15:51:02Z"
+ },
+ "ml-33MN4DH": {
+  "arquivo": "caixa-termica-18-litros--33MN4DH",
+  "preco": 56.9,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-13T15:51:02Z"
  }
 }
