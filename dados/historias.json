@@ -94,5 +94,23 @@
   "preco": 22.99,
   "roteiro": "cozinha",
   "gerado": "2026-12-13T17:49:15Z"
+ },
+ "ml-1EhqE75": {
+  "arquivo": "kit-10-cuecas-boxer-microfibra-polo-wear--1EhqE75",
+  "preco": 88.9,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-13T18:53:42Z"
+ },
+ "ml-2KKqGNt": {
+  "arquivo": "locao-hidratante-cetaphil-corpo-e-rosto-1l--2KKqGNt",
+  "preco": 101.9,
+  "roteiro": "beleza",
+  "gerado": "2026-12-13T18:53:42Z"
+ },
+ "shopee-22494557125": {
+  "arquivo": "kit-teclado-e-mouse-sem-fio-bluetooth-recarregavel-94557125",
+  "preco": 44.98,
+  "roteiro": "tech",
+  "gerado": "2026-12-13T18:53:42Z"
  }
 }
