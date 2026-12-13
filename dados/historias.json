@@ -112,5 +112,23 @@
   "preco": 97.08,
   "roteiro": "relogio",
   "gerado": "2026-12-13T21:49:45Z"
+ },
+ "shopee-22599204309": {
+  "arquivo": "bolsa-feminina-media-transversal-99204309",
+  "preco": 29.9,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-13T22:54:53Z"
+ },
+ "shopee-42009375078": {
+  "arquivo": "fone-de-ouvido-bluetooth-sem-fio-09375078",
+  "preco": 19.76,
+  "roteiro": "fone",
+  "gerado": "2026-12-13T22:54:53Z"
+ },
+ "shopee-7654083870": {
+  "arquivo": "jogo-de-lencol-100-algodao-percal-200-fios-54083870",
+  "preco": 24.99,
+  "roteiro": "cama",
+  "gerado": "2026-12-13T22:54:53Z"
  }
 }
