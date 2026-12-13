@@ -76,5 +76,23 @@
   "preco": 56.9,
   "roteiro": "cozinha",
   "gerado": "2026-12-13T15:51:02Z"
+ },
+ "ml-1rJfAPZ": {
+  "arquivo": "tenis-kappa-pulse-rx-unissex-corrida--1rJfAPZ",
+  "preco": 92.95,
+  "roteiro": "tenis",
+  "gerado": "2026-12-13T17:49:15Z"
+ },
+ "ml-2opJP4L": {
+  "arquivo": "perfume-calvin-klein-ck-one-200ml--2opJP4L",
+  "preco": 287,
+  "roteiro": "beleza",
+  "gerado": "2026-12-13T17:49:15Z"
+ },
+ "shopee-18931705150": {
+  "arquivo": "mini-processador-triturador-eletrico-sem-fio-31705150",
+  "preco": 22.99,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-13T17:49:15Z"
  }
 }
