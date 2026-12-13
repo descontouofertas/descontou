@@ -4,7 +4,9 @@ Personagens (mãe dona de casa, papai, jovem, vovó) em cenários (cozinha, sala
 vivem uma mini-história: problema → o produto aparece → usando o produto, com o preço → "link na bio".
 O roteiro é escolhido pelo tipo de produto (palavras do título) e pelo nicho.
 
-Desenho vetorial (cairo) + narração pt-BR (edge-tts) + foto real do produto.
+Desenho vetorial (cairo) com sombreado cel-shading, fundo desfocado (profundidade de campo), um cenário
+diferente por cena (cozinha, sala, quarto, banheiro, parque, rua, escritório, varanda) + narração pt-BR (edge-tts)
++ foto real do produto. Vídeo em CRF 19 limitado a ~1 Mbps (fica abaixo de 3,5 MB, sem reencode no envio).
 Uso:
     python motor/historia.py --lote 3            # gera as próximas historinhas em historias/
     python motor/historia.py --id shopee-123 saida.mp4
@@ -26,7 +28,7 @@ from pathlib import Path
 
 import cairocffi as cairo
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
@@ -203,6 +205,27 @@ ROTEIROS = {
         fim=("DONA DE CASA", "ESPERTA.")),
 }
 
+# Um cenário diferente para cada cena (problema, descoberta, uso) + se é noite em cada uma.
+CENAS_ONDE = {
+    "relogio": (("rua", "sala", "parque"), (False, False, False)),
+    "fone": (("rua", "quarto", "parque"), (False, False, False)),
+    "som": (("parque", "sala", "varanda"), (False, False, True)),
+    "bateria": (("quarto", "rua", "escritorio"), (False, False, False)),
+    "camera": (("rua", "escritorio", "sala"), (True, False, False)),
+    "tech": (("escritorio", "sala", "quarto"), (False, False, False)),
+    "cozinha": (("cozinha", "sala", "varanda"), (True, True, True)),
+    "cama": (("sala", "varanda", "quarto"), (True, True, True)),
+    "banheiro": (("banheiro", "sala", "quarto"), (False, False, False)),
+    "barba": (("quarto", "banheiro", "escritorio"), (False, False, False)),
+    "cabelo": (("quarto", "banheiro", "varanda"), (False, False, True)),
+    "fitness": (("sala", "cozinha", "parque"), (False, False, False)),
+    "beleza": (("quarto", "banheiro", "varanda"), (False, False, True)),
+    "moda_m": (("quarto", "sala", "varanda"), (False, False, False)),
+    "tenis": (("parque", "sala", "rua"), (False, False, False)),
+    "moda_f": (("quarto", "sala", "rua"), (False, False, False)),
+    "casa": (("sala", "cozinha", "varanda"), (False, False, False)),
+}
+
 # (roteiro, palavras do título) — a primeira que bater vale
 REGRAS = [
     ("relogio", ["smartwatch", "relógio", "relogio", "smart band", "band 1", "pulseira inteligente"]),
@@ -228,11 +251,11 @@ PERSONAGENS = {
     "mae": dict(pele="#FFE0CC", pele_s="#F2BFA8", cabelo="#4A2B2B", cabelo_s="#6B3D3A", estilo="coque",
                 roupa="#F7A8C0", roupa_s="#E68AA0", avental=True, olho="#8A4B2F", barba=False, oculos=False),
     "pai": dict(pele="#F1C7A5", pele_s="#D9A882", cabelo="#2B1D1A", cabelo_s="#4A332C", estilo="curto",
-                roupa="#5B8DEF", roupa_s="#3F6FD0", avental=False, olho="#3B2A20", barba=True, oculos=False),
+                roupa="#5B8DEF", roupa_s="#3F6FD0", detalhe="camisa", avental=False, olho="#3B2A20", barba=True, oculos=False),
     "jovem": dict(pele="#FFE6D6", pele_s="#F4C4AE", cabelo="#7A3E2E", cabelo_s="#A05A40", estilo="rabo",
-                  roupa="#FFD166", roupa_s="#F0B53D", avental=False, olho="#5A3A8A", barba=False, oculos=False),
+                  roupa="#FFD166", roupa_s="#F0B53D", detalhe="estampa", avental=False, olho="#5A3A8A", barba=False, oculos=False),
     "vovo": dict(pele="#FADBC8", pele_s="#E8B9A0", cabelo="#C9C5CF", cabelo_s="#E6E2EC", estilo="coque",
-                 roupa="#9AD0C2", roupa_s="#73B5A5", avental=False, olho="#4B3A55", barba=False, oculos=True),
+                 roupa="#9AD0C2", roupa_s="#73B5A5", detalhe="cardigan", avental=False, olho="#4B3A55", barba=False, oculos=True),
 }
 NOMES_QUEM = {"mae": "Mamãe", "pai": "Papai", "jovem": "Achadinho", "vovo": "Vovó"}
 EMOJI = {"relogio": "⌚", "fone": "🎧", "som": "🔊", "bateria": "🔋", "camera": "📷", "tech": "✨", "cozinha": "🍳",
@@ -274,7 +297,10 @@ def montar_roteiro(o):
         fala, l1, l2 = rnd.choice(R[chave])
         cenas.append(dict(cena=chave, fala=fmt(fala), l1=l1, l2=l2))
     cenas.append(dict(cena="cta", fala="Esse achadinho tá no Descontou! Curte o vídeo e segue a página pra não perder nenhuma oferta. Link na bio!", l1="", l2=""))
-    return dict(tipo=tipo, quem=R["quem"], onde=R["onde"], noite=R.get("noite", False), pulso=R.get("pulso", False),
+    ondes, noites = CENAS_ONDE.get(tipo, ((R["onde"],) * 3, (R.get("noite", False),) * 3))
+    for i, cn in enumerate(cenas[:3]):
+        cn["onde"], cn["noite"] = ondes[i], noites[i]
+    return dict(tipo=tipo, quem=R["quem"], onde=ondes[0], noite=R.get("noite", False), pulso=R.get("pulso", False),
                 fim=R["fim"], nome=nome, cenas=cenas, seed=rnd.randint(0, 10 ** 6))
 
 
@@ -541,131 +567,427 @@ class Cenario:
         for x, y, cor in self.flores:
             c.arc(x, y, 9, 0, 2 * math.pi); c.set_source_rgba(*rgb(cor)); c.fill()
 
+    # ---- rua / cidade ----
+    def _predios(self, c, t, base, cores, alto, janelas_acesas):
+        r = random.Random(7)
+        x = -700
+        while x < W + 700:
+            w = r.randint(170, 300); h = r.randint(*alto)
+            rret(c, x, base - h, w, h + 40, 10); preencher(c, r.choice(cores), 5)
+            for yy in range(base - h + 40, base - 40, 70):
+                for xx in range(x + 24, x + w - 40, 56):
+                    acesa = r.random() < janelas_acesas
+                    rret(c, xx, yy, 34, 44, 5)
+                    c.set_source_rgba(*rgb("#FFE29A" if acesa else "#BFD9F2", 0.95 if acesa else 0.75)); c.fill()
+            x += w + r.randint(10, 40)
+
+    def f_rua(self, c, t):
+        if self.noite:
+            grad_v(c, -700, -700, W + 1400, 2100, "#141A4A", "#5B3F86")
+            for sx, sy, sr, ph in self.estrelas:
+                c.arc(-300 + sx * 1700, sy * 600, sr, 0, 2 * math.pi)
+                c.set_source_rgba(1, 1, 0.9, 0.4 + 0.5 * (0.5 + 0.5 * math.sin(t * 2 + ph))); c.fill()
+        else:
+            grad_v(c, -700, -700, W + 1400, 2100, "#78C6FF", "#FFE4C7")
+            for i in range(3):
+                cx = ((t * 20 + i * 560) % 1800) - 450
+                for dx, r_ in ((0, 40), (48, 56), (104, 38)):
+                    c.arc(cx + dx, 260 + i * 120, r_, 0, 2 * math.pi)
+                c.set_source_rgba(1, 1, 1, 0.9); c.fill()
+        self._predios(c, t, 1180, ["#B9A6E0", "#9DB7E8", "#E6A9C2"] if not self.noite else ["#3B3470", "#2E3A6E", "#4A3A78"],
+                      (420, 760), 0.7 if self.noite else 0.15)
+        # calçada e rua
+        c.rectangle(-700, 1180, W + 1400, 140); c.set_source_rgba(*rgb("#D9CFC3" if not self.noite else "#6E6890")); c.fill()
+        c.set_source_rgba(*rgb("#BFB3A6" if not self.noite else "#5A5480")); c.set_line_width(4)
+        for xx in range(-700, W + 700, 130):
+            c.move_to(xx, 1180); c.line_to(xx - 40, 1320)
+        c.stroke()
+        c.rectangle(-700, 1320, W + 1400, 1300); c.set_source_rgba(*rgb("#5E6472" if not self.noite else "#2C2C44")); c.fill()
+        for xx in range(-700, W + 700, 260):
+            k = (xx + t * 120) % (W + 1400) - 700
+            rret(c, k, 1560, 150, 22, 10); c.set_source_rgba(1, 1, 1, 0.85); c.fill()
+        # poste
+        c.move_to(920, 1320); c.line_to(920, 560); c.curve_to(920, 500, 960, 480, 1010, 480); contorno(c, 14)
+        rret(c, 980, 470, 90, 40, 14); preencher(c, "#FFE8A3", 5)
+        if self.noite:
+            rg = cairo.RadialGradient(1025, 520, 10, 1025, 520, 420)
+            rg.add_color_stop_rgba(0, 1, 0.9, 0.55, 0.55); rg.add_color_stop_rgba(1, 1, 0.9, 0.55, 0)
+            c.rectangle(-700, 0, W + 1400, H); c.set_source(rg); c.fill()
+        # ponto de ônibus
+        rret(c, 60, 820, 230, 120, 16); preencher(c, "#3FA9F5", 6)
+        c.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(54)
+        c.move_to(100, 900); c.set_source_rgba(1, 1, 1, 1); c.show_text("BUS")
+        c.move_to(175, 940); c.line_to(175, 1320); contorno(c, 12)
+
+    # ---- escritório / home office ----
+    def f_escritorio(self, c, t):
+        grad_v(c, -700, -700, W + 1400, 2300, "#E9E4FF" if not self.noite else "#3A3570", "#D3CCF5" if not self.noite else "#2B2758")
+        c.rectangle(-700, 1640, W + 1400, 1000); c.set_source_rgba(*rgb("#B88A62")); c.fill()
+        # janela com a cidade
+        rret(c, 560, 300, 460, 520, 20); preencher(c, "#C7E7FF" if not self.noite else "#16204F", 9)
+        c.save(); rret(c, 560, 300, 460, 520, 20); c.clip()
+        grad_v(c, 560, 300, 460, 520, "#8FD3FF" if not self.noite else "#101848", "#E8F6FF" if not self.noite else "#3D2F70")
+        r = random.Random(3)
+        for i in range(8):
+            bx = 560 + i * 62; bh = r.randint(150, 360)
+            c.rectangle(bx, 820 - bh, 56, bh); c.set_source_rgba(*rgb("#8FA6D8" if not self.noite else "#2A2F66")); c.fill()
+            for yy in range(830 - bh, 800, 40):
+                c.rectangle(bx + 10, yy, 12, 16); c.rectangle(bx + 32, yy, 12, 16)
+            c.set_source_rgba(*rgb("#FFE29A", 0.8 if self.noite else 0.3)); c.fill()
+        c.restore()
+        c.move_to(790, 300); c.line_to(790, 820); contorno(c, 7)
+        # prateleira com livros
+        rret(c, 40, 520, 420, 26, 8); preencher(c, "#C98B5C", 5)
+        x = 60
+        for cor, w_, h_ in [("#F28C6B", 44, 150), ("#5B8DEF", 36, 130), ("#FFD166", 50, 160), ("#7BC48F", 40, 120), ("#CDB4DB", 46, 145)]:
+            rret(c, x, 520 - h_, w_, h_, 6); preencher(c, cor, 4); x += w_ + 6
+        planta(c, t, 380, 500, 0.45)
+        # quadro de cortiça
+        rret(c, 80, 700, 360, 260, 14); preencher(c, "#E0B07A", 7)
+        for px, py, cor in [(120, 740, "#FFF3A6"), (240, 760, "#FFC8DD"), (320, 730, "#BDE0FE"), (160, 850, "#B8E0D2")]:
+            c.rectangle(px, py, 90, 80); preencher(c, cor, 3)
+        # mesa e monitor
+        rret(c, -200, 1260, 1500, 50, 14); preencher(c, "#D9A26C", 7)
+        rret(c, 700, 940, 380, 250, 18); preencher(c, "#2B2D42", 7)
+        g = cairo.LinearGradient(0, 960, 0, 1170); g.add_color_stop_rgba(0, *rgb("#6EE7F9")); g.add_color_stop_rgba(1, *rgb("#7C6CF2"))
+        rret(c, 722, 962, 336, 206, 10); c.set_source(g); c.fill()
+        for i in range(4):
+            c.rectangle(750, 990 + i * 40, 160 + 80 * ((i + int(t * 2)) % 3), 16); c.set_source_rgba(1, 1, 1, 0.75); c.fill()
+        c.move_to(890, 1190); c.line_to(890, 1260); contorno(c, 16)
+        # luminária
+        c.move_to(120, 1260); c.line_to(170, 1080); c.line_to(90, 990); contorno(c, 10)
+        c.move_to(40, 1010); c.line_to(140, 950); c.line_to(160, 1010); c.close_path(); preencher(c, "#FF8FA3", 5)
+        rg = cairo.RadialGradient(110, 1030, 10, 110, 1030, 380)
+        rg.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.35); rg.add_color_stop_rgba(1, 1, 0.9, 0.6, 0)
+        c.rectangle(-700, 0, W + 1400, H); c.set_source(rg); c.fill()
+
+    # ---- varanda (pôr do sol / noite com luzinhas) ----
+    def f_varanda(self, c, t):
+        if self.noite:
+            grad_v(c, -700, -700, W + 1400, 2000, "#1B1F5C", "#7A4A9E")
+            for sx, sy, sr, ph in self.estrelas:
+                c.arc(-300 + sx * 1700, sy * 700, sr, 0, 2 * math.pi)
+                c.set_source_rgba(1, 1, 0.9, 0.4 + 0.5 * (0.5 + 0.5 * math.sin(t * 2 + ph))); c.fill()
+            c.arc(860, 330, 70, 0, 2 * math.pi); c.set_source_rgba(*rgb("#FFF4C9")); c.fill()
+        else:
+            grad_v(c, -700, -700, W + 1400, 2000, "#FF9A8B", "#FFD9A0")
+            rg = cairo.RadialGradient(540, 900, 20, 540, 900, 520)
+            rg.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.9); rg.add_color_stop_rgba(1, 1, 0.8, 0.5, 0)
+            c.rectangle(-700, 0, W + 1400, H); c.set_source(rg); c.fill()
+            c.arc(540, 900, 120, 0, 2 * math.pi); c.set_source_rgba(*rgb("#FFE9A8")); c.fill()
+        self._predios(c, t, 1300, ["#6B5BA8", "#5A4E96", "#7B5FA0"] if self.noite else ["#E0839A", "#D27494", "#C98AB0"],
+                      (240, 520), 0.6 if self.noite else 0.1)
+        # luzinhas penduradas
+        for fio in range(2):
+            y0 = 230 + fio * 190
+            pts = [(x, y0 + 60 * math.sin((x + 700) / 1800 * math.pi * 2) + 50) for x in range(-700, W + 760, 60)]
+            c.move_to(*pts[0])
+            for p in pts[1:]:
+                c.line_to(*p)
+            c.set_source_rgba(*rgb("#3B2430", 0.8)); c.set_line_width(4); c.stroke()
+            for i, (x, y) in enumerate(pts[::2]):
+                a = 0.6 + 0.4 * math.sin(t * 3 + i * 1.3 + fio)
+                rg = cairo.RadialGradient(x, y + 18, 2, x, y + 18, 46)
+                rg.add_color_stop_rgba(0, 1, 0.85, 0.45, 0.7 * a); rg.add_color_stop_rgba(1, 1, 0.85, 0.45, 0)
+                c.arc(x, y + 18, 46, 0, 2 * math.pi); c.set_source(rg); c.fill()
+                elipse(c, x, y + 18, 11, 15); c.set_source_rgba(1, 0.93, 0.6, 1); c.fill()
+        planta(c, t, 120, 1560, 1.0)
+        planta(c, t, 990, 1560, 0.8)
+
+    def fr_varanda(self, c, t):
+        c.rectangle(-700, 1640, W + 1400, 1000); c.set_source_rgba(*rgb("#9C6B4E")); c.fill()
+        rret(c, -700, 1470, W + 1400, 36, 12); preencher(c, "#FFFFFF", 6)
+        for x in range(-700, W + 700, 80):
+            c.rectangle(x, 1506, 18, 140); c.set_source_rgba(1, 1, 1, 0.95); c.fill_preserve(); contorno(c, 4)
+        rret(c, -700, 1640, W + 1400, 30, 8); preencher(c, "#FFFFFF", 6)
+
+
+def _escurece(h, k=0.78):
+    r_, g_, b_, _ = rgb(h)
+    return (r_ * k, g_ * k, b_ * k, 1.0)
+
+
+def _clareia(h, k=0.35):
+    r_, g_, b_, _ = rgb(h)
+    return (r_ + (1 - r_) * k, g_ + (1 - g_) * k, b_ + (1 - b_) * k, 1.0)
+
+
+def _bez(p0, p1, p2, p3, u):
+    """Divide uma Bézier cúbica em u: devolve (primeira metade, segunda metade)."""
+    lerp = lambda a, b: (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+    a, b, c_ = lerp(p0, p1), lerp(p1, p2), lerp(p2, p3)
+    d, e = lerp(a, b), lerp(b, c_)
+    f = lerp(d, e)
+    return (p0, a, d, f), (f, e, c_, p3)
+
+
+def _braco(c, p, p0, p1, p2, p3, manga=0.55):
+    """Braço com manga (roupa) + antebraço (pele) + mão, com contorno e sombra."""
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(*p0); c.curve_to(*p1, *p2, *p3)
+    c.set_source_rgba(*rgb(CONTORNO)); c.set_line_width(58); c.stroke()
+    c.move_to(*p0); c.curve_to(*p1, *p2, *p3)
+    c.set_source_rgba(*rgb(p["pele"])); c.set_line_width(48); c.stroke()
+    (q0, q1, q2, q3), _ = _bez(p0, p1, p2, p3, manga)
+    c.move_to(*q0); c.curve_to(*q1, *q2, *q3)
+    c.set_source_rgba(*rgb(CONTORNO)); c.set_line_width(66); c.stroke()
+    c.move_to(*q0); c.curve_to(*q1, *q2, *q3)
+    c.set_source_rgba(*rgb(p["roupa"])); c.set_line_width(56); c.stroke()
+    c.move_to(q0[0] + 12, q0[1]); c.curve_to(q1[0] + 12, q1[1], q2[0] + 12, q2[1], q3[0] + 12, q3[1])
+    c.set_source_rgba(*rgb(p["roupa_s"], 0.8)); c.set_line_width(18); c.stroke()
+    # punho da manga
+    c.arc(q3[0], q3[1], 30, 0, 2 * math.pi); c.set_source_rgba(*rgb(p["roupa_s"])); c.fill_preserve(); contorno(c, 4)
+    # mão
+    hx, hy = p3
+    elipse(c, hx, hy, 34, 30); preencher(c, p["pele"], 4)
+    for i in range(3):
+        c.move_to(hx - 18 + i * 13, hy - 22); c.line_to(hx - 16 + i * 13, hy - 6)
+    c.set_source_rgba(*rgb(p["pele_s"])); c.set_line_width(4); c.stroke()
+    elipse(c, hx - 28, hy + 4, 12, 18); preencher(c, p["pele"], 4)   # polegar
+
 
 def personagem(c, t, p, e):
-    """Busto estilo anime. e: expr (triste|surpresa|feliz|neutro), braco (0..1), pulso (0..1), anda (bool)."""
+    """Busto estilo anime com sombreado cel-shading.
+    e: expr (triste|surpresa|feliz|neutro), braco (0..1), pulso (0..1), anda (bool)."""
     c.save()
     bob = 6 * math.sin(t * (6 if e.get("anda") else 1.2))
+    resp = 1 + 0.008 * math.sin(t * 2.1)   # respiração
     c.translate(0, bob)
-    c.translate(560, 1000); c.rotate(0.025 * math.sin(t * 0.9)); c.translate(-560, -1000)
-    # cabelo de trás
-    if p["estilo"] in ("coque",):
-        elipse(c, 560, 920, 118, 125); preencher(c, p["cabelo"], 5)
-        elipse(c, 560, 772, 62, 52); preencher(c, p["cabelo"], 5)
-        c.move_to(530, 760); c.curve_to(550, 740, 580, 745, 595, 765); contorno(c, 3)
+    c.translate(560, 1000); c.rotate(0.025 * math.sin(t * 0.9)); c.scale(1, resp); c.translate(-560, -1000)
+    LW = 4.5
+    # sombra no chão / luz de recorte atrás do personagem
+    rg = cairo.RadialGradient(560, 1150, 40, 560, 1150, 520)
+    rg.add_color_stop_rgba(0, 1, 1, 1, 0.38); rg.add_color_stop_rgba(1, 1, 1, 1, 0)
+    c.arc(560, 1150, 520, 0, 2 * math.pi); c.set_source(rg); c.fill()
+
+    def g_cabelo(y0, y1):
+        g = cairo.LinearGradient(0, y0, 0, y1)
+        g.add_color_stop_rgba(0, *_clareia(p["cabelo"], 0.18)); g.add_color_stop_rgba(0.55, *rgb(p["cabelo"]))
+        g.add_color_stop_rgba(1, *_escurece(p["cabelo"], 0.7))
+        return g
+
+    # ---------- cabelo de trás ----------
+    if p["estilo"] == "coque":
+        elipse(c, 560, 920, 120, 128); c.set_source(g_cabelo(790, 1050)); c.fill_preserve(); contorno(c, LW)
+        elipse(c, 560, 770, 64, 54); c.set_source(g_cabelo(716, 824)); c.fill_preserve(); contorno(c, LW)
+        c.move_to(522, 760); c.curve_to(545, 735, 585, 740, 600, 768); contorno(c, 3)
+        c.move_to(530, 748); c.curve_to(550, 732, 575, 734, 590, 746)
+        c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(7); c.stroke()
     elif p["estilo"] == "rabo":
         sw = 18 * math.sin(t * 2.2)
-        c.move_to(620, 820); c.curve_to(760 + sw, 820, 760 + sw, 1050, 700 + sw, 1180)
-        c.curve_to(690, 1060, 660, 940, 600, 880); c.close_path(); preencher(c, p["cabelo"], 5)
-        elipse(c, 560, 930, 108, 120); preencher(c, p["cabelo"], 5)
-    # tronco
-    c.move_to(330, 1920); c.line_to(345, 1300); c.curve_to(350, 1190, 420, 1150, 505, 1118); c.line_to(615, 1118)
-    c.curve_to(700, 1150, 770, 1190, 775, 1300); c.line_to(790, 1920); c.close_path(); preencher(c, p["roupa"], 6)
-    c.move_to(470, 1300); c.curve_to(480, 1500, 470, 1700, 460, 1920); c.set_source_rgba(*rgb(p["roupa_s"], 0.6)); c.set_line_width(10); c.stroke()
+        c.move_to(620, 820); c.curve_to(770 + sw, 820, 770 + sw, 1060, 705 + sw, 1200)
+        c.curve_to(690, 1070, 660, 940, 600, 880); c.close_path()
+        c.set_source(g_cabelo(820, 1200)); c.fill_preserve(); contorno(c, LW)
+        c.move_to(680, 870); c.curve_to(730 + sw, 930, 730 + sw, 1040, 700 + sw, 1130)
+        c.set_source_rgba(*rgb(p["cabelo_s"], 0.7)); c.set_line_width(6); c.stroke()
+        elipse(c, 560, 935, 112, 125); c.set_source(g_cabelo(810, 1060)); c.fill_preserve(); contorno(c, LW)
+    else:
+        elipse(c, 560, 905, 100, 100); c.set_source(g_cabelo(800, 1000)); c.fill_preserve(); contorno(c, LW)
+
+    # ---------- tronco ----------
+    def tronco():
+        c.move_to(330, 1920); c.line_to(345, 1300); c.curve_to(350, 1190, 420, 1150, 505, 1118); c.line_to(615, 1118)
+        c.curve_to(700, 1150, 770, 1190, 775, 1300); c.line_to(790, 1920); c.close_path()
+    tronco()
+    g = cairo.LinearGradient(330, 0, 790, 0)
+    g.add_color_stop_rgba(0, *_clareia(p["roupa"], 0.12)); g.add_color_stop_rgba(0.55, *rgb(p["roupa"]))
+    g.add_color_stop_rgba(1, *rgb(p["roupa_s"]))
+    c.set_source(g); c.fill()
+    c.save(); tronco(); c.clip()
+    # sombra do pescoço/cabeça sobre o peito + lado direito em sombra + dobras
+    elipse(c, 560, 1150, 150, 60); c.set_source_rgba(*rgb(p["roupa_s"], 0.85)); c.fill()
+    c.move_to(700, 1150); c.curve_to(690, 1400, 720, 1700, 700, 1920); c.line_to(820, 1920); c.line_to(820, 1150); c.close_path()
+    c.set_source_rgba(*_escurece(p["roupa_s"], 0.9)[:3], 0.55); c.fill()
+    for x0, x1 in ((450, 470), (640, 625)):
+        c.move_to(x0, 1320); c.curve_to(x0 + 10, 1480, x1 - 10, 1650, x1, 1900)
+        c.set_source_rgba(*rgb(p["roupa_s"], 0.7)); c.set_line_width(7); c.stroke()
+    # luz de recorte (lado esquerdo)
+    c.move_to(352, 1920); c.line_to(365, 1300); c.curve_to(370, 1210, 430, 1170, 505, 1140)
+    c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(10); c.stroke()
+    c.restore()
+    tronco(); contorno(c, LW + 1)
+    detalhe = p.get("detalhe")
+    if detalhe == "camisa":     # botões + bolso
+        for yy in (1260, 1360, 1460, 1560):
+            c.arc(560, yy, 9, 0, 2 * math.pi); preencher(c, "#FFFFFF", 3)
+        rret(c, 610, 1320, 100, 110, 10); c.set_source_rgba(*rgb(p["roupa_s"], 0.6)); c.fill_preserve(); contorno(c, 3)
+        c.move_to(560, 1190); c.line_to(560, 1920); c.set_source_rgba(*rgb(p["roupa_s"])); c.set_line_width(5); c.stroke()
+    elif detalhe == "estampa":  # coração estampado
+        c.save(); c.translate(560, 1420); c.scale(2.2, 2.2)
+        c.move_to(0, 22); c.curve_to(-44, -10, -20, -42, 0, -14); c.curve_to(20, -42, 44, -10, 0, 22); c.restore()
+        preencher(c, "#FF6B8B", 4)
+        c.arc(530, 1370, 10, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.8); c.fill()
+    elif detalhe == "cardigan":  # cardigã aberto com botões
+        for x0 in (505, 615):
+            c.move_to(x0, 1125); c.line_to(x0 + (-15 if x0 < 560 else 15), 1920); contorno(c, 4)
+        for yy in (1300, 1420, 1540):
+            c.arc(490, yy, 10, 0, 2 * math.pi); preencher(c, "#FFFFFF", 3)
     # pescoço + gola
     c.rectangle(528, 1040, 64, 90); c.set_source_rgba(*rgb(p["pele"])); c.fill()
-    c.move_to(528, 1040); c.line_to(528, 1118); c.move_to(592, 1040); c.line_to(592, 1118); contorno(c, 5)
-    c.move_to(510, 1118); c.line_to(560, 1185); c.line_to(610, 1118); c.close_path(); preencher(c, p["pele"], 5)
-    c.move_to(528, 1070); c.curve_to(545, 1085, 575, 1085, 592, 1070); c.set_source_rgba(*rgb(p["pele_s"])); c.set_line_width(6); c.stroke()
+    c.rectangle(528, 1040, 64, 40); c.set_source_rgba(*rgb(p["pele_s"])); c.fill()
+    c.move_to(528, 1040); c.line_to(528, 1118); c.move_to(592, 1040); c.line_to(592, 1118); contorno(c, LW)
+    c.move_to(510, 1118); c.line_to(560, 1185); c.line_to(610, 1118); c.close_path(); preencher(c, p["pele"], LW)
+    c.move_to(500, 1112); c.line_to(560, 1190); c.line_to(620, 1112)
+    c.set_source_rgba(*rgb(p["roupa_s"])); c.set_line_width(14); c.stroke()
+    c.move_to(500, 1112); c.line_to(560, 1190); c.line_to(620, 1112); contorno(c, 3)
     if p["avental"]:
         c.move_to(440, 1290); c.line_to(510, 1130); c.move_to(680, 1290); c.line_to(610, 1130); contorno(c, 8)
-        rret(c, 420, 1280, 280, 700, 40); preencher(c, "#FFFFFF", 6)
+        rret(c, 420, 1280, 280, 700, 40); preencher(c, "#FFFFFF", LW)
+        rret(c, 610, 1290, 90, 690, 40); c.set_source_rgba(*rgb("#E4E8F2", 0.9)); c.fill()
         c.move_to(430, 1330); c.line_to(690, 1330); c.set_source_rgba(*rgb("#F7A8C0")); c.set_line_width(14); c.stroke()
         rret(c, 480, 1560, 160, 110, 18); preencher(c, "#FFE3EC", 4)
-    # rosto
-    c.move_to(470, 930); c.curve_to(468, 1010, 510, 1062, 560, 1066); c.curve_to(610, 1062, 652, 1010, 650, 930)
-    c.curve_to(650, 860, 610, 830, 560, 830); c.curve_to(510, 830, 470, 860, 470, 930); c.close_path()
-    preencher(c, p["pele"], 5)
+        c.move_to(560, 1560); c.line_to(560, 1670); contorno(c, 3)
+
+    # ---------- rosto ----------
+    def rosto():
+        c.move_to(470, 930); c.curve_to(468, 1010, 510, 1062, 560, 1066); c.curve_to(610, 1062, 652, 1010, 650, 930)
+        c.curve_to(650, 860, 610, 830, 560, 830); c.curve_to(510, 830, 470, 860, 470, 930); c.close_path()
+    # orelhas
+    for ox in (466, 654):
+        elipse(c, ox, 960, 16, 26); preencher(c, p["pele"], LW)
+        elipse(c, ox, 962, 7, 14); c.set_source_rgba(*rgb(p["pele_s"])); c.fill()
+    rosto(); c.set_source_rgba(*rgb(p["pele"])); c.fill()
+    c.save(); rosto(); c.clip()
+    # sombra do cabelo na testa e no lado direito do rosto
+    c.move_to(450, 880); c.curve_to(500, 935, 620, 935, 670, 880); c.line_to(670, 800); c.line_to(450, 800); c.close_path()
+    c.set_source_rgba(*rgb(p["pele_s"])); c.fill()
+    c.move_to(640, 860); c.curve_to(620, 950, 640, 1010, 600, 1070); c.line_to(680, 1070); c.line_to(680, 860); c.close_path()
+    c.set_source_rgba(*rgb(p["pele_s"], 0.8)); c.fill()
+    c.restore()
+    rosto(); contorno(c, LW)
     if p["barba"]:
         c.move_to(478, 990); c.curve_to(500, 1050, 530, 1066, 560, 1066); c.curve_to(590, 1066, 620, 1050, 642, 990)
         c.curve_to(620, 1030, 600, 1040, 560, 1040); c.curve_to(520, 1040, 500, 1030, 478, 990); c.close_path()
-        c.set_source_rgba(*rgb("#3B2A20", 0.38)); c.fill()
-    # cabelo da frente
-    if p["estilo"] == "curto":
-        c.move_to(462, 940); c.curve_to(450, 820, 500, 770, 560, 768)
-        for i, x in enumerate((580, 610, 640)):
-            c.line_to(x, 770 - 22 * (i % 2))
-        c.curve_to(670, 810, 668, 880, 658, 940); c.curve_to(650, 880, 620, 870, 600, 860)
-        c.curve_to(570, 880, 530, 870, 510, 880); c.curve_to(490, 870, 470, 900, 462, 940); c.close_path()
-        preencher(c, p["cabelo"], 5)
-        c.move_to(520, 800); c.curve_to(560, 790, 600, 795, 630, 815); c.set_source_rgba(*rgb(p["cabelo_s"])); c.set_line_width(8); c.stroke()
-    else:
-        c.move_to(458, 1010); c.curve_to(440, 900, 470, 790, 560, 785); c.curve_to(650, 790, 680, 900, 662, 1010)
-        c.curve_to(650, 950, 640, 920, 635, 900); c.curve_to(610, 880, 590, 905, 575, 880)
-        c.curve_to(555, 905, 525, 880, 505, 900); c.curve_to(490, 920, 475, 950, 458, 1010); c.close_path()
-        preencher(c, p["cabelo"], 5)
-        c.move_to(500, 815); c.curve_to(540, 800, 590, 800, 625, 820); c.set_source_rgba(*rgb(p["cabelo_s"])); c.set_line_width(9); c.stroke()
-        if p["estilo"] == "rabo":
-            elipse(c, 640, 835, 18, 14); preencher(c, "#FF6B8B", 4)
+        c.set_source_rgba(*rgb("#3B2A20", 0.32)); c.fill()
+
+    # ---------- cabelo da frente ----------
+    def franja():
+        if p["estilo"] == "curto":
+            c.move_to(462, 940); c.curve_to(450, 820, 500, 770, 560, 768)
+            for i, x in enumerate((580, 610, 640)):
+                c.line_to(x, 770 - 22 * (i % 2))
+            c.curve_to(670, 810, 668, 880, 658, 940); c.curve_to(650, 880, 620, 870, 600, 860)
+            c.curve_to(570, 880, 530, 870, 510, 880); c.curve_to(490, 870, 470, 900, 462, 940); c.close_path()
+        else:
+            c.move_to(458, 1010); c.curve_to(440, 900, 470, 790, 560, 785); c.curve_to(650, 790, 680, 900, 662, 1010)
+            c.curve_to(650, 950, 640, 920, 635, 900); c.curve_to(610, 880, 590, 905, 575, 880)
+            c.curve_to(555, 905, 525, 880, 505, 900); c.curve_to(490, 920, 475, 950, 458, 1010); c.close_path()
+    franja(); c.set_source(g_cabelo(770, 1000)); c.fill()
+    c.save(); franja(); c.clip()
+    # mechas
+    for x0 in (505, 545, 590, 625):
+        c.move_to(x0, 800); c.curve_to(x0 - 6, 840, x0 - 12, 870, x0 - 8, 905)
+        c.set_source_rgba(*_escurece(p["cabelo"], 0.65)[:3], 0.7); c.set_line_width(4); c.stroke()
+    # brilho "anel de anjo": arco suave em 3 pedaços
+    yb = 812 if p["estilo"] == "curto" else 826
+    for a0, a1 in ((-2.55, -2.15), (-2.0, -1.35), (-1.2, -0.75)):
+        c.save(); c.translate(560, yb + 70); c.scale(1.0, 0.55)
+        c.arc(0, 0, 105, a0, a1); c.restore()
+        c.set_source_rgba(1, 1, 1, 0.42); c.set_line_width(11); c.stroke()
+    c.restore()
+    franja(); contorno(c, LW)
+    if p["estilo"] == "rabo":
+        elipse(c, 640, 835, 18, 14); preencher(c, "#FF6B8B", 4)
+        elipse(c, 635, 830, 6, 4); c.set_source_rgba(1, 1, 1, 0.8); c.fill()
+
     expr = e.get("expr", "neutro")
     pisca = (t % 3.7) < 0.12
-    # blush
-    for bx in (505, 615):
-        elipse(c, bx, 995, 26, 12); c.set_source_rgba(*rgb("#FF8FA3", 0.65 if expr == "feliz" else 0.4)); c.fill()
-    # olhos
-    esc = 1.15 if expr == "surpresa" else 1.0
+    # blush com degradê
+    for bx in (500, 620):
+        rgb_ = cairo.RadialGradient(bx, 1000, 2, bx, 1000, 32)
+        a = 0.75 if expr == "feliz" else 0.5
+        rgb_.add_color_stop_rgba(0, 1, 0.5, 0.6, a); rgb_.add_color_stop_rgba(1, 1, 0.5, 0.6, 0)
+        elipse(c, bx, 1000, 34, 18); c.set_source(rgb_); c.fill()
+        for k in range(3):
+            c.move_to(bx - 14 + k * 10, 1004); c.line_to(bx - 8 + k * 10, 994)
+        c.set_source_rgba(1, 0.45, 0.55, 0.5 * a); c.set_line_width(2.5); c.stroke()
+
+    # ---------- olhos ----------
+    esc = 1.12 if expr == "surpresa" else 1.0
+    homem = p["barba"]
     for ex, lado in ((520, -1), (600, 1)):
         if expr == "feliz" or pisca:
             if expr == "feliz":
-                c.move_to(ex - 24, 958); c.curve_to(ex - 10, 936, ex + 10, 936, ex + 24, 958)
+                c.move_to(ex - 25, 960); c.curve_to(ex - 10, 934, ex + 10, 934, ex + 25, 960)
             else:
-                c.move_to(ex - 24, 952); c.curve_to(ex - 10, 964, ex + 10, 964, ex + 24, 952)
+                c.move_to(ex - 25, 952); c.curve_to(ex - 10, 966, ex + 10, 966, ex + 25, 952)
             contorno(c, 6)
         else:
-            elipse(c, ex, 950, 24 * esc, 30 * esc); c.set_source_rgba(1, 1, 1, 1); c.fill()
-            elipse(c, ex, 954, 18 * esc, 26 * esc)
-            gi = cairo.LinearGradient(0, 928, 0, 980)
-            gi.add_color_stop_rgba(0, *rgb("#1F1420")); gi.add_color_stop_rgba(1, *rgb(p["olho"]))
-            c.set_source(gi); c.fill()
-            elipse(c, ex, 956, 9 * esc, 13 * esc); c.set_source_rgba(*rgb("#1B0E1C")); c.fill()
-            elipse(c, ex - 7, 942, 7, 9); c.set_source_rgba(1, 1, 1, 1); c.fill()
-            c.arc(ex + 8, 966, 3.5, 0, 2 * math.pi); c.fill()
-            c.move_to(ex - 28, 925); c.curve_to(ex - 10, 912, ex + 12, 912, ex + 30, 924)
-            c.set_source_rgba(*rgb(CONTORNO)); c.set_line_width(4 if p["barba"] else 7); c.stroke()
+            # branco do olho com sombra superior
+            elipse(c, ex, 952, 26 * esc, 32 * esc); c.set_source_rgba(1, 1, 1, 1); c.fill()
+            c.save(); elipse(c, ex, 952, 26 * esc, 32 * esc); c.clip()
+            elipse(c, ex, 918, 34, 18); c.set_source_rgba(*rgb("#C9B8D8", 0.8)); c.fill()
+            # íris com degradê
+            elipse(c, ex + 1, 957, 20 * esc, 28 * esc)
+            gi = cairo.LinearGradient(0, 928, 0, 985)
+            gi.add_color_stop_rgba(0, *rgb("#1A1020")); gi.add_color_stop_rgba(0.45, *rgb(p["olho"]))
+            gi.add_color_stop_rgba(1, *_clareia(p["olho"], 0.55))
+            c.set_source(gi); c.fill_preserve(); c.set_source_rgba(*rgb("#1A1020")); c.set_line_width(2.5); c.stroke()
+            # anel claro na íris
+            c.arc(ex + 1, 966, 13 * esc, 0.2, math.pi - 0.2); c.set_source_rgba(*_clareia(p["olho"], 0.7)[:3], 0.8); c.set_line_width(4); c.stroke()
+            # pupila
+            elipse(c, ex + 1, 958, 9 * esc, 13 * esc); c.set_source_rgba(*rgb("#12081A")); c.fill()
+            c.restore()
+            # brilhos
+            elipse(c, ex - 8, 940, 8, 10); c.set_source_rgba(1, 1, 1, 1); c.fill()
+            c.arc(ex + 9, 970, 4, 0, 2 * math.pi); c.fill()
+            c.arc(ex + 10, 944, 2.5, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.8); c.fill()
+            # pálpebra superior grossa + cílio
+            c.move_to(ex - 30, 928); c.curve_to(ex - 12, 912, ex + 12, 912, ex + 30, 926)
+            c.set_source_rgba(*rgb("#1E1220")); c.set_line_width(5 if homem else 8); c.stroke()
+            if not homem:
+                ox = ex + 30 * lado
+                c.move_to(ox - 4 * lado, 926); c.line_to(ox + 10 * lado, 914)
+                c.set_line_width(5); c.stroke()
+            # cílio inferior
+            c.move_to(ex - 16, 984); c.curve_to(ex - 6, 988, ex + 6, 988, ex + 16, 984)
+            c.set_source_rgba(*rgb("#3B2430", 0.5)); c.set_line_width(2.5); c.stroke()
         # sobrancelhas
         if expr == "triste":
             if lado < 0:
-                c.move_to(ex - 24, 902); c.line_to(ex + 22, 888)
+                c.move_to(ex - 24, 900); c.line_to(ex + 22, 886)
             else:
-                c.move_to(ex - 22, 888); c.line_to(ex + 24, 902)
-            contorno(c, 5)
+                c.move_to(ex - 22, 886); c.line_to(ex + 24, 900)
+            c.set_source_rgba(*_escurece(p["cabelo"], 0.8)); c.set_line_width(6 if homem else 4.5); c.stroke()
         elif expr == "surpresa":
-            c.move_to(ex - 24, 885); c.curve_to(ex - 8, 872, ex + 8, 872, ex + 24, 882); contorno(c, 5)
+            c.move_to(ex - 24, 883); c.curve_to(ex - 8, 870, ex + 8, 870, ex + 24, 880)
+            c.set_source_rgba(*_escurece(p["cabelo"], 0.8)); c.set_line_width(6 if homem else 4.5); c.stroke()
         else:
-            c.move_to(ex - 24, 902); c.curve_to(ex - 8, 894, ex + 8, 894, ex + 24, 900); contorno(c, 8 if p["barba"] else 4)
+            c.move_to(ex - 24, 900); c.curve_to(ex - 8, 892, ex + 8, 892, ex + 24, 898)
+            c.set_source_rgba(*_escurece(p["cabelo"], 0.8)); c.set_line_width(8 if homem else 4.5); c.stroke()
     if p["oculos"]:
         for ex in (520, 600):
-            elipse(c, ex, 952, 40, 36); contorno(c, 5)
-            c.move_to(ex - 20, 935); c.line_to(ex - 5, 925); c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(4); c.stroke()
+            elipse(c, ex, 952, 40, 36); c.set_source_rgba(1, 1, 1, 0.12); c.fill_preserve(); contorno(c, 5)
+            c.move_to(ex - 22, 935); c.line_to(ex - 6, 922); c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(4); c.stroke()
         c.move_to(560, 950); c.line_to(560, 948); contorno(c, 5)
-    # nariz e boca
-    c.move_to(560, 985); c.line_to(556, 1000); contorno(c, 3)
+    # nariz (sombra) e boca
+    c.move_to(562, 982); c.line_to(556, 1002); c.line_to(564, 1004)
+    c.set_source_rgba(*rgb(p["pele_s"])); c.set_line_width(4); c.stroke()
     if expr == "triste":
         c.move_to(540, 1032); c.curve_to(552, 1020, 568, 1020, 580, 1032); contorno(c, 4)
         dk = (t * 0.6) % 1   # gota de suor
         c.move_to(655, 890 + 40 * dk); c.curve_to(675, 920 + 40 * dk, 670, 940 + 40 * dk, 655, 940 + 40 * dk)
         c.curve_to(640, 940 + 40 * dk, 635, 920 + 40 * dk, 655, 890 + 40 * dk); preencher(c, "#9FD8FF", 3)
     elif expr == "surpresa":
-        elipse(c, 560, 1030, 13, 17); preencher(c, "#C94F6D", 4)
+        elipse(c, 560, 1030, 13, 17); preencher(c, "#8E2F4A", 4)
+        elipse(c, 560, 1038, 8, 6); c.set_source_rgba(*rgb("#FF8FA3")); c.fill()
     elif expr == "feliz":
-        c.move_to(532, 1018); c.curve_to(545, 1050, 575, 1050, 588, 1018); c.close_path(); preencher(c, "#C94F6D", 4)
+        c.move_to(530, 1016); c.curve_to(545, 1052, 575, 1052, 590, 1016); c.close_path(); preencher(c, "#8E2F4A", 4)
+        c.save(); c.move_to(530, 1016); c.curve_to(545, 1052, 575, 1052, 590, 1016); c.close_path(); c.clip()
+        elipse(c, 560, 1046, 18, 10); c.set_source_rgba(*rgb("#FF8FA3")); c.fill()
+        c.rectangle(530, 1012, 60, 9); c.set_source_rgba(1, 1, 1, 1); c.fill()
+        c.restore()
     else:
         c.move_to(540, 1022); c.curve_to(552, 1034, 568, 1034, 580, 1022); contorno(c, 4)
-    # braço direito (segura o produto)
+
+    # ---------- braços ----------
     k = ease_io(e.get("braco", 0.0))
     hx, hy = 760 + 90 * k, 1720 - 600 * k
-    c.move_to(735, 1230); c.curve_to(820, 1330 - 40 * k, 840 - 20 * k, 1480 - 300 * k, hx, hy + 30)
-    c.set_source_rgba(*rgb(CONTORNO)); c.set_line_width(64); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke_preserve()
-    c.set_source_rgba(*rgb(p["roupa"])); c.set_line_width(52); c.stroke()
-    elipse(c, hx, hy, 36, 32); preencher(c, p["pele"], 5)
-    # braço esquerdo (pulso: olhar o relógio)
+    _braco(c, p, (735, 1230), (820, 1330 - 40 * k), (840 - 20 * k, 1480 - 300 * k), (hx, hy + 20))
     q = ease_io(e.get("pulso", 0.0))
     if q > 0:
         lx, ly = 360 + 50 * q, 1720 - 500 * q
-        c.move_to(385, 1230); c.curve_to(300, 1330, 300 - 10 * q, 1480 - 200 * q, lx, ly + 20)
-        c.set_source_rgba(*rgb(CONTORNO)); c.set_line_width(64); c.stroke_preserve()
-        c.set_source_rgba(*rgb(p["roupa"])); c.set_line_width(52); c.stroke()
-        elipse(c, lx + 10, ly - 10, 34, 30); preencher(c, p["pele"], 5)
+        _braco(c, p, (385, 1230), (300, 1330), (300 - 10 * q, 1480 - 200 * q), (lx + 10, ly - 10))
     c.restore()
     return (hx, hy + bob), ((360 + 50 * q, 1720 - 500 * q + bob) if q > 0 else None)
 
@@ -821,7 +1143,12 @@ class Filme:
     def __init__(self, o, r, foto):
         self.o, self.r, self.foto = o, r, foto
         self.p = PERSONAGENS[r["quem"]]
-        self.cen = Cenario(r["onde"], r["noite"], r["seed"])
+        self.cens = {}
+        for cn in r["cenas"][:3]:
+            chave = (cn.get("onde", r["onde"]), cn.get("noite", r["noite"]))
+            if chave not in self.cens:
+                self.cens[chave] = Cenario(chave[0], chave[1], r["seed"])
+        self.vinheta = vinheta()
         self.adesivo = adesivo(foto, 300)
         self.grande = adesivo(foto, 560)
         self.preco = etiqueta_preco(o, foto)
@@ -829,24 +1156,36 @@ class Filme:
     def quadro(self, cena, t, td, dur):
         r = self.r
         if cena["cena"] == "cta":
-            return cena_cta(self.o, r["fim"], td)
-        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-        c = cairo.Context(surf)
+            img = cena_cta(self.o, r["fim"], td)
+            return transicao(img, td)
+        cen = self.cens[(cena.get("onde", r["onde"]), cena.get("noite", r["noite"]))]
         cx, cy, z0 = CAMERA[cena["cena"]]
-        z = z0 * (1 + 0.04 * td / max(dur, 1))
-        c.translate(W / 2, H / 2 + 120); c.scale(z, z); c.translate(-cx, -cy)
-        self.cen.fundo(c, t)
+        z = z0 * (1 + 0.05 * ease_io(td / max(dur, 1)))
+
+        def cam(c, zz):
+            c.translate(W / 2, H / 2 + 120); c.scale(zz, zz); c.translate(-cx, -cy)
+
+        # 1) fundo desfocado (profundidade de campo): desenhado em meia resolução e desfocado
+        sb = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 2, H // 2)
+        cb = cairo.Context(sb); cb.scale(0.5, 0.5); cam(cb, z * 0.97)
+        cen.fundo(cb, t)
         if cena["cena"] == "descoberta":   # raios atrás do produto e do personagem
             k = ease(td / 0.5)
-            ox, oy = c.device_to_user(540, 620)
-            c.save(); c.translate(ox, oy); c.rotate(t * 0.6)
+            ox, oy = cb.device_to_user(270, 310)
+            cb.save(); cb.translate(ox, oy); cb.rotate(t * 0.6)
             for i in range(16):
                 a = i * math.pi / 8
-                c.move_to(0, 0); c.line_to(1400 * math.cos(a - 0.09), 1400 * math.sin(a - 0.09))
-                c.line_to(1400 * math.cos(a + 0.09), 1400 * math.sin(a + 0.09)); c.close_path()
-                c.set_source_rgba(1, 0.84, 0.04, 0.45 * k); c.fill()
-            c.restore()
-        e = {"anda": r["onde"] == "parque"}
+                cb.move_to(0, 0); cb.line_to(1600 * math.cos(a - 0.09), 1600 * math.sin(a - 0.09))
+                cb.line_to(1600 * math.cos(a + 0.09), 1600 * math.sin(a + 0.09)); cb.close_path()
+                cb.set_source_rgba(1, 0.86, 0.2, 0.5 * k); cb.fill()
+            cb.restore()
+        fundo = Image.frombuffer("RGBA", (W // 2, H // 2), bytes(sb.get_data()), "raw", "BGRA", 0, 1)
+        fundo = fundo.filter(ImageFilter.GaussianBlur(3.2)).resize((W, H), Image.BILINEAR)
+
+        # 2) personagem e primeiro plano nítidos
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        c = cairo.Context(surf); cam(c, z)
+        e = {"anda": cen.onde in ("parque", "rua")}
         if cena["cena"] == "problema":
             e["expr"] = "triste" if td > 0.5 else "neutro"
         elif cena["cena"] == "descoberta":
@@ -858,11 +1197,13 @@ class Filme:
             else:
                 e["braco"] = min(1.0, td / 0.6)
         mao, pulso = personagem(c, t, self.p, e)
-        self.cen.frente(c, t)
+        cen.frente(c, t)
         efeitos(c, t, e["expr"])
         mao_d = c.user_to_device(mao[0], mao[1] - 150)
         pulso_d = c.user_to_device(pulso[0] + 10, pulso[1] - 10) if pulso else None
-        img = cairo_para_pil(surf).copy()
+        img = fundo.copy()
+        img.alpha_composite(cairo_para_pil(surf))
+        img.alpha_composite(self.vinheta)
         if cena["cena"] == "descoberta":
             k = ease_io(td / 0.45)
             pop = 1 + 0.15 * math.sin(math.pi * min(td / 0.45, 1)) if td < 0.45 else 1 + 0.02 * math.sin(td * 4)
@@ -877,7 +1218,27 @@ class Filme:
             if kp > 0:
                 colar(img, self.preco, 540 + int((1 - kp) * 900), 1600, 1.0)
         legenda(img, cena["l1"], cena["l2"], ease(td / 0.35))
+        return img if cena["cena"] == "problema" else transicao(img, td)
+
+
+def vinheta():
+    """Escurece as bordas e dá um brilho quente no alto (cara de cena de anime)."""
+    y, x = np.mgrid[0:H, 0:W]
+    d = np.sqrt(((x - W / 2) / (W * 0.75)) ** 2 + ((y - H * 0.45) / (H * 0.7)) ** 2)
+    a = np.clip((d - 0.55) / 0.6, 0, 1) ** 1.6 * 110
+    v = np.zeros((H, W, 4), np.uint8)
+    v[..., 0], v[..., 1], v[..., 2] = 30, 12, 40
+    v[..., 3] = a.astype(np.uint8)
+    return Image.fromarray(v, "RGBA")
+
+
+def transicao(img, td, dur=0.22):
+    """Entrada de cena: flash branco rápido que some."""
+    if td >= dur:
         return img
+    a = int(235 * (1 - ease(td / dur)))
+    img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
+    return img
 
 
 # =====================================================================
@@ -916,8 +1277,9 @@ def gerar(o, destino: Path, quadros_max=None):
         I.gravar(wav, mix)
         destino.parent.mkdir(parents=True, exist_ok=True)
         proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                                 "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast",
-                                 "-crf", "26", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest",
+                                 "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "slow", "-tune", "animation",
+                                 "-crf", "19", "-maxrate", "1050k", "-bufsize", "2100k", "-profile:v", "high",
+                                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest",
                                  "-movflags", "+faststart", str(destino)], stdin=subprocess.PIPE)
         tg, feitos = 0.0, 0
         for cena, d in zip(r["cenas"], dur):
