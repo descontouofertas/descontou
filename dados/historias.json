@@ -1,9 +1,9 @@
 {
  "shopee-19899586753": {
   "arquivo": "fone-bluetooth-com-cancelamento-de-ruido-99586753",
-  "preco": 38.18,
+  "preco": 42.89,
   "roteiro": "fone",
-  "gerado": "2026-12-13T10:22:51Z"
+  "gerado": "2026-12-13T21:49:45Z"
  },
  "shopee-58204349628": {
   "arquivo": "prancha-de-cabelo-profissional-maimeite-210o-04349628",
@@ -13,9 +13,9 @@
  },
  "shopee-22892833180": {
   "arquivo": "jogo-de-chave-catraca-46-pecas-com-maleta-92833180",
-  "preco": 29.9,
+  "preco": 28.99,
   "roteiro": "casa",
-  "gerado": "2026-12-13T10:22:51Z"
+  "gerado": "2026-12-13T21:49:45Z"
  },
  "shopee-18799900509": {
   "arquivo": "smartwatch-t900-ultra-com-nfc-e-monitor-de-saude-99900509",
@@ -106,5 +106,11 @@
   "preco": 103.99,
   "roteiro": "relogio",
   "gerado": "2026-12-13T20:41:35Z"
+ },
+ "shopee-21328568944": {
+  "arquivo": "relogio-masculino-lige-esportivo-28568944",
+  "preco": 97.08,
+  "roteiro": "relogio",
+  "gerado": "2026-12-13T21:49:45Z"
  }
 }
