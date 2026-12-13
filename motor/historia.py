@@ -273,7 +273,7 @@ def montar_roteiro(o):
     for chave in ("problema", "descoberta", "uso"):
         fala, l1, l2 = rnd.choice(R[chave])
         cenas.append(dict(cena=chave, fala=fmt(fala), l1=l1, l2=l2))
-    cenas.append(dict(cena="cta", fala="Esse achadinho tá no Descontou. Link na bio!", l1="", l2=""))
+    cenas.append(dict(cena="cta", fala="Esse achadinho tá no Descontou! Curte o vídeo e segue a página pra não perder nenhuma oferta. Link na bio!", l1="", l2=""))
     return dict(tipo=tipo, quem=R["quem"], onde=R["onde"], noite=R.get("noite", False), pulso=R.get("pulso", False),
                 fim=R["fim"], nome=nome, cenas=cenas, seed=rnd.randint(0, 10 ** 6))
 
@@ -799,7 +799,7 @@ def cena_cta(o, fim, td):
     q.camada(lambda dr, c: dr.text((V.M, 560), fim[1], font=V._f("painel", 210), fill=V.TINTA), td, 0.15)
     q.camada(lambda dr, c: dr.text((V.M, 850), "Esse achadinho está no", font=V._f("texto7", 52), fill=V.BRANCO), td, 0.45)
     q.camada(lambda dr, c: dr.text((V.M, 920), "DESCONTOU.", font=V._f("painel", 140), fill=V.BRANCO), td, 0.6)
-    q.camada(lambda dr, c: V._etiqueta(dr, V.M, 1120, "LINK NA BIO", V._f("painel", 150), fundo=V.AMAR, pad=(32, 18)), td, 0.85)
+    q.camada(lambda dr, c: V._etiqueta(dr, V.M, 1120, "LINK NA BIO", V._f("painel", 150), fundo=V.AMAR, pad=(32, 18)), td, 0.85); q.camada(lambda dr, c: dr.text((V.M, 1330), "CURTE E SEGUE A PÁGINA!", font=V._f("texto7", 52), fill=V.BRANCO), td, 1.0)
 
     def rod(dr, c):
         dr.text((V.M, 1400), V.SITE, font=V._f("mono6", 54), fill=V.BRANCO)
@@ -943,7 +943,7 @@ def legenda_post(o, r):
     linhas = [tit[:95]]
     linhas.append(f"De {V._brl(float(o['preco_antigo']))} por {V._brl(float(o['preco']))} (-{p}%)" if p
                   else f"Por {V._brl(float(o['preco']))}")
-    linhas += [f"🛒 Na {o['loja']}", "", "👉 Link na bio: descontouofertas.com.br",
+    linhas += [f"🛒 Na {o['loja']}", "", "❤️ Curte o vídeo e segue a página pra não perder nenhuma oferta!", "👉 Link na bio: descontouofertas.com.br",
                "⚠️ Preço pode mudar a qualquer momento",
                f"#publi #achadinhos #anime #{o.get('nicho', 'ofertas')} #promoção", "", f"Link direto: {o['link']}"]
     return "\n".join(linhas) + "\n"
