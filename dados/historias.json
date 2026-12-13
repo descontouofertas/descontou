@@ -22,5 +22,23 @@
   "preco": 29.9,
   "roteiro": "casa",
   "gerado": "2026-12-13T10:22:51Z"
+ },
+ "shopee-18799900509": {
+  "arquivo": "smartwatch-t900-ultra-com-nfc-e-monitor-de-saude-99900509",
+  "preco": 39.9,
+  "roteiro": "relogio",
+  "gerado": "2026-12-13T11:56:34Z"
+ },
+ "ml-1H7csEb": {
+  "arquivo": "tenis-vans-ultrarange-vr3-neo--1H7csEb",
+  "preco": 97.72,
+  "roteiro": "tenis",
+  "gerado": "2026-12-13T11:56:34Z"
+ },
+ "ml-1cWtyqr": {
+  "arquivo": "creatina-monohidratada-max-titanium-100g--1cWtyqr",
+  "preco": 21.5,
+  "roteiro": "fitness",
+  "gerado": "2026-12-13T11:56:34Z"
  }
 }
