@@ -65,12 +65,6 @@
   "roteiro": "barba",
   "gerado": "2026-12-14T00:54:43Z"
  },
- "ml-33MN4DH": {
-  "arquivo": "caixa-termica-18-litros--33MN4DH",
-  "preco": 56.9,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-13T15:51:02Z"
- },
  "ml-1rJfAPZ": {
   "arquivo": "tenis-kappa-pulse-rx-unissex-corrida--1rJfAPZ",
   "preco": 119.99,
@@ -109,9 +103,9 @@
  },
  "shopee-21328568944": {
   "arquivo": "relogio-masculino-lige-esportivo-28568944",
-  "preco": 97.08,
+  "preco": 95.09,
   "roteiro": "relogio",
-  "gerado": "2026-12-13T21:49:45Z"
+  "gerado": "2026-12-14T16:25:22Z"
  },
  "shopee-22599204309": {
   "arquivo": "bolsa-feminina-media-transversal-99204309",
@@ -179,12 +173,6 @@
   "roteiro": "cozinha",
   "gerado": "2026-12-14T07:45:07Z"
  },
- "ml-2oPfeC5": {
-  "arquivo": "smartphone-samsung-galaxy-a17-8gb-256gb--2oPfeC5",
-  "preco": 1080.3,
-  "roteiro": "tech",
-  "gerado": "2026-12-14T07:45:07Z"
- },
  "ml-1YP35s5": {
   "arquivo": "sandalia-slide-feminina-ortopedica-com-laco--1YP35s5",
   "preco": 75.99,
@@ -232,5 +220,17 @@
   "preco": 72.59,
   "roteiro": "barba",
   "gerado": "2026-12-14T14:44:44Z"
+ },
+ "shopee-46416304631": {
+  "arquivo": "espelho-organico-flame-com-moldura-de-couro-16304631",
+  "preco": 44.0,
+  "roteiro": "casa",
+  "gerado": "2026-12-14T16:25:22Z"
+ },
+ "shopee-58255159172": {
+  "arquivo": "fone-bluetooth-xiaomi-redmi-compacto-55159172",
+  "preco": 21.47,
+  "roteiro": "fone",
+  "gerado": "2026-12-14T16:25:22Z"
  }
 }
