@@ -250,5 +250,23 @@
   "preco": 104.91,
   "roteiro": "fone",
   "gerado": "2026-12-14T18:06:16Z"
+ },
+ "shopee-19830020986": {
+  "arquivo": "camera-de-seguranca-wi-fi-jooan-5mp-30020986",
+  "preco": 119.0,
+  "roteiro": "camera",
+  "gerado": "2026-12-14T20:03:15Z"
+ },
+ "ml-1f4BKsv": {
+  "arquivo": "tenis-masculino-asics-revelation--1f4BKsv",
+  "preco": 99.9,
+  "roteiro": "tenis",
+  "gerado": "2026-12-14T20:03:15Z"
+ },
+ "shopee-18997974535": {
+  "arquivo": "jogo-de-tacas-de-vidro-diamond-340ml-97974535",
+  "preco": 18.89,
+  "roteiro": "casa",
+  "gerado": "2026-12-14T20:03:15Z"
  }
 }
