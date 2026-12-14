@@ -184,5 +184,23 @@
   "preco": 1080.3,
   "roteiro": "tech",
   "gerado": "2026-12-14T07:45:07Z"
+ },
+ "ml-1YP35s5": {
+  "arquivo": "sandalia-slide-feminina-ortopedica-com-laco--1YP35s5",
+  "preco": 75.99,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-14T10:11:22Z"
+ },
+ "ml-2CSNr16": {
+  "arquivo": "kit-colcha-queen-3-pecas-dupla-face--2CSNr16",
+  "preco": 93.99,
+  "roteiro": "cama",
+  "gerado": "2026-12-14T10:11:22Z"
+ },
+ "shopee-28170086970": {
+  "arquivo": "escova-secadora-5-em-1-modeladora-de-cachos-70086970",
+  "preco": 268,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-14T10:11:22Z"
  }
 }
