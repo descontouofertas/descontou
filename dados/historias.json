@@ -37,9 +37,9 @@
  },
  "ml-2Q9ikPU": {
   "arquivo": "kit-9-pares-de-meias-puma-sapatilha--2Q9ikPU",
-  "preco": 59.99,
+  "preco": 69.8,
   "roteiro": "moda_m",
-  "gerado": "2026-12-13T14:13:27Z"
+  "gerado": "2026-12-14T23:00:59Z"
  },
  "shopee-58216601427": {
   "arquivo": "porta-temperos-giratorio-360-com-potes-de-vidro-16601427",
@@ -286,5 +286,17 @@
   "preco": 199.0,
   "roteiro": "cabelo",
   "gerado": "2026-12-14T21:48:11Z"
+ },
+ "ml-289MeAV": {
+  "arquivo": "smartwatch-samsung-galaxy-watch8-40mm--289MeAV",
+  "preco": 1079.1,
+  "roteiro": "relogio",
+  "gerado": "2026-12-14T23:00:59Z"
+ },
+ "shopee-14910433557": {
+  "arquivo": "kit-potes-hermeticos-porta-mantimentos-10433557",
+  "preco": 43.11,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-14T23:00:59Z"
  }
 }
