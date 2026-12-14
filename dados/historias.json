@@ -13,9 +13,9 @@
  },
  "shopee-22892833180": {
   "arquivo": "jogo-de-chave-catraca-46-pecas-com-maleta-92833180",
-  "preco": 28.99,
+  "preco": 29.9,
   "roteiro": "casa",
-  "gerado": "2026-12-13T21:49:45Z"
+  "gerado": "2026-12-14T14:44:44Z"
  },
  "shopee-18799900509": {
   "arquivo": "smartwatch-t900-ultra-com-nfc-e-monitor-de-saude-99900509",
@@ -220,5 +220,17 @@
   "preco": 39.9,
   "roteiro": "fitness",
   "gerado": "2026-12-14T12:25:01Z"
+ },
+ "ml-16sXZFd": {
+  "arquivo": "calca-jogger-tactel-masculina-slim--16sXZFd",
+  "preco": 33.89,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-14T14:44:44Z"
+ },
+ "ml-117Xktc": {
+  "arquivo": "barbeador-eletrico-e-aparador-kemei-1845--117Xktc",
+  "preco": 72.59,
+  "roteiro": "barba",
+  "gerado": "2026-12-14T14:44:44Z"
  }
 }
