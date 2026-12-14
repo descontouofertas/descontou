@@ -55,15 +55,15 @@
  },
  "ml-1tPGfy2": {
   "arquivo": "kit-3-camisetas-oversized-de-algodao--1tPGfy2",
-  "preco": 119.99,
+  "preco": 129.9,
   "roteiro": "moda_f",
-  "gerado": "2026-12-13T15:51:02Z"
+  "gerado": "2026-12-14T00:54:43Z"
  },
  "shopee-58203357350": {
   "arquivo": "maquina-de-cortar-cabelo-e-aparador-dragao-03357350",
-  "preco": 17.98,
+  "preco": 20.98,
   "roteiro": "barba",
-  "gerado": "2026-12-13T15:51:02Z"
+  "gerado": "2026-12-14T00:54:43Z"
  },
  "ml-33MN4DH": {
   "arquivo": "caixa-termica-18-litros--33MN4DH",
@@ -130,5 +130,11 @@
   "preco": 24.99,
   "roteiro": "cama",
   "gerado": "2026-12-13T22:54:53Z"
+ },
+ "shopee-58262951366": {
+  "arquivo": "carregador-turbo-tipo-c-30w-h-maston-62951366",
+  "preco": 22.99,
+  "roteiro": "bateria",
+  "gerado": "2026-12-14T00:54:43Z"
  }
 }
