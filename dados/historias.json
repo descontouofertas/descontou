@@ -154,5 +154,23 @@
   "preco": 61.97,
   "roteiro": "cozinha",
   "gerado": "2026-12-14T03:23:29Z"
+ },
+ "ml-1sN3xbZ": {
+  "arquivo": "camisa-polo-masculina-slim-fit-polo-wear--1sN3xbZ",
+  "preco": 79.99,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-14T05:32:36Z"
+ },
+ "ml-28YbWUE": {
+  "arquivo": "lixeira-automatica-com-sensor-15-litros--28YbWUE",
+  "preco": 59.99,
+  "roteiro": "casa",
+  "gerado": "2026-12-14T05:32:36Z"
+ },
+ "shopee-27117556355": {
+  "arquivo": "prancha-alisadora-2-em-1-de-ceramica-17556355",
+  "preco": 106.82,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-14T05:32:36Z"
  }
 }
