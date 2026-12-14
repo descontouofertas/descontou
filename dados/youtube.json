@@ -59,6 +59,12 @@
    "video": "lUZMcJp_8cc",
    "arquivo": "short-calca-jogger.mp4",
    "tipo": "avulso"
+  },
+  "avulso:short-camera-seguranca.mp4": {
+   "quando": "2026-12-14T21:18:19Z",
+   "video": "P-d5gmIxxKE",
+   "arquivo": "short-camera-seguranca.mp4",
+   "tipo": "avulso"
   }
  },
  "contador": 5,
