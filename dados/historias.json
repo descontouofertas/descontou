@@ -202,5 +202,23 @@
   "preco": 268,
   "roteiro": "cabelo",
   "gerado": "2026-12-14T10:11:22Z"
+ },
+ "ml-1NS3cLd": {
+  "arquivo": "mala-de-viagem-de-bordo-rigida-sweet-studio--1NS3cLd",
+  "preco": 189.99,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-14T12:25:01Z"
+ },
+ "shopee-19425514427": {
+  "arquivo": "kit-tapete-de-banheiro-3-pecas-25514427",
+  "preco": 26.99,
+  "roteiro": "banheiro",
+  "gerado": "2026-12-14T12:25:01Z"
+ },
+ "shopee-18699254225": {
+  "arquivo": "creatina-monohidratada-pura-300g-dark-lab-99254225",
+  "preco": 39.9,
+  "roteiro": "fitness",
+  "gerado": "2026-12-14T12:25:01Z"
  }
 }
