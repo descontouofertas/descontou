@@ -47,6 +47,12 @@
    "video": "-LZVUIffeok",
    "arquivo": "oferta-relogio-curren.mp4",
    "tipo": "avulso"
+  },
+  "avulso:short-porta-temperos.mp4": {
+   "quando": "2026-12-14T12:55:22Z",
+   "video": "JqQWLW8hU-c",
+   "arquivo": "short-porta-temperos.mp4",
+   "tipo": "avulso"
   }
  },
  "contador": 5,
