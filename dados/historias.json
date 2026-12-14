@@ -73,9 +73,9 @@
  },
  "ml-1rJfAPZ": {
   "arquivo": "tenis-kappa-pulse-rx-unissex-corrida--1rJfAPZ",
-  "preco": 92.95,
+  "preco": 119.99,
   "roteiro": "tenis",
-  "gerado": "2026-12-13T17:49:15Z"
+  "gerado": "2026-12-14T07:45:07Z"
  },
  "shopee-18931705150": {
   "arquivo": "mini-processador-triturador-eletrico-sem-fio-31705150",
@@ -172,5 +172,17 @@
   "preco": 106.82,
   "roteiro": "cabelo",
   "gerado": "2026-12-14T05:32:36Z"
+ },
+ "shopee-22283293803": {
+  "arquivo": "garrafa-termica-de-agua-em-inox-83293803",
+  "preco": 19.9,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-14T07:45:07Z"
+ },
+ "ml-2oPfeC5": {
+  "arquivo": "smartphone-samsung-galaxy-a17-8gb-256gb--2oPfeC5",
+  "preco": 1080.3,
+  "roteiro": "tech",
+  "gerado": "2026-12-14T07:45:07Z"
  }
 }
