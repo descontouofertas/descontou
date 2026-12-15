@@ -211,9 +211,9 @@
  },
  "ml-117Xktc": {
   "arquivo": "barbeador-eletrico-e-aparador-kemei-1845--117Xktc",
-  "preco": 89.9,
+  "preco": 72.59,
   "roteiro": "barba",
-  "gerado": "2026-12-15T07:26:02Z"
+  "gerado": "2026-12-15T18:58:43Z"
  },
  "shopee-46416304631": {
   "arquivo": "espelho-organico-flame-com-moldura-de-couro-16304631",
@@ -406,5 +406,17 @@
   "preco": 116.99,
   "roteiro": "camera",
   "gerado": "2026-12-15T15:24:20Z"
+ },
+ "ml-13eKY6q": {
+  "arquivo": "cartao-de-memoria-micro-sd-256gb-classe-10--13eKY6q",
+  "preco": 24.49,
+  "roteiro": "tech",
+  "gerado": "2026-12-15T18:58:43Z"
+ },
+ "ml-1TbDGtz": {
+  "arquivo": "cama-elastica-pula-pula-infantil-1-4-m--1TbDGtz",
+  "preco": 227.9,
+  "roteiro": "casa",
+  "gerado": "2026-12-15T18:58:43Z"
  }
 }
