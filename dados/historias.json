@@ -275,12 +275,6 @@
   "roteiro": "moda_f",
   "gerado": "2026-12-14T21:48:11Z"
  },
- "ml-2SBbpsA": {
-  "arquivo": "modeladora-e-cacheadora-gokoco-gd037--2SBbpsA",
-  "preco": 199.0,
-  "roteiro": "cabelo",
-  "gerado": "2026-12-14T21:48:11Z"
- },
  "ml-289MeAV": {
   "arquivo": "smartwatch-samsung-galaxy-watch8-40mm--289MeAV",
   "preco": 1135.1,
@@ -376,5 +370,23 @@
   "preco": 54.9,
   "roteiro": "cabelo",
   "gerado": "2026-12-15T11:23:16Z"
+ },
+ "ml-29MkDMF": {
+  "arquivo": "refletor-led-holofote-3000w-a-prova-d-agua-bivolt--29MkDMF",
+  "preco": 58.99,
+  "roteiro": "casa",
+  "gerado": "2026-12-15T13:11:44Z"
+ },
+ "ml-1FTRc2V": {
+  "arquivo": "suporte-de-cabeca-para-celular-para-gravar-videos--1FTRc2V",
+  "preco": 47.9,
+  "roteiro": "tech",
+  "gerado": "2026-12-15T13:11:44Z"
+ },
+ "ml-2q3YWzJ": {
+  "arquivo": "relogio-masculino-opk-prata-a-prova-d-agua--2q3YWzJ",
+  "preco": 76.99,
+  "roteiro": "relogio",
+  "gerado": "2026-12-15T13:11:44Z"
  }
 }
