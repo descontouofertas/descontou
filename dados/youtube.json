@@ -77,6 +77,12 @@
    "video": "_7zZJIclSng",
    "arquivo": "short-mouse-gamer.mp4",
    "tipo": "avulso"
+  },
+  "avulso:short-eudora-hook.mp4": {
+   "quando": "2026-12-15T14:18:15Z",
+   "video": "gUwA1sfMiQ0",
+   "arquivo": "short-eudora-hook.mp4",
+   "tipo": "avulso"
   }
  },
  "contador": 5,
