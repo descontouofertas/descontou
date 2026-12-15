@@ -133,9 +133,9 @@
  },
  "shopee-19099896868": {
   "arquivo": "kit-2-pijamas-americanos-femininos-99896868",
-  "preco": 62.9,
+  "preco": 72.5,
   "roteiro": "cama",
-  "gerado": "2026-12-14T03:23:29Z"
+  "gerado": "2026-12-15T09:45:33Z"
  },
  "ml-1gLukp8": {
   "arquivo": "smartphone-motorola-moto-g06-256gb-4gb-ram--1gLukp8",
@@ -346,5 +346,17 @@
   "preco": 42.69,
   "roteiro": "tech",
   "gerado": "2026-12-15T07:26:02Z"
+ },
+ "shopee-58200560185": {
+  "arquivo": "bomba-de-ar-e-calibrador-digital-portatil-00560185",
+  "preco": 59.76,
+  "roteiro": "tech",
+  "gerado": "2026-12-15T09:45:33Z"
+ },
+ "ml-1AkXL5K": {
+  "arquivo": "escova-eletrica-de-limpeza-12-em-1-giratoria-recar--1AkXL5K",
+  "preco": 59.95,
+  "roteiro": "casa",
+  "gerado": "2026-12-15T09:45:33Z"
  }
 }
