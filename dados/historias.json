@@ -139,9 +139,9 @@
  },
  "ml-1gLukp8": {
   "arquivo": "smartphone-motorola-moto-g06-256gb-4gb-ram--1gLukp8",
-  "preco": 962.1,
+  "preco": 899.91,
   "roteiro": "tech",
-  "gerado": "2026-12-14T03:23:29Z"
+  "gerado": "2026-12-15T03:23:57Z"
  },
  "shopee-22994974526": {
   "arquivo": "garrafa-termica-de-cafe-aladdin-1l-94974526",
@@ -310,5 +310,17 @@
   "preco": 49.99,
   "roteiro": "moda_f",
   "gerado": "2026-12-15T00:57:35Z"
+ },
+ "shopee-19297921250": {
+  "arquivo": "kit-utensilios-de-cozinha-em-silicone-97921250",
+  "preco": 33.95,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-15T03:23:57Z"
+ },
+ "ml-2rPTFka": {
+  "arquivo": "tenis-masculino-olympikus-voa-2-esportivo--2rPTFka",
+  "preco": 128.24,
+  "roteiro": "tenis",
+  "gerado": "2026-12-15T03:23:57Z"
  }
 }
