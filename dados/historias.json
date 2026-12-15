@@ -211,9 +211,9 @@
  },
  "ml-117Xktc": {
   "arquivo": "barbeador-eletrico-e-aparador-kemei-1845--117Xktc",
-  "preco": 72.59,
+  "preco": 89.9,
   "roteiro": "barba",
-  "gerado": "2026-12-14T14:44:44Z"
+  "gerado": "2026-12-15T07:26:02Z"
  },
  "shopee-46416304631": {
   "arquivo": "espelho-organico-flame-com-moldura-de-couro-16304631",
@@ -334,5 +334,17 @@
   "preco": 59.8,
   "roteiro": "beleza",
   "gerado": "2026-12-15T05:24:22Z"
+ },
+ "ml-1j1J4bS": {
+  "arquivo": "kit-4-sutias-com-bojo-e-alca-reforcada--1j1J4bS",
+  "preco": 48.0,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-15T07:26:02Z"
+ },
+ "shopee-19499549872": {
+  "arquivo": "robo-aspirador-e-varredor-automatico-3-em-1-99549872",
+  "preco": 42.69,
+  "roteiro": "tech",
+  "gerado": "2026-12-15T07:26:02Z"
  }
 }
