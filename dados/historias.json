@@ -293,12 +293,6 @@
   "roteiro": "casa",
   "gerado": "2026-12-15T00:57:35Z"
  },
- "ml-1KM8bbZ": {
-  "arquivo": "kit-brae-essential-serum-oleo-para-cabelos-danific--1KM8bbZ",
-  "preco": 104.69,
-  "roteiro": "beleza",
-  "gerado": "2026-12-15T00:57:35Z"
- },
  "ml-1DjGjon": {
   "arquivo": "calca-jeans-feminina-wide-leg-cintura-alta--1DjGjon",
   "preco": 49.99,
@@ -418,5 +412,23 @@
   "preco": 227.9,
   "roteiro": "casa",
   "gerado": "2026-12-15T18:58:43Z"
+ },
+ "shopee-18999256423": {
+  "arquivo": "secador-de-cabelo-gokoco-alta-potencia-99256423",
+  "preco": 198.98,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-15T20:56:18Z"
+ },
+ "shopee-58202078013": {
+  "arquivo": "fone-bluetooth-spoetry-m16-sem-fio-02078013",
+  "preco": 58.89,
+  "roteiro": "fone",
+  "gerado": "2026-12-15T20:56:18Z"
+ },
+ "shopee-58211596691": {
+  "arquivo": "regata-feminina-laforet-forrada-11596691",
+  "preco": 26.12,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-15T20:56:18Z"
  }
 }
