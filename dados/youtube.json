@@ -65,6 +65,12 @@
    "video": "P-d5gmIxxKE",
    "arquivo": "short-camera-seguranca.mp4",
    "tipo": "avulso"
+  },
+  "avulso:short-utensilios-silicone.mp4": {
+   "quando": "2026-12-15T10:59:47Z",
+   "video": "fBmFzcm93UQ",
+   "arquivo": "short-utensilios-silicone.mp4",
+   "tipo": "avulso"
   }
  },
  "contador": 5,
