@@ -388,5 +388,23 @@
   "preco": 76.99,
   "roteiro": "relogio",
   "gerado": "2026-12-15T13:11:44Z"
+ },
+ "ml-1LSwjZS": {
+  "arquivo": "power-bank-20-000mah-carga-rapida-22-5w--1LSwjZS",
+  "preco": 97.75,
+  "roteiro": "bateria",
+  "gerado": "2026-12-15T15:24:20Z"
+ },
+ "ml-2HHRY2o": {
+  "arquivo": "kit-6-pares-de-meias-lupo-cano-medio-sport--2HHRY2o",
+  "preco": 48.89,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-15T15:24:20Z"
+ },
+ "ml-1B5nDR8": {
+  "arquivo": "camera-de-seguranca-wi-fi-externa-a28-a-prova-d-ag--1B5nDR8",
+  "preco": 116.99,
+  "roteiro": "camera",
+  "gerado": "2026-12-15T15:24:20Z"
  }
 }
