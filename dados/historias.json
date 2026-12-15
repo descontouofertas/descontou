@@ -283,9 +283,9 @@
  },
  "ml-289MeAV": {
   "arquivo": "smartwatch-samsung-galaxy-watch8-40mm--289MeAV",
-  "preco": 1079.1,
+  "preco": 1135.1,
   "roteiro": "relogio",
-  "gerado": "2026-12-14T23:00:59Z"
+  "gerado": "2026-12-15T05:24:22Z"
  },
  "shopee-14910433557": {
   "arquivo": "kit-potes-hermeticos-porta-mantimentos-10433557",
@@ -322,5 +322,17 @@
   "preco": 128.24,
   "roteiro": "tenis",
   "gerado": "2026-12-15T03:23:57Z"
+ },
+ "shopee-23194388249": {
+  "arquivo": "tenis-casual-unissex-confortavel-e-macio-94388249",
+  "preco": 34.8,
+  "roteiro": "tenis",
+  "gerado": "2026-12-15T05:24:22Z"
+ },
+ "shopee-22997365622": {
+  "arquivo": "progressiva-organica-sem-formol-profissional-1-lit-97365622",
+  "preco": 59.8,
+  "roteiro": "beleza",
+  "gerado": "2026-12-15T05:24:22Z"
  }
 }
