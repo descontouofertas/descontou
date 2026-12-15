@@ -1,0 +1,38 @@
+name: Finalizar video de IA (padrao Descontou)
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Arquivo .json do video (ex.: exemplos/ia/utensilios-silicone.json)"
+        default: "exemplos/ia/utensilios-silicone.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-ofertas
+  cancel-in-progress: false
+
+jobs:
+  finalizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 > /dev/null
+          pip install -q pillow numpy edge-tts cairocffi
+      - name: Finalizar o video
+        run: python motor/finalizar_ia.py "${{ github.event.inputs.config }}"
+      - name: Salvar
+        run: |
+          git config user.name "descontou-bot"
+          git config user.email "descontou-bot@users.noreply.github.com"
+          git add -A exemplos/ia/
+          git commit -m "Video de IA finalizado: ${{ github.event.inputs.config }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
