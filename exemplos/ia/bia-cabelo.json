@@ -1,0 +1,17 @@
+{
+  "video": "exemplos/ia/bia-cabelo-ia.mp4",
+  "oferta": "ml-2Tq88Mb",
+  "saida": "exemplos/ia/short-bia-cabelo.mp4",
+  "titulo_yt": "Adeus frizz pela metade do preço?! 💇‍♀️ Kit Eudora Siàge shampoo + condicionador 50% OFF #shorts",
+  "falas": [
+    {"ini": 0.3, "fala": "Cabelo armado, sem controle. A Bia já não sabia mais o que fazer.", "l1": "CABELO ARMADO", "l2": "SEM SOLUÇÃO?"},
+    {"ini": 5.4, "fala": "Até que chegou o kit Eudora Siáje, shampoo e condicionador.", "l1": "CHEGOU O KIT", "l2": "EUDORA SIÀGE"},
+    {"ini": 9.2, "fala": "No banho, um tratamento de verdade.", "l1": "TRATAMENTO", "l2": "NO BANHO"},
+    {"ini": 13.3, "fala": "Fio macio, alinhado, com brilho de salão!", "l1": "BRILHO", "l2": "DE SALÃO"},
+    {"ini": 17.3, "fala": "Até a amiga ficou de boca aberta!", "l1": "A AMIGA", "l2": "FICOU CHOCADA"},
+    {"ini": 20.8, "fala": "De cento e oito reais, por só cinquenta e quatro e noventa!", "l1": "METADE", "l2": "DO PREÇO", "preco": true}
+  ],
+  "fim": ["CABELO", "DE SALÃO."],
+  "cta": "Esse achadinho tá no Descontou! Curte o vídeo e segue a página. Link na bio!",
+  "hashtags": "#publi #achadinhos #anime #beleza #promoção"
+}
