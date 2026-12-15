@@ -379,9 +379,9 @@
  },
  "ml-2q3YWzJ": {
   "arquivo": "relogio-masculino-opk-prata-a-prova-d-agua--2q3YWzJ",
-  "preco": 73.14,
+  "preco": 76.99,
   "roteiro": "relogio",
-  "gerado": "2026-12-15T17:09:25Z"
+  "gerado": "2026-12-15T22:58:01Z"
  },
  "ml-1LSwjZS": {
   "arquivo": "power-bank-20-000mah-carga-rapida-22-5w--1LSwjZS",
@@ -430,5 +430,17 @@
   "preco": 26.12,
   "roteiro": "moda_f",
   "gerado": "2026-12-15T20:56:18Z"
+ },
+ "shopee-22799185652": {
+  "arquivo": "smartwatch-jioye-com-chamada-bluetooth-99185652",
+  "preco": 218.0,
+  "roteiro": "relogio",
+  "gerado": "2026-12-15T22:58:01Z"
+ },
+ "ml-1g22epC": {
+  "arquivo": "cadeira-de-escritorio-ergonomica-giratoria-mesh--1g22epC",
+  "preco": 99.99,
+  "roteiro": "casa",
+  "gerado": "2026-12-15T22:58:01Z"
  }
 }
