@@ -1,0 +1,14 @@
+{
+  "video": "exemplos/ia/utensilios-silicone-ia.mp4",
+  "oferta": "shopee-19297921250",
+  "saida": "exemplos/ia/short-utensilios-silicone.mp4",
+  "titulo_yt": "Sua panela vive riscada? 🍳 Kit utensílios de cozinha em silicone com 66% OFF #shorts",
+  "falas": [
+    {"ini": 0.2, "fala": "Cozinha organizada deixa o dia bem mais leve.", "l1": "COZINHA", "l2": "ORGANIZADA"},
+    {"ini": 3.2, "fala": "Esse kit de silicone não risca a panela e aguenta o calor.", "l1": "NÃO RISCA", "l2": "A PANELA"},
+    {"ini": 7.2, "fala": "De noventa e nove reais, por só trinta e três e noventa e cinco!", "l1": "PREÇO DE", "l2": "ACHADINHO", "preco": true}
+  ],
+  "fim": ["COZINHA", "LINDA."],
+  "cta": "Esse achadinho tá no Descontou! Curte o vídeo e segue a página. Link na bio!",
+  "hashtags": "#publi #achadinhos #anime #casa #promoção"
+}
