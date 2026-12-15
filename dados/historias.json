@@ -191,12 +191,6 @@
   "roteiro": "cabelo",
   "gerado": "2026-12-14T10:11:22Z"
  },
- "ml-1NS3cLd": {
-  "arquivo": "mala-de-viagem-de-bordo-rigida-sweet-studio--1NS3cLd",
-  "preco": 189.99,
-  "roteiro": "moda_f",
-  "gerado": "2026-12-14T12:25:01Z"
- },
  "shopee-19425514427": {
   "arquivo": "kit-tapete-de-banheiro-3-pecas-25514427",
   "preco": 26.99,
@@ -298,5 +292,23 @@
   "preco": 43.11,
   "roteiro": "cozinha",
   "gerado": "2026-12-14T23:00:59Z"
+ },
+ "ml-1sfLRk2": {
+  "arquivo": "pulverizador-de-espuma-eletrico-automatico-2l--1sfLRk2",
+  "preco": 59.99,
+  "roteiro": "casa",
+  "gerado": "2026-12-15T00:57:35Z"
+ },
+ "ml-1KM8bbZ": {
+  "arquivo": "kit-brae-essential-serum-oleo-para-cabelos-danific--1KM8bbZ",
+  "preco": 104.69,
+  "roteiro": "beleza",
+  "gerado": "2026-12-15T00:57:35Z"
+ },
+ "ml-1DjGjon": {
+  "arquivo": "calca-jeans-feminina-wide-leg-cintura-alta--1DjGjon",
+  "preco": 49.99,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-15T00:57:35Z"
  }
 }
