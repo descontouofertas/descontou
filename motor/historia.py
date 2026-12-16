@@ -1030,10 +1030,22 @@ def foto_produto(o, tmp):
     url = o.get("imagem")
     if url:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            cab = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                                 "Chrome/131.0 Safari/537.36",
+                   "Accept": "image/jpeg,image/png;q=0.9,image/webp;q=0.5,*/*;q=0.1",
+                   "Accept-Language": "pt-BR,pt;q=0.9"}
+            if "mlcdn.com.br" in url:
+                cab["Referer"] = "https://www.magazineluiza.com.br/"
+            req = urllib.request.Request(url, headers=cab)
             p = tmp / "foto.img"
             p.write_bytes(urllib.request.urlopen(req, timeout=20).read())
-            return Image.open(p).convert("RGB")
+            try:
+                return Image.open(p).convert("RGB")
+            except Exception:
+                # formato que o Pillow não abre (ex.: AVIF da Magalu): converte com o ffmpeg
+                png = tmp / "foto.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-frames:v", "1", str(png)], check=True)
+                return Image.open(png).convert("RGB")
         except Exception as e:
             print(f"[historia] sem foto para {o['id']}: {e}")
     return None
