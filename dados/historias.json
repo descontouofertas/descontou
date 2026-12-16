@@ -35,24 +35,6 @@
   "roteiro": "relogio",
   "gerado": "2026-12-14T16:25:22Z"
  },
- "shopee-22599204309": {
-  "arquivo": "bolsa-feminina-media-transversal-99204309",
-  "preco": 29.9,
-  "roteiro": "moda_f",
-  "gerado": "2026-12-13T22:54:53Z"
- },
- "shopee-42009375078": {
-  "arquivo": "fone-de-ouvido-bluetooth-sem-fio-09375078",
-  "preco": 19.76,
-  "roteiro": "fone",
-  "gerado": "2026-12-13T22:54:53Z"
- },
- "shopee-7654083870": {
-  "arquivo": "jogo-de-lencol-100-algodao-percal-200-fios-54083870",
-  "preco": 24.99,
-  "roteiro": "cama",
-  "gerado": "2026-12-13T22:54:53Z"
- },
  "shopee-58262951366": {
   "arquivo": "carregador-turbo-tipo-c-30w-h-maston-62951366",
   "preco": 22.99,
@@ -640,5 +622,23 @@
   "preco": 402.32,
   "roteiro": "moda_m",
   "gerado": "2026-12-16T22:22:59Z"
+ },
+ "shopee-22599204309": {
+  "arquivo": "bolsa-feminina-media-transversal-99204309",
+  "preco": 29.9,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-16T23:18:04Z"
+ },
+ "shopee-42009375078": {
+  "arquivo": "fone-de-ouvido-bluetooth-sem-fio-09375078",
+  "preco": 19.76,
+  "roteiro": "fone",
+  "gerado": "2026-12-16T23:18:04Z"
+ },
+ "shopee-7654083870": {
+  "arquivo": "jogo-de-lencol-100-algodao-percal-200-fios-54083870",
+  "preco": 24.99,
+  "roteiro": "cama",
+  "gerado": "2026-12-16T23:18:04Z"
  }
 }
