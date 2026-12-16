@@ -41,12 +41,6 @@
   "roteiro": "tenis",
   "gerado": "2026-12-14T07:45:07Z"
  },
- "shopee-18931705150": {
-  "arquivo": "mini-processador-triturador-eletrico-sem-fio-31705150",
-  "preco": 22.99,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-13T17:49:15Z"
- },
  "ml-1EhqE75": {
   "arquivo": "kit-10-cuecas-boxer-microfibra-polo-wear--1EhqE75",
   "preco": 88.9,
@@ -616,5 +610,23 @@
   "preco": 1275,
   "roteiro": "som",
   "gerado": "2026-12-16T17:23:46Z"
+ },
+ "mg-gc5d5606eg": {
+  "arquivo": "amolador-de-facas-profissional-3-estagios-5d5606eg",
+  "preco": 8.9,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-16T18:22:14Z"
+ },
+ "mg-abagb30aja": {
+  "arquivo": "projetor-inteligente-hy310-pro-bivolt-agb30aja",
+  "preco": 332.49,
+  "roteiro": "tech",
+  "gerado": "2026-12-16T18:22:14Z"
+ },
+ "ml-26jsMvw": {
+  "arquivo": "relogio-casio-g-shock-digital-dw-5600--26jsMvw",
+  "preco": 295,
+  "roteiro": "relogio",
+  "gerado": "2026-12-16T18:22:14Z"
  }
 }
