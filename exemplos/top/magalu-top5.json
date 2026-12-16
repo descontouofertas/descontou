@@ -1,0 +1,9 @@
+{"saida": "exemplos/top/magalu-top5.mp4",
+ "titulo": "Agora tem MAGALU no Descontou 🔥 até {maxp}% OFF",
+ "gancho": {"fala": "Agora o Descontou tem Magalu! Olha só esses descontos!", "l1": "AGORA TEM MAGALU!", "l2": "ATÉ -{maxp}% HOJE"},
+ "itens": [
+  {"id": "mg-cjjbhdj5g9", "nome": "Panela de pressão Tramontina"},
+  {"id": "mg-hac86cda7b", "nome": "Talheres Tramontina 24 peças"},
+  {"id": "mg-abagb30aja", "nome": "Projetor inteligente"},
+  {"id": "mg-jd32029741", "nome": "Escorredor de louça inox"},
+  {"id": "mg-gc5d5606eg", "nome": "Amolador de facas"}]}
