@@ -5,12 +5,6 @@
   "roteiro": "fone",
   "gerado": "2026-12-13T21:49:45Z"
  },
- "shopee-58204349628": {
-  "arquivo": "prancha-de-cabelo-profissional-maimeite-210o-04349628",
-  "preco": 99,
-  "roteiro": "cabelo",
-  "gerado": "2026-12-13T20:41:35Z"
- },
  "shopee-22892833180": {
   "arquivo": "jogo-de-chave-catraca-46-pecas-com-maleta-92833180",
   "preco": 29.9,
@@ -40,18 +34,6 @@
   "preco": 119.99,
   "roteiro": "tenis",
   "gerado": "2026-12-14T07:45:07Z"
- },
- "shopee-16201374406": {
-  "arquivo": "smartwatch-band-119-plus-com-monitor-fitness-01374406",
-  "preco": 34.69,
-  "roteiro": "relogio",
-  "gerado": "2026-12-13T20:41:35Z"
- },
- "shopee-8219097526": {
-  "arquivo": "relogio-curren-cronografo-com-pulseira-de-couro-19097526",
-  "preco": 103.99,
-  "roteiro": "relogio",
-  "gerado": "2026-12-13T20:41:35Z"
  },
  "shopee-21328568944": {
   "arquivo": "relogio-masculino-lige-esportivo-28568944",
@@ -628,5 +610,23 @@
   "preco": 180.0,
   "roteiro": "casa",
   "gerado": "2026-12-16T20:22:41Z"
+ },
+ "shopee-16201374406": {
+  "arquivo": "smartwatch-band-119-plus-com-monitor-fitness-01374406",
+  "preco": 34.69,
+  "roteiro": "relogio",
+  "gerado": "2026-12-16T21:25:57Z"
+ },
+ "shopee-8219097526": {
+  "arquivo": "relogio-curren-cronografo-com-pulseira-de-couro-19097526",
+  "preco": 103.99,
+  "roteiro": "relogio",
+  "gerado": "2026-12-16T21:25:57Z"
+ },
+ "shopee-58204349628": {
+  "arquivo": "prancha-de-cabelo-profissional-maimeite-210o-04349628",
+  "preco": 99.0,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-16T21:25:57Z"
  }
 }
