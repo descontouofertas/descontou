@@ -101,6 +101,12 @@
    "video": "CW4aykcDjvI",
    "arquivo": "short-travesseiros.mp4",
    "tipo": "avulso"
+  },
+  "avulso:magalu-top5.mp4": {
+   "quando": "2026-12-16T18:11:02Z",
+   "video": "KpwacUbx-AA",
+   "arquivo": "magalu-top5.mp4",
+   "tipo": "avulso"
   }
  },
  "contador": 5,
