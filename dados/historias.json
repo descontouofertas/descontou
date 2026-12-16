@@ -41,18 +41,6 @@
   "roteiro": "tenis",
   "gerado": "2026-12-14T07:45:07Z"
  },
- "ml-1EhqE75": {
-  "arquivo": "kit-10-cuecas-boxer-microfibra-polo-wear--1EhqE75",
-  "preco": 88.9,
-  "roteiro": "moda_m",
-  "gerado": "2026-12-13T18:53:42Z"
- },
- "shopee-22494557125": {
-  "arquivo": "kit-teclado-e-mouse-sem-fio-bluetooth-recarregavel-94557125",
-  "preco": 44.98,
-  "roteiro": "tech",
-  "gerado": "2026-12-13T18:53:42Z"
- },
  "shopee-16201374406": {
   "arquivo": "smartwatch-band-119-plus-com-monitor-fitness-01374406",
   "preco": 34.69,
@@ -229,9 +217,9 @@
  },
  "ml-2ynSemu": {
   "arquivo": "headphone-bluetooth-aiwa-hp-02-com-anc--2ynSemu",
-  "preco": 119.0,
+  "preco": 139.0,
   "roteiro": "fone",
-  "gerado": "2026-12-14T21:48:11Z"
+  "gerado": "2026-12-16T19:27:23Z"
  },
  "shopee-23897986553": {
   "arquivo": "short-alfaiataria-feminino-cintura-alta-97986553",
@@ -575,12 +563,6 @@
   "roteiro": "moda_f",
   "gerado": "2026-12-16T15:28:52Z"
  },
- "ml-2AcHjzi": {
-  "arquivo": "serum-corporal-dove-niacinamida-380ml--2AcHjzi",
-  "preco": 19.46,
-  "roteiro": "beleza",
-  "gerado": "2026-12-16T15:28:52Z"
- },
  "ml-1KBwwjK": {
   "arquivo": "controle-sem-fio-sony-playstation-5-midnight-black--1KBwwjK",
   "preco": 359.91,
@@ -628,5 +610,17 @@
   "preco": 295,
   "roteiro": "relogio",
   "gerado": "2026-12-16T18:22:14Z"
+ },
+ "mg-238498100": {
+  "arquivo": "secador-de-cabelo-philco-ions-tourmaline-2200w-38498100",
+  "preco": 131.46,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-16T19:27:23Z"
+ },
+ "mg-jd32029741": {
+  "arquivo": "escorredor-de-louca-inox-2-andares-32029741",
+  "preco": 71.01,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-16T19:27:23Z"
  }
 }
