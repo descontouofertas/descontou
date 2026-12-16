@@ -454,5 +454,23 @@
   "preco": 38.99,
   "roteiro": "banheiro",
   "gerado": "2026-12-16T00:47:17Z"
+ },
+ "ml-1LWJvrp": {
+  "arquivo": "perfume-masculino-asad-bourbon-100ml--1LWJvrp",
+  "preco": 71.99,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-16T01:51:42Z"
+ },
+ "ml-1fDYDap": {
+  "arquivo": "carregador-super-rapido-25w-tipo-c-para-samsung--1fDYDap",
+  "preco": 29.49,
+  "roteiro": "bateria",
+  "gerado": "2026-12-16T01:51:42Z"
+ },
+ "ml-1hknQxZ": {
+  "arquivo": "detergente-finish-powerball-para-lava-loucas-30-ta--1hknQxZ",
+  "preco": 39.82,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-16T01:51:42Z"
  }
 }
