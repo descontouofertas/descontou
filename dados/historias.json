@@ -385,9 +385,9 @@
  },
  "shopee-18999256423": {
   "arquivo": "secador-de-cabelo-gokoco-alta-potencia-99256423",
-  "preco": 198.98,
+  "preco": 209.0,
   "roteiro": "cabelo",
-  "gerado": "2026-12-15T20:56:18Z"
+  "gerado": "2026-12-16T13:41:51Z"
  },
  "shopee-58202078013": {
   "arquivo": "fone-bluetooth-spoetry-m16-sem-fio-02078013",
@@ -409,9 +409,9 @@
  },
  "ml-1g22epC": {
   "arquivo": "cadeira-de-escritorio-ergonomica-giratoria-mesh--1g22epC",
-  "preco": 99.99,
+  "preco": 102.99,
   "roteiro": "casa",
-  "gerado": "2026-12-15T22:58:01Z"
+  "gerado": "2026-12-16T13:41:51Z"
  },
  "ml-1bh9BGr": {
   "arquivo": "kit-4-cuecas-boxer-lupo-sem-costura--1bh9BGr",
@@ -586,5 +586,11 @@
   "preco": 97.72,
   "roteiro": "tenis",
   "gerado": "2026-12-16T12:31:29Z"
+ },
+ "shopee-18799900509": {
+  "arquivo": "smartwatch-t900-ultra-com-nfc-e-monitor-de-saude-99900509",
+  "preco": 39.9,
+  "roteiro": "relogio",
+  "gerado": "2026-12-16T13:41:51Z"
  }
 }
