@@ -1,10 +1,4 @@
 {
- "shopee-19899586753": {
-  "arquivo": "fone-bluetooth-com-cancelamento-de-ruido-99586753",
-  "preco": 42.89,
-  "roteiro": "fone",
-  "gerado": "2026-12-13T21:49:45Z"
- },
  "shopee-22892833180": {
   "arquivo": "jogo-de-chave-catraca-46-pecas-com-maleta-92833180",
   "preco": 29.9,
@@ -628,5 +622,23 @@
   "preco": 99.0,
   "roteiro": "cabelo",
   "gerado": "2026-12-16T21:25:57Z"
+ },
+ "shopee-19899586753": {
+  "arquivo": "fone-bluetooth-com-cancelamento-de-ruido-99586753",
+  "preco": 42.89,
+  "roteiro": "fone",
+  "gerado": "2026-12-16T22:22:59Z"
+ },
+ "ml-1wtZRaA": {
+  "arquivo": "mop-flat-lava-e-seca-electrolux-com-refil--1wtZRaA",
+  "preco": 119.99,
+  "roteiro": "casa",
+  "gerado": "2026-12-16T22:22:59Z"
+ },
+ "ml-1DTB476": {
+  "arquivo": "perfume-azzaro-wanted-masculino-100ml--1DTB476",
+  "preco": 402.32,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-16T22:22:59Z"
  }
 }
