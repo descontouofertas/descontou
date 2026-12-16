@@ -109,6 +109,7 @@ def gerar(cfg_path):
         gancho = dict(cena="descoberta", onde="sala", noite=False,
                       fala=f"Os {NUM.get(n, n)} maiores descontos de hoje, e ainda estão valendo!",
                       l1=f"TOP {n} DESCONTOS", l2=f"DE HOJE · ATÉ -{maxp}%")
+        gancho.update({k: v.replace("{maxp}", str(maxp)) for k, v in cfg.get("gancho", {}).items()})
         rg["cenas"] = [gancho]; rg["onde"], rg["noite"] = "sala", False
         fg = HI.Filme(o0, rg, None)
         fg.grande = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
@@ -184,7 +185,7 @@ def gerar(cfg_path):
         if proc:
             proc.stdin.close(); proc.wait()
         # legenda do post
-        linhas = [f"TOP {n} descontos de hoje 🔥 até {maxp}% OFF", ""]
+        linhas = [cfg.get("titulo", f"TOP {n} descontos de hoje 🔥 até {maxp}% OFF").replace("{maxp}", str(maxp)), ""]
         for k, (o, nome) in enumerate(itens):
             linhas.append(f"#{n - k} {nome}: de {V._brl(float(o['preco_antigo']))} por {V._brl(float(o['preco']))} (-{V._pct(o)}%) · {o['loja']}")
         linhas += ["", "❤️ Quer ficar sabendo das próximas ofertas? Curte e segue a página!",
