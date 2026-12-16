@@ -359,12 +359,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-15T11:23:16Z"
  },
- "ml-2Tq88Mb": {
-  "arquivo": "kit-eudora-siage-pro-cronology-shampoo-condicionad--2Tq88Mb",
-  "preco": 54.9,
-  "roteiro": "cabelo",
-  "gerado": "2026-12-15T11:23:16Z"
- },
  "ml-29MkDMF": {
   "arquivo": "refletor-led-holofote-3000w-a-prova-d-agua-bivolt--29MkDMF",
   "preco": 64.0,
@@ -442,5 +436,23 @@
   "preco": 99.99,
   "roteiro": "casa",
   "gerado": "2026-12-15T22:58:01Z"
+ },
+ "ml-1bh9BGr": {
+  "arquivo": "kit-4-cuecas-boxer-lupo-sem-costura--1bh9BGr",
+  "preco": 76.02,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-16T00:47:17Z"
+ },
+ "ml-2qBb9xi": {
+  "arquivo": "perfume-arabe-rayhaan-lion-masculino-100ml--2qBb9xi",
+  "preco": 166,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-16T00:47:17Z"
+ },
+ "shopee-17208752498": {
+  "arquivo": "kit-5-toalhas-de-rosto-45x70-08752498",
+  "preco": 38.99,
+  "roteiro": "banheiro",
+  "gerado": "2026-12-16T00:47:17Z"
  }
 }
