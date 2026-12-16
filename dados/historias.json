@@ -319,9 +319,9 @@
  },
  "ml-2q3YWzJ": {
   "arquivo": "relogio-masculino-opk-prata-a-prova-d-agua--2q3YWzJ",
-  "preco": 74.99,
+  "preco": 98.69,
   "roteiro": "relogio",
-  "gerado": "2026-12-16T16:20:10Z"
+  "gerado": "2026-12-16T20:22:41Z"
  },
  "ml-1LSwjZS": {
   "arquivo": "power-bank-20-000mah-carga-rapida-22-5w--1LSwjZS",
@@ -451,9 +451,9 @@
  },
  "ml-2SLahh7": {
   "arquivo": "aparador-e-barbeador-all-in-one-serie-3000-8-em-1--2SLahh7",
-  "preco": 119.9,
+  "preco": 110.31,
   "roteiro": "barba",
-  "gerado": "2026-12-16T07:45:30Z"
+  "gerado": "2026-12-16T20:22:41Z"
  },
  "ml-1vqU2ev": {
   "arquivo": "fone-bluetooth-inova-clip-ear-com-microfone--1vqU2ev",
@@ -622,5 +622,11 @@
   "preco": 71.01,
   "roteiro": "cozinha",
   "gerado": "2026-12-16T19:27:23Z"
+ },
+ "mg-bbgj42k7d9": {
+  "arquivo": "lavadora-lava-jato-portatil-sem-fio-com-2-baterias-gj42k7d9",
+  "preco": 180.0,
+  "roteiro": "casa",
+  "gerado": "2026-12-16T20:22:41Z"
  }
 }
