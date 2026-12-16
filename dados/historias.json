@@ -23,18 +23,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-14T23:00:59Z"
  },
- "shopee-58216601427": {
-  "arquivo": "porta-temperos-giratorio-360-com-potes-de-vidro-16601427",
-  "preco": 27.99,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-13T14:13:27Z"
- },
- "shopee-23798199151": {
-  "arquivo": "luminaria-led-magnetica-recarregavel-sem-fio-98199151",
-  "preco": 18.88,
-  "roteiro": "tech",
-  "gerado": "2026-12-13T14:13:27Z"
- },
  "ml-1tPGfy2": {
   "arquivo": "kit-3-camisetas-oversized-de-algodao--1tPGfy2",
   "preco": 129.9,
@@ -592,5 +580,23 @@
   "preco": 39.9,
   "roteiro": "relogio",
   "gerado": "2026-12-16T13:41:51Z"
+ },
+ "ml-1cWtyqr": {
+  "arquivo": "creatina-monohidratada-max-titanium-100g--1cWtyqr",
+  "preco": 21.5,
+  "roteiro": "fitness",
+  "gerado": "2026-12-16T14:36:55Z"
+ },
+ "shopee-58216601427": {
+  "arquivo": "porta-temperos-giratorio-360-com-potes-de-vidro-16601427",
+  "preco": 27.99,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-16T14:36:55Z"
+ },
+ "shopee-23798199151": {
+  "arquivo": "luminaria-led-magnetica-recarregavel-sem-fio-98199151",
+  "preco": 18.88,
+  "roteiro": "tech",
+  "gerado": "2026-12-16T14:36:55Z"
  }
 }
