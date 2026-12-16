@@ -247,9 +247,9 @@
  },
  "ml-289MeAV": {
   "arquivo": "smartwatch-samsung-galaxy-watch8-40mm--289MeAV",
-  "preco": 1056.0,
+  "preco": 1104.0,
   "roteiro": "relogio",
-  "gerado": "2026-12-16T04:30:12Z"
+  "gerado": "2026-12-16T16:20:10Z"
  },
  "shopee-14910433557": {
   "arquivo": "kit-potes-hermeticos-porta-mantimentos-10433557",
@@ -337,9 +337,9 @@
  },
  "ml-2q3YWzJ": {
   "arquivo": "relogio-masculino-opk-prata-a-prova-d-agua--2q3YWzJ",
-  "preco": 76.99,
+  "preco": 74.99,
   "roteiro": "relogio",
-  "gerado": "2026-12-15T22:58:01Z"
+  "gerado": "2026-12-16T16:20:10Z"
  },
  "ml-1LSwjZS": {
   "arquivo": "power-bank-20-000mah-carga-rapida-22-5w--1LSwjZS",
@@ -592,5 +592,11 @@
   "preco": 359.91,
   "roteiro": "tech",
   "gerado": "2026-12-16T15:28:52Z"
+ },
+ "ml-1hmoeEi": {
+  "arquivo": "balanca-de-bioimpedancia-relaxmedic-8-sensores--1hmoeEi",
+  "preco": 371.41,
+  "roteiro": "beleza",
+  "gerado": "2026-12-16T16:20:10Z"
  }
 }
