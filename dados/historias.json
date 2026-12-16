@@ -413,12 +413,6 @@
   "roteiro": "banheiro",
   "gerado": "2026-12-16T00:47:17Z"
  },
- "ml-1LWJvrp": {
-  "arquivo": "perfume-masculino-asad-bourbon-100ml--1LWJvrp",
-  "preco": 71.99,
-  "roteiro": "moda_m",
-  "gerado": "2026-12-16T01:51:42Z"
- },
  "ml-1fDYDap": {
   "arquivo": "carregador-super-rapido-25w-tipo-c-para-samsung--1fDYDap",
   "preco": 29.49,
@@ -473,12 +467,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-16T06:29:35Z"
  },
- "ml-2rceK8y": {
-  "arquivo": "amaciante-ype-pro-ultra-7-litros--2rceK8y",
-  "preco": 23.09,
-  "roteiro": "casa",
-  "gerado": "2026-12-16T06:29:35Z"
- },
  "ml-2SLahh7": {
   "arquivo": "aparador-e-barbeador-all-in-one-serie-3000-8-em-1--2SLahh7",
   "preco": 119.9,
@@ -501,12 +489,6 @@
   "arquivo": "protetor-solar-neutrogena-sun-fresh-fps-50-200ml--1MuZYKR",
   "preco": 54.51,
   "roteiro": "beleza",
-  "gerado": "2026-12-16T08:40:56Z"
- },
- "ml-2CHMdSg": {
-  "arquivo": "tenis-masculino-new-speed-esportivo-para-caminhada--2CHMdSg",
-  "preco": 149.99,
-  "roteiro": "tenis",
   "gerado": "2026-12-16T08:40:56Z"
  },
  "shopee-58207999914": {
@@ -537,12 +519,6 @@
   "arquivo": "aparador-de-pelos-corporais-enssu-a-prova-d-agua--25dmRY4",
   "preco": 165.0,
   "roteiro": "barba",
-  "gerado": "2026-12-16T10:36:11Z"
- },
- "ml-1FWP4s3": {
-  "arquivo": "mala-de-bordo-compacta-10-kg-com-extensor--1FWP4s3",
-  "preco": 153.0,
-  "roteiro": "moda_f",
   "gerado": "2026-12-16T10:36:11Z"
  },
  "ml-1Pp6rLN": {
@@ -598,5 +574,23 @@
   "preco": 18.88,
   "roteiro": "tech",
   "gerado": "2026-12-16T14:36:55Z"
+ },
+ "shopee-22494247394": {
+  "arquivo": "conjunto-feminino-social-de-alfaiataria-94247394",
+  "preco": 46.36,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-16T15:28:52Z"
+ },
+ "ml-2AcHjzi": {
+  "arquivo": "serum-corporal-dove-niacinamida-380ml--2AcHjzi",
+  "preco": 19.46,
+  "roteiro": "beleza",
+  "gerado": "2026-12-16T15:28:52Z"
+ },
+ "ml-1KBwwjK": {
+  "arquivo": "controle-sem-fio-sony-playstation-5-midnight-black--1KBwwjK",
+  "preco": 359.91,
+  "roteiro": "tech",
+  "gerado": "2026-12-16T15:28:52Z"
  }
 }
