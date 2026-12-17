@@ -29,23 +29,11 @@
   "roteiro": "tech",
   "gerado": "2026-12-17T00:20:34Z"
  },
- "ml-1YP35s5": {
-  "arquivo": "sandalia-slide-feminina-ortopedica-com-laco--1YP35s5",
-  "preco": 75.99,
-  "roteiro": "moda_f",
-  "gerado": "2026-12-14T10:11:22Z"
- },
  "ml-2CSNr16": {
   "arquivo": "kit-colcha-queen-3-pecas-dupla-face--2CSNr16",
   "preco": 90.99,
   "roteiro": "cama",
   "gerado": "2026-12-17T06:30:51Z"
- },
- "shopee-28170086970": {
-  "arquivo": "escova-secadora-5-em-1-modeladora-de-cachos-70086970",
-  "preco": 268,
-  "roteiro": "cabelo",
-  "gerado": "2026-12-14T10:11:22Z"
  },
  "shopee-19425514427": {
   "arquivo": "kit-tapete-de-banheiro-3-pecas-25514427",
@@ -742,5 +730,23 @@
   "preco": 73.09,
   "roteiro": "beleza",
   "gerado": "2026-12-17T09:33:13Z"
+ },
+ "ml-2hSXGDD": {
+  "arquivo": "celular-samsung-galaxy-a17-5g-128gb--2hSXGDD",
+  "preco": 1034.1,
+  "roteiro": "tech",
+  "gerado": "2026-12-17T10:29:03Z"
+ },
+ "ml-1t6MZwM": {
+  "arquivo": "kit-10-potes-750ml-com-tampa-de-trava--1t6MZwM",
+  "preco": 31.99,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-17T10:29:03Z"
+ },
+ "ml-25h7x3w": {
+  "arquivo": "gillette-mach3-sensitive-com-16-laminas--25h7x3w",
+  "preco": 82.9,
+  "roteiro": "beleza",
+  "gerado": "2026-12-17T10:29:03Z"
  }
 }
