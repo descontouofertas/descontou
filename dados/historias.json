@@ -35,24 +35,6 @@
   "roteiro": "tech",
   "gerado": "2026-12-17T00:20:34Z"
  },
- "ml-1sN3xbZ": {
-  "arquivo": "camisa-polo-masculina-slim-fit-polo-wear--1sN3xbZ",
-  "preco": 79.99,
-  "roteiro": "moda_m",
-  "gerado": "2026-12-14T05:32:36Z"
- },
- "ml-28YbWUE": {
-  "arquivo": "lixeira-automatica-com-sensor-15-litros--28YbWUE",
-  "preco": 59.99,
-  "roteiro": "casa",
-  "gerado": "2026-12-14T05:32:36Z"
- },
- "shopee-27117556355": {
-  "arquivo": "prancha-alisadora-2-em-1-de-ceramica-17556355",
-  "preco": 106.82,
-  "roteiro": "cabelo",
-  "gerado": "2026-12-14T05:32:36Z"
- },
  "shopee-22283293803": {
   "arquivo": "garrafa-termica-de-agua-em-inox-83293803",
   "preco": 19.9,
@@ -67,9 +49,9 @@
  },
  "ml-2CSNr16": {
   "arquivo": "kit-colcha-queen-3-pecas-dupla-face--2CSNr16",
-  "preco": 93.99,
+  "preco": 90.99,
   "roteiro": "cama",
-  "gerado": "2026-12-14T10:11:22Z"
+  "gerado": "2026-12-17T06:30:51Z"
  },
  "shopee-28170086970": {
   "arquivo": "escova-secadora-5-em-1-modeladora-de-cachos-70086970",
@@ -706,5 +688,17 @@
   "preco": 147.72,
   "roteiro": "casa",
   "gerado": "2026-12-17T05:29:39Z"
+ },
+ "ml-2TAEqMD": {
+  "arquivo": "smart-tv-samsung-50-crystal-4k-uhd--2TAEqMD",
+  "preco": 2295.0,
+  "roteiro": "tech",
+  "gerado": "2026-12-17T06:30:51Z"
+ },
+ "ml-2c567qj": {
+  "arquivo": "tenis-masculino-adidas-break-start--2c567qj",
+  "preco": 212.39,
+  "roteiro": "tenis",
+  "gerado": "2026-12-17T06:30:51Z"
  }
 }
