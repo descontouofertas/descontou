@@ -724,5 +724,23 @@
   "preco": 152.91,
   "roteiro": "beleza",
   "gerado": "2026-12-17T08:37:07Z"
+ },
+ "ml-2AxDAU8": {
+  "arquivo": "smartphone-samsung-galaxy-a57-5g-128gb-8gb-ram--2AxDAU8",
+  "preco": 1998.0,
+  "roteiro": "tech",
+  "gerado": "2026-12-17T09:33:13Z"
+ },
+ "ml-2g8xAqk": {
+  "arquivo": "sapato-mocassim-masculino-tratorado--2g8xAqk",
+  "preco": 168.94,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-17T09:33:13Z"
+ },
+ "ml-2kwQ5gi": {
+  "arquivo": "protetor-solar-facial-eucerin-antimanchas-fps-70-c--2kwQ5gi",
+  "preco": 73.09,
+  "roteiro": "beleza",
+  "gerado": "2026-12-17T09:33:13Z"
  }
 }
