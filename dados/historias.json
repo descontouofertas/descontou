@@ -35,12 +35,6 @@
   "roteiro": "tech",
   "gerado": "2026-12-17T00:20:34Z"
  },
- "shopee-22994974526": {
-  "arquivo": "garrafa-termica-de-cafe-aladdin-1l-94974526",
-  "preco": 61.97,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-14T03:23:29Z"
- },
  "ml-1sN3xbZ": {
   "arquivo": "camisa-polo-masculina-slim-fit-polo-wear--1sN3xbZ",
   "preco": 79.99,
@@ -658,5 +652,23 @@
   "preco": 70.2,
   "roteiro": "cozinha",
   "gerado": "2026-12-17T02:31:05Z"
+ },
+ "ml-1pRPpNC": {
+  "arquivo": "kit-3-body-splash-masculinos-vibration--1pRPpNC",
+  "preco": 97.75,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-17T03:27:16Z"
+ },
+ "mg-jbe2gh3bhb": {
+  "arquivo": "tenis-feminino-para-caminhada-e-academia-yes-basic-e2gh3bhb",
+  "preco": 69.21,
+  "roteiro": "tenis",
+  "gerado": "2026-12-17T03:27:16Z"
+ },
+ "shopee-26734497572": {
+  "arquivo": "coqueteleira-fuse-com-rede-700ml-34497572",
+  "preco": 19.9,
+  "roteiro": "casa",
+  "gerado": "2026-12-17T03:27:16Z"
  }
 }
