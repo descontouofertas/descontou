@@ -11,18 +11,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-14T23:00:59Z"
  },
- "ml-1tPGfy2": {
-  "arquivo": "kit-3-camisetas-oversized-de-algodao--1tPGfy2",
-  "preco": 129.9,
-  "roteiro": "moda_f",
-  "gerado": "2026-12-14T00:54:43Z"
- },
- "shopee-58203357350": {
-  "arquivo": "maquina-de-cortar-cabelo-e-aparador-dragao-03357350",
-  "preco": 20.98,
-  "roteiro": "barba",
-  "gerado": "2026-12-14T00:54:43Z"
- },
  "ml-1rJfAPZ": {
   "arquivo": "tenis-kappa-pulse-rx-unissex-corrida--1rJfAPZ",
   "preco": 119.99,
@@ -34,12 +22,6 @@
   "preco": 95.09,
   "roteiro": "relogio",
   "gerado": "2026-12-14T16:25:22Z"
- },
- "shopee-58262951366": {
-  "arquivo": "carregador-turbo-tipo-c-30w-h-maston-62951366",
-  "preco": 22.99,
-  "roteiro": "bateria",
-  "gerado": "2026-12-14T00:54:43Z"
  },
  "shopee-19099896868": {
   "arquivo": "kit-2-pijamas-americanos-femininos-99896868",
@@ -646,5 +628,23 @@
   "preco": 44.55,
   "roteiro": "moda_f",
   "gerado": "2026-12-17T00:20:34Z"
+ },
+ "ml-1tPGfy2": {
+  "arquivo": "kit-3-camisetas-oversized-de-algodao--1tPGfy2",
+  "preco": 129.9,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-17T01:42:20Z"
+ },
+ "mg-bk867ba969": {
+  "arquivo": "maleta-organizadora-multiuso-17-divisorias-867ba969",
+  "preco": 30.51,
+  "roteiro": "casa",
+  "gerado": "2026-12-17T01:42:20Z"
+ },
+ "mg-gj7234k15j": {
+  "arquivo": "bicicleta-krw-aro-29-aluminio-shimano-21v-7234k15j",
+  "preco": 905.5,
+  "roteiro": "tech",
+  "gerado": "2026-12-17T01:42:20Z"
  }
 }
