@@ -49,9 +49,9 @@
  },
  "ml-1gLukp8": {
   "arquivo": "smartphone-motorola-moto-g06-256gb-4gb-ram--1gLukp8",
-  "preco": 872.1,
+  "preco": 987.45,
   "roteiro": "tech",
-  "gerado": "2026-12-16T03:28:37Z"
+  "gerado": "2026-12-17T00:20:34Z"
  },
  "shopee-22994974526": {
   "arquivo": "garrafa-termica-de-cafe-aladdin-1l-94974526",
@@ -307,9 +307,9 @@
  },
  "ml-1TbDGtz": {
   "arquivo": "cama-elastica-pula-pula-infantil-1-4-m--1TbDGtz",
-  "preco": 265.9,
+  "preco": 279.9,
   "roteiro": "casa",
-  "gerado": "2026-12-16T03:28:37Z"
+  "gerado": "2026-12-17T00:20:34Z"
  },
  "shopee-18999256423": {
   "arquivo": "secador-de-cabelo-gokoco-alta-potencia-99256423",
@@ -640,5 +640,11 @@
   "preco": 24.99,
   "roteiro": "cama",
   "gerado": "2026-12-16T23:18:04Z"
+ },
+ "shopee-58268863717": {
+  "arquivo": "blusinha-bata-de-tule-com-alcinha-68863717",
+  "preco": 44.55,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-17T00:20:34Z"
  }
 }
