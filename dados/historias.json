@@ -35,18 +35,6 @@
   "roteiro": "cama",
   "gerado": "2026-12-17T06:30:51Z"
  },
- "shopee-19425514427": {
-  "arquivo": "kit-tapete-de-banheiro-3-pecas-25514427",
-  "preco": 26.99,
-  "roteiro": "banheiro",
-  "gerado": "2026-12-14T12:25:01Z"
- },
- "shopee-18699254225": {
-  "arquivo": "creatina-monohidratada-pura-300g-dark-lab-99254225",
-  "preco": 39.9,
-  "roteiro": "fitness",
-  "gerado": "2026-12-14T12:25:01Z"
- },
  "ml-16sXZFd": {
   "arquivo": "calca-jogger-tactel-masculina-slim--16sXZFd",
   "preco": 33.89,
@@ -778,5 +766,23 @@
   "preco": 40.09,
   "roteiro": "beleza",
   "gerado": "2026-12-17T12:24:33Z"
+ },
+ "ml-2rff5cJ": {
+  "arquivo": "caixa-de-som-jbl-partybox-stage-320--2rff5cJ",
+  "preco": 3004.9,
+  "roteiro": "som",
+  "gerado": "2026-12-17T13:44:40Z"
+ },
+ "ml-1PJST2n": {
+  "arquivo": "varal-de-chao-dobravel-com-abas-em-aco--1PJST2n",
+  "preco": 69.9,
+  "roteiro": "casa",
+  "gerado": "2026-12-17T13:44:40Z"
+ },
+ "mg-238639500": {
+  "arquivo": "perfume-victorio-lucchino-aguas-florales-feminino--38639500",
+  "preco": 92.0,
+  "roteiro": "beleza",
+  "gerado": "2026-12-17T13:44:40Z"
  }
 }
