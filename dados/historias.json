@@ -5,12 +5,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-14T23:00:59Z"
  },
- "shopee-21328568944": {
-  "arquivo": "relogio-masculino-lige-esportivo-28568944",
-  "preco": 95.09,
-  "roteiro": "relogio",
-  "gerado": "2026-12-14T16:25:22Z"
- },
  "shopee-19099896868": {
   "arquivo": "kit-2-pijamas-americanos-femininos-99896868",
   "preco": 72.5,
@@ -40,12 +34,6 @@
   "preco": 49.0,
   "roteiro": "casa",
   "gerado": "2026-12-16T12:31:29Z"
- },
- "shopee-58255159172": {
-  "arquivo": "fone-bluetooth-xiaomi-redmi-compacto-55159172",
-  "preco": 21.47,
-  "roteiro": "fone",
-  "gerado": "2026-12-14T16:25:22Z"
  },
  "ml-26RnRXD": {
   "arquivo": "conjunto-feminino-de-linho-calca-pantalona-regata--26RnRXD",
@@ -802,5 +790,23 @@
   "preco": 479.0,
   "roteiro": "fone",
   "gerado": "2026-12-17T15:27:58Z"
+ },
+ "ml-2746evF": {
+  "arquivo": "perfume-arabe-lattafa-fakhar-black-masculino-100ml--2746evF",
+  "preco": 189.0,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-17T16:27:07Z"
+ },
+ "ml-1K8HBSp": {
+  "arquivo": "smartwatch-amazfit-bip-6-com-gps--1K8HBSp",
+  "preco": 512.23,
+  "roteiro": "relogio",
+  "gerado": "2026-12-17T16:27:07Z"
+ },
+ "mg-kc30113c22": {
+  "arquivo": "pochete-de-corrida-porta-celular-unissex-30113c22",
+  "preco": 19.9,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-17T16:27:07Z"
  }
 }
