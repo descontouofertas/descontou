@@ -1,10 +1,4 @@
 {
- "shopee-22892833180": {
-  "arquivo": "jogo-de-chave-catraca-46-pecas-com-maleta-92833180",
-  "preco": 29.9,
-  "roteiro": "casa",
-  "gerado": "2026-12-14T14:44:44Z"
- },
  "ml-2Q9ikPU": {
   "arquivo": "kit-9-pares-de-meias-puma-sapatilha--2Q9ikPU",
   "preco": 69.8,
@@ -34,12 +28,6 @@
   "preco": 90.99,
   "roteiro": "cama",
   "gerado": "2026-12-17T06:30:51Z"
- },
- "ml-16sXZFd": {
-  "arquivo": "calca-jogger-tactel-masculina-slim--16sXZFd",
-  "preco": 33.89,
-  "roteiro": "moda_m",
-  "gerado": "2026-12-14T14:44:44Z"
  },
  "ml-117Xktc": {
   "arquivo": "barbeador-eletrico-e-aparador-kemei-1845--117Xktc",
@@ -355,9 +343,9 @@
  },
  "shopee-58207999914": {
   "arquivo": "escova-modeladora-termica-com-display-digital-230c-07999914",
-  "preco": 61.98,
+  "preco": 77.88,
   "roteiro": "cabelo",
-  "gerado": "2026-12-16T09:39:20Z"
+  "gerado": "2026-12-17T15:27:58Z"
  },
  "ml-275kU56": {
   "arquivo": "tv-stick-android-4k-wi-fi-128gb--275kU56",
@@ -802,5 +790,17 @@
   "preco": 196.8,
   "roteiro": "moda_f",
   "gerado": "2026-12-17T14:35:14Z"
+ },
+ "shopee-21598313618": {
+  "arquivo": "arvore-de-natal-pinheiro-150-cm-com-350-galhos-98313618",
+  "preco": 64.9,
+  "roteiro": "casa",
+  "gerado": "2026-12-17T15:27:58Z"
+ },
+ "ml-31R2TBs": {
+  "arquivo": "fone-soundcore-sport-x20-com-anc-para-treinos--31R2TBs",
+  "preco": 479.0,
+  "roteiro": "fone",
+  "gerado": "2026-12-17T15:27:58Z"
  }
 }
