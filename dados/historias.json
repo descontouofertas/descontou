@@ -505,9 +505,9 @@
  },
  "ml-1KBwwjK": {
   "arquivo": "controle-sem-fio-sony-playstation-5-midnight-black--1KBwwjK",
-  "preco": 359.91,
+  "preco": 409.64,
   "roteiro": "tech",
-  "gerado": "2026-12-16T15:28:52Z"
+  "gerado": "2026-12-17T02:31:05Z"
  },
  "ml-1hmoeEi": {
   "arquivo": "balanca-de-bioimpedancia-relaxmedic-8-sensores--1hmoeEi",
@@ -646,5 +646,17 @@
   "preco": 905.5,
   "roteiro": "tech",
   "gerado": "2026-12-17T01:42:20Z"
+ },
+ "ml-2ULGkhU": {
+  "arquivo": "shampoo-anticaspa-clear-men-ice-cool-400ml--2ULGkhU",
+  "preco": 19.34,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-17T02:31:05Z"
+ },
+ "mg-hac86cda7b": {
+  "arquivo": "jogo-de-talheres-tramontina-24-pecas-c86cda7b",
+  "preco": 70.2,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-17T02:31:05Z"
  }
 }
