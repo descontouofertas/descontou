@@ -11,12 +11,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-14T23:00:59Z"
  },
- "ml-1rJfAPZ": {
-  "arquivo": "tenis-kappa-pulse-rx-unissex-corrida--1rJfAPZ",
-  "preco": 119.99,
-  "roteiro": "tenis",
-  "gerado": "2026-12-14T07:45:07Z"
- },
  "shopee-21328568944": {
   "arquivo": "relogio-masculino-lige-esportivo-28568944",
   "preco": 95.09,
@@ -34,12 +28,6 @@
   "preco": 987.45,
   "roteiro": "tech",
   "gerado": "2026-12-17T00:20:34Z"
- },
- "shopee-22283293803": {
-  "arquivo": "garrafa-termica-de-agua-em-inox-83293803",
-  "preco": 19.9,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-14T07:45:07Z"
  },
  "ml-1YP35s5": {
   "arquivo": "sandalia-slide-feminina-ortopedica-com-laco--1YP35s5",
@@ -700,5 +688,23 @@
   "preco": 212.39,
   "roteiro": "tenis",
   "gerado": "2026-12-17T06:30:51Z"
+ },
+ "ml-1VEKQ7E": {
+  "arquivo": "carregador-apple-usb-c-20w-original-para-iphone--1VEKQ7E",
+  "preco": 128.89,
+  "roteiro": "bateria",
+  "gerado": "2026-12-17T07:46:16Z"
+ },
+ "ml-2DfLbwz": {
+  "arquivo": "kit-6-pares-de-meias-soquete-invisivel-lupo--2DfLbwz",
+  "preco": 44.07,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-17T07:46:16Z"
+ },
+ "mg-hd9bhk3bj9": {
+  "arquivo": "porta-temperos-giratorio-com-12-potes-de-vidro-9bhk3bj9",
+  "preco": 47.7,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-17T07:46:16Z"
  }
 }
