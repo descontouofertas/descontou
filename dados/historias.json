@@ -25,9 +25,9 @@
  },
  "ml-2q3YWzJ": {
   "arquivo": "relogio-masculino-opk-prata-a-prova-d-agua--2q3YWzJ",
-  "preco": 98.69,
+  "preco": 89.89,
   "roteiro": "relogio",
-  "gerado": "2026-12-16T20:22:41Z"
+  "gerado": "2026-12-18T21:20:18Z"
  },
  "ml-1TbDGtz": {
   "arquivo": "cama-elastica-pula-pula-infantil-1-4-m--1TbDGtz",
@@ -40,18 +40,6 @@
   "preco": 209.0,
   "roteiro": "cabelo",
   "gerado": "2026-12-16T13:41:51Z"
- },
- "shopee-58202078013": {
-  "arquivo": "fone-bluetooth-spoetry-m16-sem-fio-02078013",
-  "preco": 58.89,
-  "roteiro": "fone",
-  "gerado": "2026-12-15T20:56:18Z"
- },
- "shopee-58211596691": {
-  "arquivo": "regata-feminina-laforet-forrada-11596691",
-  "preco": 26.12,
-  "roteiro": "moda_f",
-  "gerado": "2026-12-15T20:56:18Z"
  },
  "shopee-22799185652": {
   "arquivo": "smartwatch-jioye-com-chamada-bluetooth-99185652",
@@ -556,5 +544,17 @@
   "preco": 99.0,
   "roteiro": "fone",
   "gerado": "2026-12-18T20:21:22Z"
+ },
+ "shopee-58202078013": {
+  "arquivo": "fone-bluetooth-spoetry-m16-sem-fio-02078013",
+  "preco": 58.9,
+  "roteiro": "fone",
+  "gerado": "2026-12-18T21:20:18Z"
+ },
+ "mg-fjk83h0f94": {
+  "arquivo": "arvore-de-natal-premium-2-10m-com-1000-galhos-k83h0f94",
+  "preco": 269.91,
+  "roteiro": "casa",
+  "gerado": "2026-12-18T21:20:18Z"
  }
 }
