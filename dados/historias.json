@@ -19,9 +19,9 @@
  },
  "ml-289MeAV": {
   "arquivo": "smartwatch-samsung-galaxy-watch8-40mm--289MeAV",
-  "preco": 1104.0,
+  "preco": 999.0,
   "roteiro": "relogio",
-  "gerado": "2026-12-16T16:20:10Z"
+  "gerado": "2026-12-18T23:16:13Z"
  },
  "ml-2q3YWzJ": {
   "arquivo": "relogio-masculino-opk-prata-a-prova-d-agua--2q3YWzJ",
@@ -40,12 +40,6 @@
   "preco": 209.0,
   "roteiro": "cabelo",
   "gerado": "2026-12-16T13:41:51Z"
- },
- "shopee-22799185652": {
-  "arquivo": "smartwatch-jioye-com-chamada-bluetooth-99185652",
-  "preco": 218.0,
-  "roteiro": "relogio",
-  "gerado": "2026-12-15T22:58:01Z"
  },
  "ml-1g22epC": {
   "arquivo": "cadeira-de-escritorio-ergonomica-giratoria-mesh--1g22epC",
@@ -337,9 +331,9 @@
  },
  "mg-bk867ba969": {
   "arquivo": "maleta-organizadora-multiuso-17-divisorias-867ba969",
-  "preco": 30.51,
+  "preco": 32.21,
   "roteiro": "casa",
-  "gerado": "2026-12-17T01:42:20Z"
+  "gerado": "2026-12-18T23:16:13Z"
  },
  "mg-gj7234k15j": {
   "arquivo": "bicicleta-krw-aro-29-aluminio-shimano-21v-7234k15j",
@@ -568,5 +562,11 @@
   "preco": 16.9,
   "roteiro": "cabelo",
   "gerado": "2026-12-18T22:16:25Z"
+ },
+ "ml-1vDHoQw": {
+  "arquivo": "revlon-uniq-one-leave-in-10-em-1-150ml--1vDHoQw",
+  "preco": 59.06,
+  "roteiro": "beleza",
+  "gerado": "2026-12-18T23:16:13Z"
  }
 }
