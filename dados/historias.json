@@ -415,9 +415,9 @@
  },
  "ml-1VEKQ7E": {
   "arquivo": "carregador-apple-usb-c-20w-original-para-iphone--1VEKQ7E",
-  "preco": 128.89,
+  "preco": 93.05,
   "roteiro": "bateria",
-  "gerado": "2026-12-17T07:46:16Z"
+  "gerado": "2026-12-18T22:16:25Z"
  },
  "ml-2DfLbwz": {
   "arquivo": "kit-6-pares-de-meias-soquete-invisivel-lupo--2DfLbwz",
@@ -556,5 +556,17 @@
   "preco": 269.91,
   "roteiro": "casa",
   "gerado": "2026-12-18T21:20:18Z"
+ },
+ "shopee-23194388249": {
+  "arquivo": "tenis-casual-unissex-confortavel-e-macio-94388249",
+  "preco": 34.9,
+  "roteiro": "tenis",
+  "gerado": "2026-12-18T22:16:25Z"
+ },
+ "shopee-18899372190": {
+  "arquivo": "suporte-de-canto-para-shampoo-e-sabonete-99372190",
+  "preco": 16.9,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-18T22:16:25Z"
  }
 }
