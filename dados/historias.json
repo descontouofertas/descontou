@@ -47,18 +47,6 @@
   "roteiro": "casa",
   "gerado": "2026-12-16T13:41:51Z"
  },
- "ml-19Fs2bS": {
-  "arquivo": "aparelho-de-jantar-30-pecas-pratos-copos-e-talhere--19Fs2bS",
-  "preco": 65.9,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-16T05:28:35Z"
- },
- "ml-2enrHrM": {
-  "arquivo": "tenis-feminino-olympikus-delta--2enrHrM",
-  "preco": 101.64,
-  "roteiro": "tenis",
-  "gerado": "2026-12-16T05:28:35Z"
- },
  "ml-2LBD3WV": {
   "arquivo": "kit-4-camisetas-masculinas-dry-fit-ultra-leves--2LBD3WV",
   "preco": 78.99,
@@ -73,9 +61,9 @@
  },
  "ml-2SLahh7": {
   "arquivo": "aparador-e-barbeador-all-in-one-serie-3000-8-em-1--2SLahh7",
-  "preco": 110.31,
+  "preco": 140.22,
   "roteiro": "barba",
-  "gerado": "2026-12-16T20:22:41Z"
+  "gerado": "2026-12-19T06:21:40Z"
  },
  "ml-1vqU2ev": {
   "arquivo": "fone-bluetooth-inova-clip-ear-com-microfone--1vqU2ev",
@@ -409,9 +397,9 @@
  },
  "ml-2g8xAqk": {
   "arquivo": "sapato-mocassim-masculino-tratorado--2g8xAqk",
-  "preco": 168.94,
+  "preco": 174.91,
   "roteiro": "moda_m",
-  "gerado": "2026-12-17T09:33:13Z"
+  "gerado": "2026-12-19T06:21:40Z"
  },
  "ml-2kwQ5gi": {
   "arquivo": "protetor-solar-facial-eucerin-antimanchas-fps-70-c--2kwQ5gi",
@@ -586,5 +574,11 @@
   "preco": 104.35,
   "roteiro": "cozinha",
   "gerado": "2026-12-19T05:20:09Z"
+ },
+ "mg-fg56bk2k3k": {
+  "arquivo": "cadeirinha-de-balanco-para-bebe-com-musica-56bk2k3k",
+  "preco": 158,
+  "roteiro": "casa",
+  "gerado": "2026-12-19T06:21:40Z"
  }
 }
