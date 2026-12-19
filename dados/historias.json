@@ -5,12 +5,6 @@
   "roteiro": "cama",
   "gerado": "2026-12-17T06:30:51Z"
  },
- "shopee-46416304631": {
-  "arquivo": "espelho-organico-flame-com-moldura-de-couro-16304631",
-  "preco": 49.0,
-  "roteiro": "casa",
-  "gerado": "2026-12-16T12:31:29Z"
- },
  "ml-2ynSemu": {
   "arquivo": "headphone-bluetooth-aiwa-hp-02-com-anc--2ynSemu",
   "preco": 139.0,
@@ -64,18 +58,6 @@
   "preco": 225.87,
   "roteiro": "tech",
   "gerado": "2026-12-17T11:23:30Z"
- },
- "shopee-45253231431": {
-  "arquivo": "soquete-inteligente-e27-com-controle-remoto-sem-fi-53231431",
-  "preco": 32.56,
-  "roteiro": "tech",
-  "gerado": "2026-12-16T12:31:29Z"
- },
- "ml-1H7csEb": {
-  "arquivo": "tenis-vans-ultrarange-vr3-neo--1H7csEb",
-  "preco": 97.72,
-  "roteiro": "tenis",
-  "gerado": "2026-12-16T12:31:29Z"
  },
  "shopee-18799900509": {
   "arquivo": "smartwatch-t900-ultra-com-nfc-e-monitor-de-saude-99900509",
@@ -628,5 +610,11 @@
   "preco": 70.0,
   "roteiro": "moda_f",
   "gerado": "2026-12-19T12:18:12Z"
+ },
+ "shopee-23194482426": {
+  "arquivo": "kit-principia-anti-acne-trio-com-gel-de-limpeza-94482426",
+  "preco": 137.18,
+  "roteiro": "beleza",
+  "gerado": "2026-12-19T13:28:32Z"
  }
 }
