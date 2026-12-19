@@ -415,9 +415,9 @@
  },
  "ml-24dAC1S": {
   "arquivo": "creme-de-olhos-eucerin-anti-pigment-clareador-de-o--24dAC1S",
-  "preco": 152.91,
+  "preco": 140.67,
   "roteiro": "beleza",
-  "gerado": "2026-12-17T08:37:07Z"
+  "gerado": "2026-12-19T03:25:03Z"
  },
  "ml-2AxDAU8": {
   "arquivo": "smartphone-samsung-galaxy-a57-5g-128gb-8gb-ram--2AxDAU8",
@@ -568,5 +568,17 @@
   "preco": 149,
   "roteiro": "fone",
   "gerado": "2026-12-19T02:28:23Z"
+ },
+ "ml-2CHMdSg": {
+  "arquivo": "tenis-masculino-new-speed-esportivo-para-caminhada--2CHMdSg",
+  "preco": 149.99,
+  "roteiro": "tenis",
+  "gerado": "2026-12-19T03:25:03Z"
+ },
+ "mg-fd4k9g407b": {
+  "arquivo": "cadeira-de-alimentacao-3-em-1-portatil-multikids-4k9g407b",
+  "preco": 250.8,
+  "roteiro": "casa",
+  "gerado": "2026-12-19T03:25:03Z"
  }
 }
