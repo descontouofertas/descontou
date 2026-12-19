@@ -47,12 +47,6 @@
   "roteiro": "casa",
   "gerado": "2026-12-16T13:41:51Z"
  },
- "shopee-20103606180": {
-  "arquivo": "maquina-de-barbear-e-aparador-de-pelos-03606180",
-  "preco": 49.99,
-  "roteiro": "barba",
-  "gerado": "2026-12-16T03:28:37Z"
- },
  "ml-2Q6uzNv": {
   "arquivo": "kit-2-luminarias-solares-de-poste-3800w-com-sensor--2Q6uzNv",
   "preco": 203.6,
@@ -580,5 +574,23 @@
   "preco": 250.8,
   "roteiro": "casa",
   "gerado": "2026-12-19T03:25:03Z"
+ },
+ "shopee-14910433557": {
+  "arquivo": "kit-potes-hermeticos-porta-mantimentos-10433557",
+  "preco": 42.57,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-19T04:27:15Z"
+ },
+ "ml-1P4WXci": {
+  "arquivo": "headphone-bluetooth-dapon-h02d-dobravel-com-microf--1P4WXci",
+  "preco": 75.66,
+  "roteiro": "fone",
+  "gerado": "2026-12-19T04:27:15Z"
+ },
+ "ml-2sZZ6zo": {
+  "arquivo": "calca-cargo-feminina-wide-leg-cintura-alta--2sZZ6zo",
+  "preco": 57.9,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-19T04:27:15Z"
  }
 }
