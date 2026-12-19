@@ -47,18 +47,6 @@
   "roteiro": "casa",
   "gerado": "2026-12-16T13:41:51Z"
  },
- "ml-2Q6uzNv": {
-  "arquivo": "kit-2-luminarias-solares-de-poste-3800w-com-sensor--2Q6uzNv",
-  "preco": 203.6,
-  "roteiro": "casa",
-  "gerado": "2026-12-16T04:30:12Z"
- },
- "ml-1yhoye9": {
-  "arquivo": "tenis-feminino-olympikus-easy-2--1yhoye9",
-  "preco": 97.84,
-  "roteiro": "tenis",
-  "gerado": "2026-12-16T04:30:12Z"
- },
  "ml-19Fs2bS": {
   "arquivo": "aparelho-de-jantar-30-pecas-pratos-copos-e-talhere--19Fs2bS",
   "preco": 65.9,
@@ -427,9 +415,9 @@
  },
  "ml-2kwQ5gi": {
   "arquivo": "protetor-solar-facial-eucerin-antimanchas-fps-70-c--2kwQ5gi",
-  "preco": 73.09,
+  "preco": 69.55,
   "roteiro": "beleza",
-  "gerado": "2026-12-17T09:33:13Z"
+  "gerado": "2026-12-19T05:20:09Z"
  },
  "ml-2hSXGDD": {
   "arquivo": "celular-samsung-galaxy-a17-5g-128gb--2hSXGDD",
@@ -451,9 +439,9 @@
  },
  "ml-1qzodeY": {
   "arquivo": "smartwatch-foxbox-com-chamadas-por-bluetooth--1qzodeY",
-  "preco": 182.84,
+  "preco": 172.25,
   "roteiro": "relogio",
-  "gerado": "2026-12-17T12:24:33Z"
+  "gerado": "2026-12-19T05:20:09Z"
  },
  "ml-1PJST2n": {
   "arquivo": "varal-de-chao-dobravel-com-abas-em-aco--1PJST2n",
@@ -592,5 +580,11 @@
   "preco": 57.9,
   "roteiro": "moda_f",
   "gerado": "2026-12-19T04:27:15Z"
+ },
+ "ml-1Q6R9mU": {
+  "arquivo": "liquidificador-mondial-turbo-full-900w--1Q6R9mU",
+  "preco": 104.35,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-19T05:20:09Z"
  }
 }
