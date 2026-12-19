@@ -47,18 +47,6 @@
   "roteiro": "casa",
   "gerado": "2026-12-16T13:41:51Z"
  },
- "ml-1fDYDap": {
-  "arquivo": "carregador-super-rapido-25w-tipo-c-para-samsung--1fDYDap",
-  "preco": 29.49,
-  "roteiro": "bateria",
-  "gerado": "2026-12-16T01:51:42Z"
- },
- "ml-1hknQxZ": {
-  "arquivo": "detergente-finish-powerball-para-lava-loucas-30-ta--1hknQxZ",
-  "preco": 39.82,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-16T01:51:42Z"
- },
  "shopee-20103606180": {
   "arquivo": "maquina-de-barbear-e-aparador-de-pelos-03606180",
   "preco": 49.99,
@@ -91,9 +79,9 @@
  },
  "ml-2LBD3WV": {
   "arquivo": "kit-4-camisetas-masculinas-dry-fit-ultra-leves--2LBD3WV",
-  "preco": 73.0,
+  "preco": 78.99,
   "roteiro": "moda_m",
-  "gerado": "2026-12-16T06:29:35Z"
+  "gerado": "2026-12-19T02:28:23Z"
  },
  "ml-2mMrmnk": {
   "arquivo": "kit-body-splash-masculino-selvagem-misterious-vip---2mMrmnk",
@@ -568,5 +556,17 @@
   "preco": 163.2,
   "roteiro": "beleza",
   "gerado": "2026-12-19T01:43:15Z"
+ },
+ "ml-1hknQxZ": {
+  "arquivo": "detergente-finish-powerball-para-lava-loucas-30-ta--1hknQxZ",
+  "preco": 39.52,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-19T02:28:23Z"
+ },
+ "ml-1R9JUjJ": {
+  "arquivo": "fone-bluetooth-soundcore-p20i-com-30h-de-bateria--1R9JUjJ",
+  "preco": 149,
+  "roteiro": "fone",
+  "gerado": "2026-12-19T02:28:23Z"
  }
 }
