@@ -47,18 +47,6 @@
   "roteiro": "casa",
   "gerado": "2026-12-16T13:41:51Z"
  },
- "ml-1bh9BGr": {
-  "arquivo": "kit-4-cuecas-boxer-lupo-sem-costura--1bh9BGr",
-  "preco": 76.02,
-  "roteiro": "moda_m",
-  "gerado": "2026-12-16T00:47:17Z"
- },
- "shopee-17208752498": {
-  "arquivo": "kit-5-toalhas-de-rosto-45x70-08752498",
-  "preco": 38.99,
-  "roteiro": "banheiro",
-  "gerado": "2026-12-16T00:47:17Z"
- },
  "ml-1fDYDap": {
   "arquivo": "carregador-super-rapido-25w-tipo-c-para-samsung--1fDYDap",
   "preco": 29.49,
@@ -241,9 +229,9 @@
  },
  "ml-26jsMvw": {
   "arquivo": "relogio-casio-g-shock-digital-dw-5600--26jsMvw",
-  "preco": 295,
+  "preco": 330.04,
   "roteiro": "relogio",
-  "gerado": "2026-12-16T18:22:14Z"
+  "gerado": "2026-12-19T01:43:15Z"
  },
  "mg-238498100": {
   "arquivo": "secador-de-cabelo-philco-ions-tourmaline-2200w-38498100",
@@ -568,5 +556,17 @@
   "preco": 59.06,
   "roteiro": "beleza",
   "gerado": "2026-12-18T23:16:13Z"
+ },
+ "shopee-20899761631": {
+  "arquivo": "power-bank-inova-20-000mah-22-5w-com-display-99761631",
+  "preco": 101.92,
+  "roteiro": "bateria",
+  "gerado": "2026-12-19T01:43:15Z"
+ },
+ "ml-2tJZFTJ": {
+  "arquivo": "serum-facial-anti-idade-eucerin-elasticity-3d-30ml--2tJZFTJ",
+  "preco": 163.2,
+  "roteiro": "beleza",
+  "gerado": "2026-12-19T01:43:15Z"
  }
 }
