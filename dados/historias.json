@@ -65,12 +65,6 @@
   "roteiro": "tech",
   "gerado": "2026-12-17T11:23:30Z"
  },
- "ml-2NFskq7": {
-  "arquivo": "kit-2-travesseiros-antialergicos-70x50cm--2NFskq7",
-  "preco": 29.99,
-  "roteiro": "cama",
-  "gerado": "2026-12-16T11:31:04Z"
- },
  "shopee-45253231431": {
   "arquivo": "soquete-inteligente-e27-com-controle-remoto-sem-fi-53231431",
   "preco": 32.56,
@@ -616,5 +610,23 @@
   "preco": 609.92,
   "roteiro": "cozinha",
   "gerado": "2026-12-19T11:15:23Z"
+ },
+ "shopee-23092654743": {
+  "arquivo": "kit-3-shorts-de-tactel-masculinos-com-elastano-92654743",
+  "preco": 69.55,
+  "roteiro": "moda_m",
+  "gerado": "2026-12-19T12:18:12Z"
+ },
+ "mg-gfbe6cabj6": {
+  "arquivo": "escova-secadora-rotativa-mondial-golden-rose-bivol-be6cabj6",
+  "preco": 199,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-19T12:18:12Z"
+ },
+ "shopee-23699190280": {
+  "arquivo": "conjunto-feminino-duna-frente-unica-99190280",
+  "preco": 70.0,
+  "roteiro": "moda_f",
+  "gerado": "2026-12-19T12:18:12Z"
  }
 }
