@@ -59,12 +59,6 @@
   "roteiro": "barba",
   "gerado": "2026-12-19T06:21:40Z"
  },
- "ml-1MuZYKR": {
-  "arquivo": "protetor-solar-neutrogena-sun-fresh-fps-50-200ml--1MuZYKR",
-  "preco": 54.51,
-  "roteiro": "beleza",
-  "gerado": "2026-12-16T08:40:56Z"
- },
  "ml-275kU56": {
   "arquivo": "tv-stick-android-4k-wi-fi-128gb--275kU56",
   "preco": 147.17,
@@ -592,5 +586,23 @@
   "preco": 131.71,
   "roteiro": "beleza",
   "gerado": "2026-12-19T08:25:20Z"
+ },
+ "ml-1MuZYKR": {
+  "arquivo": "protetor-solar-neutrogena-sun-fresh-fps-50-200ml--1MuZYKR",
+  "preco": 54.6,
+  "roteiro": "beleza",
+  "gerado": "2026-12-19T09:21:35Z"
+ },
+ "ml-28YbWUE": {
+  "arquivo": "lixeira-automatica-com-sensor-15-litros--28YbWUE",
+  "preco": 69.65,
+  "roteiro": "casa",
+  "gerado": "2026-12-19T09:21:35Z"
+ },
+ "shopee-58202483331": {
+  "arquivo": "headset-bluetooth-5-0-sem-fio-com-microfone-02483331",
+  "preco": 45.9,
+  "roteiro": "fone",
+  "gerado": "2026-12-19T09:21:35Z"
  }
 }
