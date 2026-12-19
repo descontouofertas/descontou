@@ -53,12 +53,6 @@
   "roteiro": "moda_m",
   "gerado": "2026-12-19T02:28:23Z"
  },
- "ml-2mMrmnk": {
-  "arquivo": "kit-body-splash-masculino-selvagem-misterious-vip---2mMrmnk",
-  "preco": 65.3,
-  "roteiro": "moda_m",
-  "gerado": "2026-12-16T06:29:35Z"
- },
  "ml-2SLahh7": {
   "arquivo": "aparador-e-barbeador-all-in-one-serie-3000-8-em-1--2SLahh7",
   "preco": 140.22,
@@ -337,9 +331,9 @@
  },
  "shopee-23694205612": {
   "arquivo": "conjunto-fitness-feminino-legging-top-94205612",
-  "preco": 59.9,
+  "preco": 69.9,
   "roteiro": "moda_f",
-  "gerado": "2026-12-17T05:29:39Z"
+  "gerado": "2026-12-19T07:36:16Z"
  },
  "mg-cajf9ghj5a": {
   "arquivo": "canguru-para-bebe-baby-bear-jf9ghj5a",
@@ -580,5 +574,17 @@
   "preco": 158,
   "roteiro": "casa",
   "gerado": "2026-12-19T06:21:40Z"
+ },
+ "shopee-58215800426": {
+  "arquivo": "cascata-de-led-300-leds-3x3m-amarela-15800426",
+  "preco": 35.0,
+  "roteiro": "casa",
+  "gerado": "2026-12-19T07:36:16Z"
+ },
+ "ml-32HrAUz": {
+  "arquivo": "alicate-de-cuticula-mundial-777-inox-profissional--32HrAUz",
+  "preco": 36.5,
+  "roteiro": "beleza",
+  "gerado": "2026-12-19T07:36:16Z"
  }
 }
