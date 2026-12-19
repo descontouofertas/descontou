@@ -59,18 +59,6 @@
   "roteiro": "barba",
   "gerado": "2026-12-19T06:21:40Z"
  },
- "ml-275kU56": {
-  "arquivo": "tv-stick-android-4k-wi-fi-128gb--275kU56",
-  "preco": 147.17,
-  "roteiro": "tech",
-  "gerado": "2026-12-16T09:39:20Z"
- },
- "ml-2DgwnbD": {
-  "arquivo": "lustre-led-moderno-60w-com-3-arcos-para-sala--2DgwnbD",
-  "preco": 149.98,
-  "roteiro": "casa",
-  "gerado": "2026-12-16T09:39:20Z"
- },
  "ml-1gC2Bm6": {
   "arquivo": "projetor-smart-portatil-full-hd-android-com-wi-fi---1gC2Bm6",
   "preco": 180.06,
@@ -604,5 +592,23 @@
   "preco": 45.9,
   "roteiro": "fone",
   "gerado": "2026-12-19T09:21:35Z"
+ },
+ "ml-275kU56": {
+  "arquivo": "tv-stick-android-4k-wi-fi-128gb--275kU56",
+  "preco": 147.16,
+  "roteiro": "tech",
+  "gerado": "2026-12-19T10:17:21Z"
+ },
+ "mg-hd1aa5825b": {
+  "arquivo": "kit-6-copos-de-vidro-360ml-reforcados-1aa5825b",
+  "preco": 29.88,
+  "roteiro": "cozinha",
+  "gerado": "2026-12-19T10:17:21Z"
+ },
+ "shopee-18899895554": {
+  "arquivo": "mascara-facial-black-mask-removedora-de-cravos-99895554",
+  "preco": 12.9,
+  "roteiro": "cabelo",
+  "gerado": "2026-12-19T10:17:21Z"
  }
 }
