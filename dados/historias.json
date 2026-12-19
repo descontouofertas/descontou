@@ -5,12 +5,6 @@
   "roteiro": "cama",
   "gerado": "2026-12-17T06:30:51Z"
  },
- "ml-2ynSemu": {
-  "arquivo": "headphone-bluetooth-aiwa-hp-02-com-anc--2ynSemu",
-  "preco": 139.0,
-  "roteiro": "fone",
-  "gerado": "2026-12-16T19:27:23Z"
- },
  "ml-289MeAV": {
   "arquivo": "smartwatch-samsung-galaxy-watch8-40mm--289MeAV",
   "preco": 999.0,
@@ -64,18 +58,6 @@
   "preco": 330.04,
   "roteiro": "relogio",
   "gerado": "2026-12-19T01:43:15Z"
- },
- "mg-238498100": {
-  "arquivo": "secador-de-cabelo-philco-ions-tourmaline-2200w-38498100",
-  "preco": 131.46,
-  "roteiro": "cabelo",
-  "gerado": "2026-12-16T19:27:23Z"
- },
- "mg-jd32029741": {
-  "arquivo": "escorredor-de-louca-inox-2-andares-32029741",
-  "preco": 71.01,
-  "roteiro": "cozinha",
-  "gerado": "2026-12-16T19:27:23Z"
  },
  "mg-bbgj42k7d9": {
   "arquivo": "lavadora-lava-jato-portatil-sem-fio-com-2-baterias-gj42k7d9",
